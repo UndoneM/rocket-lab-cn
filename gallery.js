@@ -12,7 +12,7 @@ const items=[
  ['starlink-v2mini','星链卫星','Starlink V2 Mini','太阳翼为什么要折叠？','发射时，一摞扁平的卫星能共用整流罩空间。入轨后太阳翼展开，受光面积增加，转动惯量也随之变化。','从正面再转到侧面，同一块板看起来忽宽忽窄。太阳光方向与板面法线的夹角会改变有效受光面积。','orbits','看卫星轨道']
 ]
 const host=document.getElementById('gallery')
-host.innerHTML=`<h2>SpaceX 三维展厅</h2>
+host.innerHTML=`<h3 class="topic-title">SpaceX 三维展厅</h3>
 <div class="g-tabs">${items.map((d,i)=>'<button data-key="'+d[0]+'">'+d[1]+'</button>').join('')}</div>
 <div class="g-grid"><div class="g-view"><div id="g-stage"></div><div class="g-name"></div><div class="g-notice" role="status"></div>
 <div class="g-tools"><button>复位</button><button>仰视</button><button>俯视</button><button>放大</button><button>缩小</button><button>自动转动</button></div></div>
@@ -124,7 +124,7 @@ for(const [id,key,label] of [['power','raptor','旋转观察猛禽 3'],['f9','fa
  document.getElementById('gallery').scrollIntoView()
  select(items.findIndex(m=>m[0]===key)).then(()=>{if(id==='f9')view(1)})
  }
- document.querySelector('#'+id+' > h2').after(a)
+ document.querySelector('#'+id+' > .topic-title').after(a)
 }
 route()
 })()

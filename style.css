@@ -84,3 +84,30 @@ section{overflow-wrap:break-word}
 @media(max-width:390px){.g-tools button{padding:6px 5px;font-size:12px}.g-tools{margin:6px;gap:3px}}
 
 .g-jump{display:inline-block;padding:5px 12px;background:#fff0c9;border-radius:8px;font-size:14px;font-weight:bold;margin:0 0 14px}
+.chapter-head{padding:22px 26px;background:#e4f2ef;border:1px solid #c4dfd9;border-radius:16px;margin:16px 0 24px}
+.chapter-head h2{font-size:clamp(21px,2vw,29px);background:none;padding:0;border:0;margin:6px 0;line-height:1.45}
+.chapter-head p{margin:8px 0 14px}
+.chapter-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.chapter-links a{font-weight:600;font-size:14px}
+.chapter-links a::after{content:' ↓'}
+.topic{margin-bottom:48px}
+.topic-title{font-size:22px;border-left:5px solid var(--teal);padding-left:12px;line-height:1.5;margin:18px 0}
+#toc details{padding:0;border:0;border-bottom:1px solid #e5edeb;border-radius:0;margin:0}
+#toc details[open]{padding-bottom:9px}
+#toc summary{font-size:15px;color:var(--ink);padding:12px 6px;list-style:none}
+#toc summary::-webkit-details-marker{display:none}
+#toc summary:after{content:'＋';float:right}
+#toc details[open] summary:after{content:'−'}
+#toc .current summary{color:var(--teal)}
+#toc .sub{padding:6px 8px 6px 30px}
+#toc .model-hit{padding-left:48px;color:var(--teal)}
+#short{gap:8px}
+#short a{padding:5px 13px}
+@media(max-width:760px){.chapter-head{padding:16px}.topic-title{font-size:19px}#short a{padding:5px 8px}}
+
+@media(max-width:590px){
+ #short a span,.top .repo{display:none}
+ #short{gap:3px}
+ #short a{flex:1;text-align:center;font-size:13px;padding:6px 2px}
+ #menu{font-size:13px}
+}

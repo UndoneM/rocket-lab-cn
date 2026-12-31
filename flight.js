@@ -49,7 +49,7 @@ root.innerHTML=`
 <div class="eq">m v̇ = T cos α − D − mg(r) sin γ<br>m v(γ̇ − φ̇) = T sin α + L − mg(r) cos γ</div>
 <p>第一行沿速度方向列牛顿第二定律。第二行沿轨迹法向，取抬高航迹角为正。这里 α 表示推力相对速度方向的夹角，T、D、L 分别是推力、阻力和升力。当地水平也随位置转动，因此惯性系内法向加速度是 v(γ̇ − φ̇)。把 φ̇ 代回，便能看出地球曲率的贡献。</p>
 <div class="eq">γ̇ = (T sin α + L)/(mv) + (v/r − μ/(vr²)) cos γ</div>
-<p>用圆轨道检验符号。令 T、D、L 和 γ 全为零，保持水平飞行要求 γ̇ = 0，恰好给出 v² = μ/r。这个方程在 v = 0 时失去方向定义。下一章直接用位置矢量推导轨道。</p>
+<p>用圆轨道检验符号。令 T、D、L 和 γ 全为零，保持水平飞行要求 γ̇ = 0，恰好给出 v² = μ/r。这个方程在 v = 0 时失去方向定义。下一节直接用位置矢量推导轨道。</p>
 <div class="buttons"><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ballistic-flight-equations/">NASA · 无阻力弹道 ↗</a><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/flight-equations-with-drag/">NASA · 阻力与滑行 ↗</a></div>`
 const [v,k,time]=root.querySelectorAll('input'),outs=root.querySelectorAll('output')
 function plot(){

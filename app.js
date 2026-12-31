@@ -99,27 +99,86 @@ function addNav(el,id,title,keywords='',sub=false,model){
  $(el).append(a)
 }
 addNav('toc','home','首页 · 回收过程')
-const sections=[...document.querySelectorAll('main > section')]
-sections.forEach((s,i)=>{
- const title=s.querySelector('h2'),num=String(i+1).padStart(2,'0')
- addNav('toc',s.id,num+'　'+title.textContent,s.id==='s5'?'':s.innerText+' '+({gallery:'3D spacex Raptor Starship Falcon Dragon Merlin 三维 火箭模型',systems:'地面级 一级 二级 航电 热防护',power:'泵 喷注器 喷管 冷却',ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',design:'薄壁圆筒 屈曲 应力 模态'}[s.id]||'')+' '+[...s.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' '))
- addNav('short',s.id,num+' '+['三维','结构','设计','入轨','发动机','图鉴','分级','弹道','轨道','返回','着陆','猎鹰','星舰','对照','复飞','文献','自测'][i])
- title.innerHTML='<span>'+num+'</span>'+title.textContent
- if(s.id==='s5')models.forEach((m,j)=>addNav('toc',s.id,m.name,JSON.stringify(m),true,j))
-})
-$('search').oninput=()=>{
- const clean=s=>s.toLowerCase().replace(/\s/g,'')
- for(const a of $('toc').children)a.hidden=!clean(a.dataset.key).includes(clean($('search').value))
+const chapters=[...document.querySelectorAll('main > .chapter')]
+const keywords={
+ gallery:'3D spacex Raptor Starship Falcon Dragon 猛禽 三维 火箭模型',
+ systems:'地面级 一级 二级 航电 热防护',power:'泵 喷注器 喷管 冷却',
+ ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',
+ design:'薄壁圆筒 屈曲 应力 模态'
 }
-let lastSection
+const groups=chapters.map((chapter,i)=>{
+ const num=String(i+1).padStart(2,'0')
+ const {title,short}=chapter.dataset
+ if(short){
+  addNav('short',chapter.id,short)
+  const number=document.createElement('span')
+  number.textContent=num+' '
+  $('short').lastChild.prepend(number)
+ }
+ const group=document.createElement('details')
+ const label=document.createElement('summary')
+ label.textContent=short?num+'　'+title:title
+ group.append(label)
+ $('toc').append(group)
+ const topics=[...chapter.querySelectorAll(':scope > .topic')]
+ const links=document.createElement('div')
+ links.className='chapter-links'
+ for(const topic of topics){
+  const name=topic.querySelector('.topic-title').textContent
+  const key=topic.id==='s5'?'':topic.innerText+' '+(keywords[topic.id]||'')+' '+[...topic.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' ')
+  addNav('toc',topic.id,name,key,true)
+  group.append($('toc').lastChild)
+  const link=document.createElement('a')
+  link.href='#'+topic.id
+  link.textContent=name
+  links.append(link)
+  if(topic.id==='s5')models.forEach((m,j)=>{
+   addNav('toc',topic.id,m.name,JSON.stringify(m),true,j)
+   const a=$('toc').lastChild
+   a.classList.add('model-hit')
+   group.append(a)
+  })
+ }
+ chapter.firstElementChild.append(links)
+ return group
+})
+const clean=s=>s.toLowerCase().replace(/\s/g,'')
+let current,previousGroup
+const empty=document.createElement('p')
+empty.textContent='没有找到相关内容，试试“发动机”或“轨道”。'
+$('toc').append(empty)
+function search(){
+ const query=clean($('search').value)
+ groups.forEach((group,i)=>{
+  const match=clean(group.firstChild.textContent).includes(query)
+  for(const a of group.querySelectorAll('a')){
+   a.hidden=a.classList.contains('model-hit')?(!query||!clean(a.dataset.key).includes(query)):(!match&&!clean(a.dataset.key).includes(query))
+  }
+  group.hidden=!group.querySelector('a:not([hidden])')
+  group.open=query?!group.hidden:i===previousGroup
+ })
+ empty.hidden=groups.some(group=>!group.hidden)
+}
+$('search').oninput=search
+const markers=[...document.querySelectorAll('main > .chapter,.chapter > .topic')]
 function highlight(){
- const active=sections.filter(s=>s.getBoundingClientRect().top<=105).pop()?.id||'home'
- if(lastSection===active)return
- lastSection=active
- const item=$('short').querySelector('a[href="#'+active+'"]')
- if(item)$('short').scrollLeft=item.offsetLeft-$('short').offsetLeft-30
- else $('short').scrollLeft=0
- document.querySelectorAll('nav a:not(.sub)').forEach(a=>a.classList.toggle('on',a.hash==='#'+active))
+ const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
+ const id=active?.id||'home'
+ if(current===id)return
+ current=id
+ const chapter=active?.closest('.chapter')
+ const idx=chapter?chapters.indexOf(chapter):0
+ if(previousGroup!==idx){
+  previousGroup=idx
+  if(!clean($('search').value))search()
+  groups.forEach((g,i)=>g.classList.toggle('current',i===idx&&!!chapter))
+  const item=$('short').children[idx]
+  if(item)$('short').scrollLeft=item.offsetLeft-$('short').offsetLeft-30
+ }
+ for(const a of $('short').children)a.classList.toggle('on',a.hash==='#'+chapter?.id)
+ for(const a of $('toc').querySelectorAll('a:not(.model-hit)'))a.classList.toggle('on',a.hash==='#'+id)
+ groups[0].classList.toggle('current',chapter===chapters[0])
 }
 window.addEventListener('scroll',highlight,{passive:true})
+window.addEventListener('resize',highlight)
 highlight()
