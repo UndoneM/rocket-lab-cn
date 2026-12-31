@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可回收火箭 · 从起飞到复飞 | 航天力学互动课</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside id="drawer">
+<header><strong>章节目录</strong><button id="close" aria-label="关闭目录">×</button></header>
+<input id="search" type="search" placeholder="搜索章节、型号或公式" aria-label="搜索课程">
+<nav id="toc"></nav>
+</aside>
+<main>
+<header class="top"><button id="menu" aria-controls="drawer">☰　目录</button><nav id="short"></nav><a class="repo" href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a></header>
+<div id="home" class="hero">
+<div class="intro">
+<div class="kicker">航天力学互动课　 /　 01 — 08</div>
+<h1>可回收火箭<br><em>从起飞到复飞</em></h1>
+<p>两级火箭在高空分开，二级继续加速，一级却要掉头减速。怎样让一枚飞得这么快的火箭，最后稳稳地站住？</p>
+<div class="buttons"><a class="primary" href="#s1">开始学习　↓</a><a href="#s5">对比五种火箭</a></div>
+</div>
+<div class="flight">
+<svg viewBox="0 0 520 312" role="img" aria-label="两级火箭分离与一级海上回收示意">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061932"/><stop offset=".68" stop-color="#125477"/><stop offset="1" stop-color="#e2b590"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#91b6ca"/><stop offset=".29" stop-color="white"/><stop offset=".65" stop-color="#e8eee9"/><stop offset="1" stop-color="#658399"/></linearGradient>
+<linearGradient id="fire" x2="0" y2="1"><stop stop-color="white"/><stop offset=".4" stop-color="#ffce79"/><stop offset="1" stop-color="#f77b37" stop-opacity="0"/></linearGradient>
+<radialGradient id="sea" cx=".6" cy="0" r="1"><stop stop-color="#459bad"/><stop offset="1" stop-color="#0a253f"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H520V312H0z"/>
+<g id="stars"></g>
+<path d="M0 277Q255 233 520 265" stroke="#c0eef5" stroke-opacity=".28" stroke-width="13" fill="none"/>
+<path d="M0 277Q255 233 520 265V312H0" fill="url(#sea)" stroke="#e1fcff" stroke-width="2"/>
+<g id="ripples"></g>
+<path id="route" d="M55 270 Q65 123 179 84 C293 43 423 94 431 264" stroke="#aedfdc" stroke-dasharray="4 5" stroke-width="2" fill="none"/>
+<path d="M179 84 Q323 27 490 31" stroke="#ffc260" fill="none" stroke-dasharray="5 4"/>
+<g fill="white" font-size="14"><text x="24" y="299">发射场</text><text x="117" y="65">分级</text><text x="387" y="21" fill="#ffd48d">二级入轨 →</text><text x="404" y="299">回收船</text></g>
+<path d="M395 267h72l-9 9h-55zM35 270h40v7H35z" fill="#081e32"/><path d="M394 265h74" stroke="#ffbd5b" stroke-width="3"/>
+<circle cx="179" cy="84" r="4" fill="#ffc461"/>
+<path id="trail" fill="none" stroke="#79ffee" stroke-width="3"/>
+<g id="booster">
+<g id="plume" fill="url(#fire)"><path d="M-10 45L0 104 10 45Z"/><path d="M-6 45L0 83 6 45Z"/></g>
+<path d="M-9 33h18l3 13h-24z" fill="#132337" stroke="#afbbbe"/>
+<rect x="-10" y="-54" width="20" height="92" rx="2" fill="url(#steel)"/>
+<path d="M-10-53H10V-40H-10ZM-10 31H10V37H-10Z" fill="#152739"/>
+<path d="M-10-36l-12 4v5l12-2M10-36l12 4v5l-12-2" fill="#243a45" stroke="#b5d7de"/>
+<path d="M-10-23H10" stroke="#f49832" stroke-width="4"/>
+<path d="M-7-16V27" stroke="#829bad" stroke-width="1.5"/>
+<text transform="rotate(90)" x="-13" y="2" font-size="6" fill="#14364b" letter-spacing="1">R • 01</text>
+<path id="legs" d="M-9 11L-24 50H-30M-9 36L-24 50M9 11L24 50H30M9 36L24 50" stroke="#14263b" stroke-width="3" fill="none"/>
+</g>
+</svg>
+<div class="panel"><header><b id="phase"></b><small>过程示意 · 非遥测</small></header>
+<input aria-label="拖动查看飞行过程" id="time" type="range" min="0" max="100" value="74">
+<div id="caption"></div></div>
+</div></div>
+<section id="s1"><h2>推力与入轨</h2><div class="pair">
+<article><h3>真空中，火箭在推什么？</h3><p>坐在带轮滑板上向后抛出一只球，人就会向前滑。火箭不断向后排出高速气体，把推进剂的动量变化转成推力。它自己带着燃料和氧化剂，离开大气仍能工作。</p><div class="eq">F = ṁ vₑ + (pₑ − pₐ) Aₑ</div><p>第一项是每秒排出的质量乘以相对喷速。第二项来自喷口出口与环境的压差，乘以出口面积。竖直起飞时，推力还得超过整箭重量。</p></article>
+<article><h3>为什么飞着飞着就转弯了？</h3><p>把球水平抛得更快，落点会更远。若地球表面弯下去的速度恰好赶上球的下落，球便会一直绕着地球自由落体。火箭先穿过稠密大气，再逐步积累水平速度。</p><div class="eq">v = √(μ / r) ≈ 7.67 km/s</div><p>以高度 400 千米的圆轨道为例，地心距离 r 约 6,771 千米，地球引力参数 μ 约 398,600 km³/s²。令引力加速度 μ/r² 等于向心加速度 v²/r，就得到上式。</p></article></div></section>
+<section id="s2"><h2>分级与回收预算</h2>
+<p>把二级和载荷当作一级背着的行李。一级关机后抛开空贮箱和发动机，二级就能轻装加速。但在分离前，一级为回程留下的每一吨推进剂都要跟着整箭加速。</p>
+<article class="pair"><div><h3>实验 01　给回程多留一点油</h3>
+<p>假设起飞质量 500 吨，其中一级干重和上面各部分共 100 吨，推进剂 400 吨。比冲取 300 秒。拖动滑块，观察一级在上升段可提供的理想速度增量。</p>
+<label>回收预留 <b id="fuelOut"></b><input id="fuel" type="range" min="0" max="100" value="30"></label>
+</div><div><div class="eq">Δv = Iₛₚ g₀ ln(m₀ / m₁)</div><p>一级上升段　<strong id="dv"></strong></p><div class="bar"><div id="fill"></div></div><p id="loss"></p></div></article>
+<details><summary>代入数字，看懂火箭方程</summary><p id="calc"></p><p>比冲乘标准重力加速度就是有效排气速度。忽略重力和阻力，把每个瞬间的微小速度变化 −vₑ dm/m 累加，就得到对数项。这里固定起飞质量和载荷，计算结果无法直接换算成少送多少吨卫星。</p></details></section>
+<section id="s3"><h2>返回与姿态控制</h2><div class="trio">
+<article><h3>① 分离后往哪飞？</h3><p>一级仍有向前的速度。沿航向布置回收船，可以让一级继续向前飞一段。若要回到发射场附近，就得先消掉这部分水平速度，再向回加速。</p></article>
+<article><h3>② 高空如何转身？</h3><p>用扳手拧螺母时，力臂越长越省力。姿控喷口也利用这个原理。推力的作用线偏离质心，就产生力矩。绕主轴近似有 α = M / I，惯量越大，同样力矩带来的角加速度越小。</p></article>
+<article><h3>③ 栅格舵何时有用？</h3><p>空气渐密，舵面能借气流修正姿态。动压 q = ρv²/2，ρ 是密度，v 是相对空气的速度。密度不变时，速度翻倍，动压变为四倍。舵效增强的同时，结构载荷也值得关注。</p></article></div>
+<details><summary>进阶　制导、导航和控制分别做什么？</summary><p>以落船为例，导航估计箭体相对甲板的位置、速度和姿态。制导根据偏差和可用推力更新期望轨迹。控制器再用发动机摆角等手段跟踪指令。传感器和执行机构都有延迟，修正过猛可能让箭体来回摆动。</p></details></section>
+<section id="s4"><h2>末段着陆实验</h2><h3>实验 02　什么时候点火？</h3><div id="landing"></div></section>
+<section id="s5"><h2>五种火箭对照</h2><p>选一个型号，沿着受力路径看它怎样停下来。每张卡片选取有公开记录的任务，区分设计目标、回收和复飞。</p><div class="buttons" id="models"></div><div id="case"></div></section>
+<section id="s6"><h2>从回收到复飞</h2>
+<div class="pair"><article><h3>检查一枚回来的一级</h3><p>从落地视频里能看到姿态，却看不到发动机经历了几次热循环、焊缝有没有裂纹。工程师还要回看温度、压力和振动记录，检查结构和发动机，再判断哪些部件可以继续用。</p><p>读任务公告时，找出助推器编号，再在下一次任务中找同一个编号。这样才能把两次发射连成一条复飞记录。</p></article>
+<article><h3>实验 03　飞几次才划算？</h3><p>用相对成本做一笔简账。一次性一级造价为 100，可复用一级造价为 150，每次回收和整修花 25。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>假设每次都回收，忽略运力差异、损失和固定费用。这些数字只用于演算。</small></article></div></section>
+<section id="s7"><h2>论文与专利导读</h2><p>读论文先看工况，读专利先看权利要求。点击标题打开原始资料或出版机构的收录页。</p><div id="papers"></div><h3>基础公式 · NASA Glenn</h3><div class="buttons" id="refs"></div></section>
+<section id="s8"><h2>随堂自测</h2><div id="quiz"></div></section>
+<footer>可回收火箭互动课　·　2026 年 12 月版 <a href="#home">回到开头 ↑</a></footer>
+</main>
+<script src="usa.js"></script><script src="china.js"></script><script src="reading.js"></script><script src="landing.js"></script><script src="app.js"></script>
+</body></html>

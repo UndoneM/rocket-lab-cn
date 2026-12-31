@@ -1,0 +1,114 @@
+const $ = id => document.getElementById(id)
+const models = [...window.usa,...window.china]
+const link = ([title,url]) => '<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>'
+function showModel(i){
+ const m=models[i]
+ $('case').innerHTML='<h3>'+m.english+'　·　'+m.focus+'</h3><p>'+m.summary+'</p><div class="pair">'+m.sections.map(([t,p])=>'<article><h3>'+t+'</h3><p>'+p+'</p></article>').join('')+'</div><div class="buttons">'+m.sources.map(link).join('')+'</div>'
+ Array.from($('models').children).forEach((el,k)=>{el.classList.toggle('on',i===k);el.setAttribute('aria-pressed',i===k)})
+}
+models.forEach((m,i)=>{
+ const b=document.createElement('button')
+ b.textContent=m.name
+ b.onclick=()=>showModel(i)
+ $('models').append(b)
+})
+showModel(0)
+$('papers').innerHTML=window.reading.map(r=>'<article><small>'+r.type+'　/　'+r.meta+'</small><h3>'+link([r.title,r.url])+'</h3><p>'+r.lesson+'</p><b>读到这里要留意　</b>'+r.limit+'</article>').join('')
+$('refs').innerHTML=[['推力','rocket-thrust-equation'],['比冲','specific-impulse'],['火箭方程','ideal-rocket-equation'],['动压','dynamic-pressure']].map(([t,u])=>link([t,'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/'+u+'/'])).join('')
+function update(){
+ const fuel=+$('fuel').value, n=+$('uses').value
+ const dv=300*9.80665*Math.log(500/(100+fuel))
+ const max=300*9.80665*Math.log(5)
+ $('fuelOut').textContent=fuel+' 吨'
+ $('dv').textContent=dv.toFixed(0)+' m/s'
+ $('fill').style.width=100*dv/max+'%'
+ $('loss').textContent='与不预留相比，理想速度增量减少 '+(max-dv).toFixed(0)+' m/s（橙色部分）。'
+ $('calc').textContent='起飞质量 m₀ 为 500 吨，关机分级前质量 m₁ 为 '+(100+fuel)+' 吨。Δv = 300 × 9.80665 × ln(500 / '+(100+fuel)+') ≈ '+dv.toFixed(0)+' m/s。'
+ $('count').textContent=n+' 次'
+ $('cost').textContent='每次 150 / '+n+' + 25 = '+(150/n+25).toFixed(1)+'，'+(n===2?'刚好持平':n>2?'低于 100':'高于 100')
+}
+$('fuel').oninput=$('uses').oninput=update
+update()
+for(let i=0;i<100;i++){
+ $('stars').innerHTML+='<circle cx="'+(i*157%520)+'" cy="'+(i*i*31%193)+'" r="'+(.4+i%5*.18)+'" fill="white" opacity=".55"/>'
+ $('ripples').innerHTML+='<path d="M'+(i*157%520)+' '+(270+i*i%43)+'h'+(4+i%16)+'" stroke="#9ee9ee" opacity=".3"/>'
+}
+const route=$('route'),len=route.getTotalLength()
+$('trail').setAttribute('d',route.getAttribute('d'))
+let split=0
+while(split<len && route.getPointAtLength(split).x<179)split++
+function fly(){
+ const t=+$('time').value, d=t<40?t*split/40:split+(t-40)*(len-split)/60, p=route.getPointAtLength(d)
+ const stage=t<40?0:t<54?1:t<73?2:t<91?3:4
+ const [title,info]=[
+ ['上升','一级推动整箭爬升并逐渐转弯。图中放大显示一级，省略上面级外形。'],
+ ['分级','二级沿橙色路线继续加速。一级脱离后改变姿态，让发动机朝向来流。'],
+ ['滑行','一级沿航向飞向海上回收区。高空空气稀薄，姿控喷口可以帮助转向。'],
+ ['再入','一级下降到更稠密的大气中。发动机短时反推减速，栅格舵修正姿态。'],
+ ['着陆','一级再次点火，展开支腿。接触甲板时，还要控制相对速度和倾角。']
+ ][stage]
+ const angle=t<40?t*1.55:t<54?62-(t-40)*10:t<90?-78+(t-54)*2.1:0
+ $('booster').setAttribute('transform','translate('+p.x+' '+(p.y-32*Math.pow(t/100,8)-32*Math.pow(1-t/100,8))+') rotate('+angle+') scale(.64)')
+ $('trail').setAttribute('stroke-dasharray',d+' '+(len+1))
+ $('legs').style.display=t>=94?'':'none'
+ $('plume').style.display=t<40||t>=73&&t<82||t>=91&&t<100?'':'none'
+ $('phase').textContent='0'+(stage+1)+'　'+title
+ $('caption').textContent=info
+}
+$('time').oninput=fly
+fly()
+const questions=[
+ ['一级成功落船，卫星一定已经入轨吗？',['一定','还不能判断'],1,'一级返回与二级入轨要分别查看任务记录。'],
+ ['同样的净减速度下，下落速度翻倍，需要几倍制动距离？',['两倍','四倍'],1,'由 v² = 2ah 可知，制动距离与速度的平方成正比。'],
+ ['同一枚一级飞了十次，哪一项可以直接按十次分摊？',['一级初始制造费','每次出海的费用'],0,'每次出海都要重新支付船队的运营费用。']
+]
+questions.forEach(([q,choices,right,why],i)=>{
+ const a=document.createElement('article')
+ a.innerHTML='<h3>'+(i+1)+'　'+q+'</h3><div class="buttons"></div><div role="status"></div>'
+ choices.forEach((c,j)=>{
+  const b=document.createElement('button')
+  b.textContent=c
+  b.onclick=()=>{
+   a.querySelectorAll('button').forEach(el=>el.classList.toggle('on',el===b))
+   a.lastChild.textContent=(j===right?'答对了。':'再想一想。')+why
+  }
+  a.querySelector('.buttons').append(b)
+ })
+ $('quiz').append(a)
+})
+const mobile=matchMedia('(max-width:1000px)')
+function fold(v){document.body.classList.toggle('fold',v);$('menu').setAttribute('aria-expanded',!v)}
+fold(mobile.matches)
+mobile.onchange=()=>fold(mobile.matches)
+$('close').onclick=()=>fold(true)
+$('menu').onclick=()=>fold(!document.body.classList.contains('fold'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fold(true)})
+document.querySelector('main').addEventListener('click',e=>{if(mobile.matches&&!e.target.closest('#menu'))fold(true)})
+function addNav(el,id,title,keywords='',sub=false,model){
+ const a=document.createElement('a')
+ a.href='#'+id
+ a.textContent=title
+ a.className=sub?'sub':''
+ a.dataset.key=title+keywords
+ a.onclick=()=>{if(model!==undefined)showModel(model);if(mobile.matches)fold(true)}
+ $(el).append(a)
+}
+addNav('toc','home','首页 · 回收过程')
+const sections=[...document.querySelectorAll('main > section')]
+sections.forEach((s,i)=>{
+ const title=s.querySelector('h2'),num='0'+(i+1)
+ addNav('toc',s.id,num+'　'+title.textContent,i===4?'':s.textContent)
+ addNav('short',s.id,num+' '+['入轨','分级','返回','着陆','型号','复飞','文献','自测'][i])
+ title.innerHTML='<span>'+num+'</span>'+title.textContent
+ if(i===4)models.forEach((m,j)=>addNav('toc',s.id,m.name,JSON.stringify(m),true,j))
+})
+$('search').oninput=()=>{
+ const clean=s=>s.toLowerCase().replace(/\s/g,'')
+ for(const a of $('toc').children)a.hidden=!clean(a.dataset.key).includes(clean($('search').value))
+}
+function highlight(){
+ const active=sections.filter(s=>s.getBoundingClientRect().top<=105).pop()?.id||'home'
+ document.querySelectorAll('nav a:not(.sub)').forEach(a=>a.classList.toggle('on',a.hash==='#'+active))
+}
+window.addEventListener('scroll',highlight,{passive:true})
+highlight()
