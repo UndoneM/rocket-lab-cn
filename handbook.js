@@ -1,0 +1,65 @@
+(() => {
+ const $=id=>document.getElementById(id)
+ const entries=[
+ ['design','薄壁筒膜应力','σθ = pR/t','p 为内外压差，R 为半径，t 为壁厚。只适用于远离端部与开孔的薄壳膜应力。'],
+ ['flex','线性模态','det(K − ω²M) = 0','M 为质量矩阵，K 为刚度矩阵，ω 是无阻尼固有角频率，单位 rad/s。'],
+ ['s1','净推力','F = ṁvₑ + (pₑ − pₐ)Aₑ','稳态单出口，ṁ 是正的排出质量流率。环境压力会改变压力推力。'],
+ ['energy','比冲','Iₛₚ = F / (ṁg₀)','单位 s。g₀ = 9.80665 m/s² 为标准重力加速度，与当地重力分开使用。'],
+ ['s2','理想速度增量','Δv = c ln(m₀/m₁)','c 为有效排气速度，m₀、m₁ 为同一动力段始末的质量。分级前后分别计算。'],
+ ['ballistics','动压与气动力','q = ρV²/2，D = qCᴅA','V 取相对空气的速度。阻力系数 Cᴅ 与参考面积 A 必须来自同一套定义。'],
+ ['orbits','轨道速度','v² = μ(2/r − 1/a)','二体模型，r 为地心距，a 为半长轴。μ 用 km³/s² 时，距离用 km，速度用 km/s。'],
+ ['elements','轨道面法向','h = r × v','位置矢量与速度矢量在同一惯性系中表示。单位质量角动量垂直于轨道面。'],
+ ['feedback','阻尼比','ζ = c / (2√(kJ))','转动惯量 J、黏性阻尼 c 和等效扭转刚度 k 构成的单轴系统。ζ 是无量纲量。'],
+ ['s4','制动距离','d = v₀²/(2a)','向上净加速度 a 必须为正且恒定，v₀ 为初始下降速率。']
+ ]
+ $('formulaIndex').innerHTML=entries.map(([id,title,formula,note])=>'<a href="#'+id+'"><b>'+title+' ↗</b><span>'+formula+'</span><small>'+note+'</small></a>').join('')
+ const box=document.createElement('article')
+ box.className='budget'
+ box.innerHTML=`<h3>质量敏感度　同样多带一吨，为什么代价会变？</h3>
+ <p>一级的结构加强件和回收预留推进剂在分离前都留在箭上。固定起飞质量时，多带其中任何一项，都要减少上升段可消耗的推进剂。对速度增量的影响可以用同一条曲线估算。</p>
+ <div class="pair"><div><svg viewBox="0 0 410 290" role="img" aria-label="预留质量与一级理想速度增量，曲线上标出当前工作点和局部切线"></svg>
+ <small>青线为理想速度增量，橙色虚线为当前点的切线。竖线对应上方的预留质量。</small></div>
+ <div><label>回收预留量 R　<output></output><input type="range" min="0" max="100" value="30"></label>
+ <label>有效比冲 I<sub>sp</sub>　<output></output><input type="range" data-isp min="240" max="360" value="300"></label>
+ <div class="eq">∂Δv / ∂R = −I<sub>sp</sub> g₀ / (100 + R)</div><p class="budget-live"></p></div></div>
+ <details><summary>从微元动量平衡推导曲线与切线</summary>
+ <p>沿速度方向取正，质量 m 的箭体在极短时间内排出 −dm 的推进剂，dm &lt; 0。用有效排气速度 c 把喷口压强项计入等效动量通量。忽略外力冲量，保留一阶小量。</p>
+ <div class="eq">mv = (m + dm)(v + dv) + (−dm)(v − c)<br>m dv = −c dm<br>Δv = −∫<sub>m₀</sub><sup>m₁</sup> c dm/m = c ln(m₀/m₁)</div>
+ <p>当比冲近似恒定，c = I<sub>sp</sub>g₀。代入 m₀ = 500 t，m₁ = (100 + R) t。令 R 以吨计，对 R 求导便得到图中的切线斜率。二阶导数 c/(100 + R)² 为正，所以曲线逐渐变平。</p>
+ <p>如果增加一吨加强件时允许起飞质量也增加一吨，分子和分母都会变。此时一阶变化率为 c(1/m₀ − 1/m₁)，不能套用上图的固定起飞质量斜率。两种约束对应不同的工程问题。</p></details>
+ <p><b>工程边界</b>　图中仅计算一级理想速度增量。重力损失、气动阻力、飞行姿态和二级任务都没有纳入。结果不能直接换算为真实运力。</p>
+ <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/">NASA Glenn · 理想火箭方程 ↗</a>`
+ $('s2').append(box)
+ const [reserve,isp]=box.querySelectorAll('input'),out=box.querySelectorAll('output')
+ const fuel=$('fuel')
+ function chart(){
+  const R=+fuel.value,c=+isp.value*9.80665
+  reserve.value=R;out[0].value=R+' t';out[1].value=isp.value+' s'
+  const f=x=>c*Math.log(500/(100+x)),slope=-c/(100+R),X=x=>52+x*3.27,Y=y=>245-y*.035
+  let svg='<g fill="#daedf1" font-size="13"><text x="12" y="20">Δv / (m/s)</text><text x="213" y="284" text-anchor="middle">回收预留量 R / t</text>'
+  for(let n=0;n<=6;n++){
+   const y=Y(n*1000)
+   svg+='<path d="M52 '+y+'H379" stroke="#385565"/><text x="46" y="'+(y+4)+'" text-anchor="end">'+(n*1000)+'</text>'
+  }
+  for(let n=0;n<=100;n+=20)svg+='<text x="'+X(n)+'" y="262" text-anchor="middle">'+n+'</text>'
+  const a=Math.max(0,R-28),b=Math.min(100,R+28)
+  const coord=x=>X(x)+' '+Y(f(R)+slope*(x-R))
+  const curve=Array.from({length:101},(_,x)=>X(x)+','+Y(f(x))).join(' ')
+  box.querySelector('svg').innerHTML=svg+'</g><polyline fill="none" stroke="#60e5d1" stroke-width="3" points="'+curve+'"/><path d="M'+coord(a)+'L'+coord(b)+'M'+coord(R)+'V245" stroke="#ffbe63" stroke-dasharray="6 4" stroke-width="2"/><circle cx="'+X(R)+'" cy="'+Y(f(R))+'" r="5" fill="#ffbe63"/>'
+  box.querySelector('.budget-live').textContent='当前 Δv 为 '+f(R).toFixed(1)+' m/s。切线斜率为 '+slope.toFixed(2)+' (m/s)/t。在该点附近，每增加 0.1 t 预留量，理想速度增量约减少 '+(-slope*.1).toFixed(2)+' m/s。'
+  $('isp-now').textContent=isp.value
+ }
+ fuel.addEventListener('input',chart)
+ reserve.oninput=()=>{fuel.value=reserve.value;fuel.dispatchEvent(new Event('input'))}
+ isp.oninput=()=>fuel.dispatchEvent(new Event('input'))
+ chart()
+ const cost=document.createElement('div')
+ cost.className='cost-sketch'
+ $('cost').after(cost)
+ function costs(){
+  const n=+$('uses').value
+  const f=i=>174-(150/i+25)*.8,x=i=>36+(i-1)*16.6
+  cost.innerHTML='<svg viewBox="0 0 380 210" role="img" aria-label="单次分摊成本随复飞次数下降，第二次持平"><path d="M36 20V174H354" stroke="#577687" fill="none"/><path d="M36 94H354" stroke="#b66418" stroke-dasharray="5 4"/><polyline stroke="#00726e" stroke-width="2.5" fill="none" points="'+Array.from({length:20},(_,i)=>x(i+1)+','+f(i+1)).join(' ')+'"/><circle cx="'+x(n)+'" cy="'+f(n)+'" r="5" fill="#bc561b"/><g font-size="13" fill="#16394c"><text x="5" y="15">单次相对成本</text><text x="5" y="98">100</text><text x="201" y="86">一次性一级成本</text><text x="33" y="191">1</text><text x="49" y="191">2</text><text x="338" y="191">20</text><text x="146" y="201">总飞行次数</text></g></svg>'
+ }
+ $('uses').addEventListener('input',costs);costs()
+})()

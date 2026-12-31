@@ -17,13 +17,14 @@ $('papers').innerHTML=window.reading.map(r=>'<article><small>'+r.type+'　/　'+
 $('refs').innerHTML=[['推力','rocket-thrust-equation'],['比冲','specific-impulse'],['火箭方程','ideal-rocket-equation'],['动压','dynamic-pressure']].map(([t,u])=>link([t,'https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/'+u+'/'])).join('')
 function update(){
  const fuel=+$('fuel').value, n=+$('uses').value
- const dv=300*9.80665*Math.log(500/(100+fuel))
- const max=300*9.80665*Math.log(5)
+ const isp=+document.querySelector('.budget [data-isp]').value
+ const dv=isp*9.80665*Math.log(500/(100+fuel))
+ const max=isp*9.80665*Math.log(5)
  $('fuelOut').textContent=fuel+' 吨'
  $('dv').textContent=dv.toFixed(0)+' m/s'
  $('fill').style.width=100*dv/max+'%'
  $('loss').textContent='与不预留相比，理想速度增量减少 '+(max-dv).toFixed(0)+' m/s（橙色部分）。'
- $('calc').textContent='起飞质量 m₀ 为 500 吨，关机分级前质量 m₁ 为 '+(100+fuel)+' 吨。Δv = 300 × 9.80665 × ln(500 / '+(100+fuel)+') ≈ '+dv.toFixed(0)+' m/s。'
+ $('calc').textContent='起飞质量 m₀ 为 500 吨，关机分级前质量 m₁ 为 '+(100+fuel)+' 吨。Δv = '+isp+' × 9.80665 × ln(500 / '+(100+fuel)+') ≈ '+dv.toFixed(0)+' m/s。'
  $('count').textContent=n+' 次'
  $('cost').textContent='每次 150 / '+n+' + 25 = '+(150/n+25).toFixed(1)+'，'+(n===2?'刚好持平':n>2?'低于 100':'高于 100')
 }
@@ -68,14 +69,14 @@ const questions=[
  ['同一枚一级飞了十次，哪一项可以直接按十次分摊？',['一级初始制造费','每次出海的费用'],0,'每次出海都要重新支付船队的运营费用。']
 ]
 questions.forEach(([q,choices,right,why],i)=>{
- const a=document.createElement('article')
- a.innerHTML='<h3>'+(i+1)+'　'+q+'</h3><div class="buttons"></div><div role="status"></div>'
+ const a=document.createElement('details')
+ a.innerHTML='<summary>'+q+'</summary><div class="buttons"></div><div role="status"></div>'
  choices.forEach((c,j)=>{
   const b=document.createElement('button')
   b.textContent=c
   b.onclick=()=>{
    a.querySelectorAll('button').forEach(el=>el.classList.toggle('on',el===b))
-   a.lastChild.textContent=(j===right?'答对了。':'再想一想。')+why
+   a.lastChild.textContent=(j===right?'判断依据　':'需要修正　')+why
   }
   a.querySelector('.buttons').append(b)
  })
@@ -98,7 +99,7 @@ function addNav(el,id,title,keywords='',sub=false,model){
  a.onclick=()=>{if(model!==undefined)showModel(model);if(mobile.matches)fold(true)}
  $(el).append(a)
 }
-addNav('toc','home','首页 · 回收过程')
+addNav('toc','home','概览与专题索引')
 const chapters=[...document.querySelectorAll('main > .chapter')]
 const keywords={
  gallery:'3D spacex Raptor Starship Falcon Dragon 猛禽 三维 火箭模型',
@@ -125,7 +126,7 @@ const groups=chapters.map((chapter,i)=>{
  links.className='chapter-links'
  for(const topic of topics){
   const name=topic.querySelector('.topic-title').textContent
-  const key=topic.id==='s5'?'':topic.innerText+' '+(keywords[topic.id]||'')+' '+[...topic.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' ')
+  const key=topic.id==='s5'?'':topic.innerText+' '+[...topic.querySelectorAll('details')].map(d=>d.textContent).join(' ')+' '+(keywords[topic.id]||'')+' '+[...topic.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' ')
   addNav('toc',topic.id,name,key,true)
   group.append($('toc').lastChild)
   const link=document.createElement('a')

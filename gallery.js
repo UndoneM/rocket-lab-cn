@@ -22,7 +22,7 @@ host.innerHTML=`<h3 class="topic-title">SpaceX 三维展厅</h3>
 const q=s=>host.querySelector(s),stage=q('#g-stage'),note=q('.g-notice'),tools=[...host.querySelectorAll('.g-tools button')],tabs=[...host.querySelectorAll('.g-tabs button')]
 const load=url=>new Promise((ok,fail)=>{const el=document.createElement('script');el.src=url;el.onload=ok;el.onerror=fail;document.head.append(el)})
 const assets=window.rocketAssets={},pending={}
-let current=0,renderer,scene,camera,ctrl,T,loader,obj,serial=0,active=false,auto=false,library
+let current=0,renderer,scene,camera,ctrl,T,loader,obj,serial=0,auto=false,library
 function draw(){if(renderer)renderer.render(scene,camera)}
 function setup(){
  T=R3.T
@@ -58,7 +58,19 @@ function raptor(data){
 }
 function view(n=0){
  if(!ctrl)return
- if(n===5){auto=!auto;tools[5].textContent=auto?'停止转动':'自动转动';if(auto&&active)spin();return}
+ if(n===5){
+  auto=!auto
+  tools[5].textContent=auto?'停止转动':'自动转动'
+  if(auto && Math.abs(Math.sin(ctrl.getPolarAngle()))<.08){
+   const distance=camera.position.distanceTo(ctrl.target)
+   const sign=camera.position.y>ctrl.target.y?1:-1
+   camera.position.set(0,sign*Math.cos(.35),Math.sin(.35)).multiplyScalar(distance).add(ctrl.target)
+   ctrl.update()
+  }
+  spin()
+  return
+ }
+ if(n<3 && auto){auto=false;tools[5].textContent='自动转动';spin()}
  if(n===3||n===4)camera.position.sub(ctrl.target).multiplyScalar(n===3?.75:1.33).add(ctrl.target)
  else{
  ctrl.target.set(0,0,0)
@@ -66,9 +78,25 @@ function view(n=0){
  }
  ctrl.update();draw()
 }
-let frame
-function spin(){cancelAnimationFrame(frame);if(active&&auto&&ctrl){ctrl.autoRotate=true;ctrl.autoRotateSpeed=1.3;ctrl.update();ctrl.autoRotate=false;frame=requestAnimationFrame(spin)}}
-new IntersectionObserver(([e])=>{active=e.isIntersecting;spin()}).observe(stage)
+let frame,lastTime
+function spin(){
+ cancelAnimationFrame(frame)
+ lastTime=0
+ if(!auto||!ctrl||!obj)return
+ function rotate(now){
+  const rect=stage.getBoundingClientRect()
+  if(rect.bottom<=0||rect.top>=innerHeight)return
+  ctrl.autoRotate=true
+  ctrl.autoRotateSpeed=1.3
+  ctrl.update(lastTime?Math.min(.1,(now-lastTime)/1000):1/60)
+  ctrl.autoRotate=false
+  lastTime=now
+  frame=requestAnimationFrame(rotate)
+ }
+ frame=requestAnimationFrame(rotate)
+}
+const visibility=new IntersectionObserver(()=>spin())
+visibility.observe(stage)
 function dispose(g){g.traverse(o=>{if(!o.isMesh)return;o.geometry.dispose();for(const m of [].concat(o.material)){for(const tex of Object.values(m))if(tex?.isTexture)tex.dispose();m.dispose()}})}
 async function select(i){
  const [key,title,en,h,p,tip,href,more]=items[i],token=++serial
@@ -79,7 +107,7 @@ async function select(i){
  q('#g-more').href='#'+href;q('#g-more').textContent=more+' →'
  const [author,source]=i===0?['VoitAa','https://sketchfab.com/3d-models/none-2d3918a9edcb4eedbf2d180391113e3a']:i===2?['Clarence365','https://sketchfab.com/3d-models/spacex-starship-block-3-6f6c6f88a3eb4b4d822fdca66733fbb2']:['Space Radar','https://www.spaceradar.ai/models/'+key+'.glb']
  q('#g-credit').innerHTML='<a href="'+source+'">'+author+' · 模型来源 ↗</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
- stage.style.background='';note.removeAttribute('style')
+ delete stage.dataset.ready;stage.style.background='';note.removeAttribute('style');tools.forEach(b=>b.disabled=true)
  note.textContent='正在加载 '+title+'…'
  if(obj){scene.remove(obj);dispose(obj);obj=null;draw()}
  try{
@@ -95,10 +123,10 @@ async function select(i){
  obj.scale.setScalar(2/Math.max(s.x,s.y,s.z))
  if(i===7)obj.rotation.x=-Math.PI/2
  scene.add(obj);view();spin()
- note.textContent='';stage.dataset.ready=key
+ note.textContent='';stage.dataset.ready=key;tools.forEach(b=>b.disabled=false)
  }catch(e){console.error(e);delete pending[key];if(token===serial){
  stage.style.background='center / contain no-repeat url(models/'+key+'.webp)'
- note.textContent='静态预览 · 交互需要 WebGL 2'
+ note.textContent=renderer?'静态预览 · 三维资源加载失败，请重选模型':'静态预览 · 交互需要 WebGL 2'
  note.style.top='auto';note.style.bottom='58px'
  }}
 }

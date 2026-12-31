@@ -75,7 +75,7 @@
   const rx=(cx,pct)=>`<g transform="translate(${cx},${y})">
     <circle r="5" fill="#fff"/>
     ${pct>0?`<path stroke="#63ead7" stroke-width="5" d="M0 5V${5+pct*.38}"/><path fill="#63ead7" d="M-7 11L0 0 7 11Z"/>`:''}
-    <text x="${cx<200?-42:42}" y="${24+pct/2}" fill="#63ead7" font-weight="bold">${+pct.toFixed(1)}%</text></g>`
+    <text x="${cx<200?-45:45}" y="${23+pct*.16}" fill="#63ead7" font-weight="bold">${+pct.toFixed(1)}%</text></g>`
   demo.querySelector('svg').innerHTML=`
    <g font-size="17" text-anchor="middle" fill="white">
     <text x="200" y="25" fill="#91d2de">${suspended?'上端悬挂 · 下方筒段受拉':'下端支承 · 上方筒段受压'}</text>
