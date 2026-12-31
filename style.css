@@ -132,3 +132,14 @@ section{overflow-wrap:break-word}
 .cost-sketch{max-width:410px;margin:10px auto}
 .topic .eq{font-family:Cambria,"Microsoft YaHei",serif;font-weight:500}
 @media(max-width:760px){#formulaIndex{grid-template-columns:1fr}.chapter-head{padding:18px}.desk-links{font-size:14px;gap:7px 12px}.desk-links b{flex-basis:100%}}
+
+.g-head{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;pointer-events:none}
+.g-head .g-name{position:static;min-width:0;line-height:1.35}
+.g-modes{display:flex;flex:none;pointer-events:auto;border:1px solid #608799;border-radius:8px;overflow:hidden;background:#092537}
+.g-modes button{font-size:14px;line-height:1.4;background:transparent;color:#def4f3;border:0;border-radius:0;padding:6px 13px}
+.g-modes button[aria-pressed=true]{background:#ffcf79;color:#112f43}
+.g-modes button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#g-stage canvas{cursor:grab;user-select:none}
+#g-stage.is-pan canvas{cursor:move}
+#g-stage canvas:active{cursor:grabbing}
+@media(max-width:600px){.g-modes button{padding:6px 10px;font-size:13px}.g-head{padding:7px 9px}}

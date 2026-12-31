@@ -14,12 +14,25 @@ const items=[
 const host=document.getElementById('gallery')
 host.innerHTML=`<h3 class="topic-title">SpaceX 三维展厅</h3>
 <div class="g-tabs">${items.map((d,i)=>'<button data-key="'+d[0]+'">'+d[1]+'</button>').join('')}</div>
-<div class="g-grid"><div class="g-view"><div id="g-stage"></div><div class="g-name"></div><div class="g-notice" role="status"></div>
+<div class="g-grid"><div class="g-view"><div id="g-stage"></div><div class="g-head"><div class="g-name"></div>
+<div class="g-modes" role="group" aria-label="拖动方式"><button type="button" aria-pressed="true">旋转</button><button type="button" aria-pressed="false">平移</button></div></div><div class="g-notice" role="status"></div>
 <div class="g-tools"><button>复位</button><button>仰视</button><button>俯视</button><button>放大</button><button>缩小</button><button>自动转动</button></div></div>
 <article><b id="g-no"></b><h3></h3><p></p><div class="g-try"></div><a id="g-more"></a></article></div>
-<div class="g-foot"><span>拖动旋转 · 滚轮或双指缩放 · 右键拖动平移</span><span id="g-credit"></span></div>
+<div class="g-foot"><span>选择旋转或平移后，用左键或单指拖动。Shift + 左键可临时平移，滚轮或双指缩放。</span><span id="g-credit"></span></div>
 <details><summary>模型来源、许可与显示说明</summary><p>这是第三方创作者依据公开外观制作的模型。每件展品独立缩放，不能跨图量尺寸。外壳下的管线走向、材料、版本细节以公开技术资料为准。</p><p>猛禽 3 由 VoitAa 创作，使用 <a href="https://github.com/AI-Mercenary/Raptor-3_SpaceX">AI-Mercenary 的压缩几何数据</a>，本站重新配色。星舰 Block 3 由 Clarence365 创作，文件来自 <a href="https://github.com/haskaomni/blueprint">Blueprint</a>。其余八件来自 <a href="https://www.spaceradar.ai/assets/">Space Radar</a>。全部模型按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名展示，做了离线封装、取景和布光调整。<a href="models/CREDITS.md">完整署名与原始链接</a></p></details>`
 const q=s=>host.querySelector(s),stage=q('#g-stage'),note=q('.g-notice'),tools=[...host.querySelectorAll('.g-tools button')],tabs=[...host.querySelectorAll('.g-tabs button')]
+const modes=[...host.querySelectorAll('.g-modes button')]
+let panMode=false
+function mode(pan){
+ panMode=pan
+ modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(pan))))
+ stage.classList.toggle('is-pan',pan)
+ if(ctrl){
+  ctrl.mouseButtons.LEFT=pan?T.MOUSE.PAN:T.MOUSE.ROTATE
+  ctrl.touches.ONE=pan?T.TOUCH.PAN:T.TOUCH.ROTATE
+ }
+}
+modes.forEach((b,i)=>b.onclick=()=>mode(i===1))
 const load=url=>new Promise((ok,fail)=>{const el=document.createElement('script');el.src=url;el.onload=ok;el.onerror=fail;document.head.append(el)})
 const assets=window.rocketAssets={},pending={}
 let current=0,renderer,scene,camera,ctrl,T,loader,obj,serial=0,auto=false,library
@@ -32,6 +45,23 @@ function setup(){
  scene=new T.Scene()
  camera=new T.PerspectiveCamera(32,1,.01,100)
  ctrl=new R3.OrbitControls(camera,renderer.domElement)
+ mode(panMode)
+ const canvas=renderer.domElement
+ // OrbitControls inverts the chosen mouse action when a modifier is held.
+ canvas.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch')return
+  const modified=e.shiftKey||e.ctrlKey||e.metaKey
+  ctrl.mouseButtons.LEFT=panMode&&!modified?T.MOUSE.PAN:T.MOUSE.ROTATE
+  if(e.button===2)e.preventDefault()
+ },{capture:true})
+ for(const name of ['contextmenu','auxclick','mousedown','mouseup','pointerdown','pointerup','pointermove','mousemove']){
+  stage.addEventListener(name,e=>{
+   if(name==='contextmenu'||e.button===2||(e.buttons&2)){
+    if(e.cancelable)e.preventDefault()
+    e.stopPropagation()
+   }
+  })
+ }
  ctrl.minDistance=.45;ctrl.maxDistance=14
  ctrl.addEventListener('change',draw)
  scene.add(new T.HemisphereLight(0xe3f2ff,0x998374,1.65))
@@ -107,7 +137,7 @@ async function select(i){
  q('#g-more').href='#'+href;q('#g-more').textContent=more+' →'
  const [author,source]=i===0?['VoitAa','https://sketchfab.com/3d-models/none-2d3918a9edcb4eedbf2d180391113e3a']:i===2?['Clarence365','https://sketchfab.com/3d-models/spacex-starship-block-3-6f6c6f88a3eb4b4d822fdca66733fbb2']:['Space Radar','https://www.spaceradar.ai/models/'+key+'.glb']
  q('#g-credit').innerHTML='<a href="'+source+'">'+author+' · 模型来源 ↗</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
- delete stage.dataset.ready;stage.style.background='';note.removeAttribute('style');tools.forEach(b=>b.disabled=true)
+ delete stage.dataset.ready;stage.style.background='';note.removeAttribute('style');[...tools,...modes].forEach(b=>b.disabled=true)
  note.textContent='正在加载 '+title+'…'
  if(obj){scene.remove(obj);dispose(obj);obj=null;draw()}
  try{
@@ -123,7 +153,7 @@ async function select(i){
  obj.scale.setScalar(2/Math.max(s.x,s.y,s.z))
  if(i===7)obj.rotation.x=-Math.PI/2
  scene.add(obj);view();spin()
- note.textContent='';stage.dataset.ready=key;tools.forEach(b=>b.disabled=false)
+ note.textContent='';stage.dataset.ready=key;[...tools,...modes].forEach(b=>b.disabled=false)
  }catch(e){console.error(e);delete pending[key];if(token===serial){
  stage.style.background='center / contain no-repeat url(models/'+key+'.webp)'
  note.textContent=renderer?'静态预览 · 三维资源加载失败，请重选模型':'静态预览 · 交互需要 WebGL 2'
