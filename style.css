@@ -52,3 +52,13 @@ footer{display:flex;justify-content:space-between;padding:22px 0;font-size:14px}
 @media(max-width:1000px){main{margin:auto}aside{box-shadow:0 0 0 100vw #081a3055}}
 @media(max-width:760px){.pair,.hero{grid-template-columns:1fr;gap:14px}.hero{padding:26px 0}.buttons{margin:12px 0}article{padding:15px}h1{font-size:39px}h2{font-size:19px}.panel{padding:12px 16px}#menu,.repo{padding:6px}.top{gap:6px}#short{scrollbar-width:none}body{font-size:15px}footer{font-size:12px}}
 [hidden]{display:none!important}button{font-size:15px;padding:8px 13px}
+
+#toc a{font-size:15px;padding:6px 8px}#toc .sub{padding:2px 0 2px 36px;font-size:13px}
+#short{min-width:0;flex:1}#short a{padding:4px 7px}
+.links2{font-size:14px;font-weight:600}
+.eq{overflow-wrap:anywhere}
+#coast output{color:var(--teal);font-weight:bold}
+#coast h3{margin-top:24px}
+section>h2{position:relative}
+section{overflow-wrap:break-word}
+@media(max-width:540px){.buttons a,.buttons button{white-space:normal}.links2{line-height:2.4}article{min-width:0}}

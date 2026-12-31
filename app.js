@@ -58,6 +58,11 @@ function fly(){
 $('time').oninput=fly
 fly()
 const questions=[
+ ['地面脐带断开后，箭上设备仍需工作，哪项测试最能暴露接口问题？',['检查整流罩外形','模拟地面供电转箭上供电'],1,'切换瞬间的电压和通信连续性需要联合验证。'],
+ ['闭式膨胀循环中，涡轮工质主要从哪里吸热？',['推力室冷却通道','外界空气'],0,'燃料带走壁面热量，随后膨胀做功。'],
+ ['两台发动机标出的推力不同，先核对什么？',['海平面还是真空、单机还是整级','喷管颜色'],0,'环境压强会影响压力推力，整级可能还包含多台发动机。'],
+ ['竖直滑行到最高点的瞬间，重力加速度如何变化？',['变为零','仍然向下'],1,'顶点速度瞬时为零，重力仍存在。'],
+ ['从低圆轨道做霍曼转移，到达远地点时为什么还要加速？',['把近地点抬高到目标圆轨道','抵消所有轨道速度'],0,'转移椭圆远地点的速度小于当地圆轨道速度。'],
  ['一级成功落船，卫星一定已经入轨吗？',['一定','还不能判断'],1,'一级返回与二级入轨要分别查看任务记录。'],
  ['同样的净减速度下，下落速度翻倍，需要几倍制动距离？',['两倍','四倍'],1,'由 v² = 2ah 可知，制动距离与速度的平方成正比。'],
  ['同一枚一级飞了十次，哪一项可以直接按十次分摊？',['一级初始制造费','每次出海的费用'],0,'每次出海都要重新支付船队的运营费用。']
@@ -96,18 +101,24 @@ function addNav(el,id,title,keywords='',sub=false,model){
 addNav('toc','home','首页 · 回收过程')
 const sections=[...document.querySelectorAll('main > section')]
 sections.forEach((s,i)=>{
- const title=s.querySelector('h2'),num='0'+(i+1)
- addNav('toc',s.id,num+'　'+title.textContent,i===4?'':s.textContent)
- addNav('short',s.id,num+' '+['入轨','分级','返回','着陆','型号','复飞','文献','自测'][i])
+ const title=s.querySelector('h2'),num=String(i+1).padStart(2,'0')
+ addNav('toc',s.id,num+'　'+title.textContent,s.id==='s5'?'':s.innerText+' '+({systems:'地面级 一级 二级 航电 热防护',power:'泵 喷注器 喷管 冷却',ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',design:'薄壁圆筒 屈曲 应力 模态'}[s.id]||'')+' '+[...s.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' '))
+ addNav('short',s.id,num+' '+['结构','设计','入轨','发动机','图鉴','分级','弹道','轨道','返回','着陆','猎鹰','星舰','对照','复飞','文献','自测'][i])
  title.innerHTML='<span>'+num+'</span>'+title.textContent
- if(i===4)models.forEach((m,j)=>addNav('toc',s.id,m.name,JSON.stringify(m),true,j))
+ if(s.id==='s5')models.forEach((m,j)=>addNav('toc',s.id,m.name,JSON.stringify(m),true,j))
 })
 $('search').oninput=()=>{
  const clean=s=>s.toLowerCase().replace(/\s/g,'')
  for(const a of $('toc').children)a.hidden=!clean(a.dataset.key).includes(clean($('search').value))
 }
+let lastSection
 function highlight(){
  const active=sections.filter(s=>s.getBoundingClientRect().top<=105).pop()?.id||'home'
+ if(lastSection===active)return
+ lastSection=active
+ const item=$('short').querySelector('a[href="#'+active+'"]')
+ if(item)$('short').scrollLeft=item.offsetLeft-$('short').offsetLeft-30
+ else $('short').scrollLeft=0
  document.querySelectorAll('nav a:not(.sub)').forEach(a=>a.classList.toggle('on',a.hash==='#'+active))
 }
 window.addEventListener('scroll',highlight,{passive:true})

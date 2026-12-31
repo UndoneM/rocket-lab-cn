@@ -1,0 +1,119 @@
+(() => {
+  const root = document.getElementById('falcon2')
+  if (!root) return
+  const versions = [
+    ['2010','v1.0','最初的九宫格','一级用九台 Merlin 1C，排成三行三列。切换到下一代，看左下角的尾视图。发动机数量相同，外围八台的位置却变了。早期任务常搭载货运龙飞船，图中画出飞船与后方的非加压舱。'],
+    ['2013','v1.1','九台发动机换了一副骨架','2013 年 9 月的 CASSIOPE 任务使用升级版。Merlin 1D 装进新的 Octaweb 推力结构，八台环绕中心一台。每台发动机都有相对独立的安装空间，结构更短、更轻。图示为早期卫星任务，后来的 v1.1 还试验了着陆腿。'],
+    ['2015','Full Thrust','分级后，一级也有了目的地','全推力型在 2015 年 12 月实现一级陆地着陆。留意一级两端的变化：上端的栅格舵调整姿态，下端的支腿承担触地载荷。这些回收装置经过多次任务逐步验证，不能仅凭有无支腿判断版本。'],
+    ['2018','Block 5','从回收一枚到反复使用','Block 5 属于全推力系列。两级发动机性能提升，航电和推力结构也有改动。热防护的改进直接关系到一级回收后的检查与整修。箭体上最醒目的是黑色级间段，许多与寿命有关的变化从外面看不到。']
+  ]
+  const parts = [
+    ['载荷端','标准整流罩包住卫星，保护它穿越稠密大气。卫星的惯性载荷经适配器传给二级。两半罩壳分离后，卫星仍连接着二级，要到目标轨道才能释放。','注意罩壳和卫星的连接位置。抛罩与释放卫星是两件事。'],
+    ['二级','较短的二级贮箱沿用了一级的许多材料和制造工艺。单台真空梅林配大膨胀比喷管，在背压很低的高空继续做功。飞行中段可关机滑行，随后再次点火。','发动机不工作时，二级可用冷氮气喷口调姿。留意分解图中露出的钟形喷管。'],
+    ['级间段','二级的大喷管藏在一级顶部的筒壳里。按现行用户手册，这个筒壳由碳纤维面板夹着铝蜂窝芯。面板相隔越远，同样曲率下两面的拉压应变差越大，这正是夹层结构提高抗弯刚度的关键。','真正分级时，上缘的锁扣释放，推杆把两级推开。级间段仍留在一级上。'],
+    ['一级贮箱','液氧与煤油分开贮存。蓝色表示液氧，金色表示 RP-1 煤油。现行构型的液氧箱主要靠壳体承载，煤油箱还有纵向加强件。箱壁同时承受内压、轴向载荷和弯曲。','把一只薄壁罐竖着压和侧着捏，感受它对载荷方向和局部凹陷有多敏感。'],
+    ['推力结构','发动机把反作用力传给安装点，推力结构再把九处集中力传入筒体。尾视图中，中心机对称轴穿过箭体中心，外围机的推力线有横向偏距。','若一台外围发动机的推力发生变化，除了总推力变化，还会产生绕质心的力矩。'],
+    ['回收机构','栅格舵位于一级上端，距离质心较远。气流经过偏转的舵面产生横向力，通过力臂改变箭体姿态。接地前发动机减速，四条腿展开形成支撑面。','假设接地质量相同，剩余竖直速度减半，支腿要吸收的竖直动能就只剩四分之一。']
+  ]
+  root.innerHTML = `
+  <style>
+  #falcon2 .f9row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  #falcon2 button{font-size:14px;padding:7px 11px}
+  #falcon2 [aria-pressed=true]{background:#006e68;color:white}
+  #falcon2 .f9versions button{flex:1 1 95px;line-height:1.45}
+  #falcon2 .f9versions small{display:block;letter-spacing:1px;font-weight:400}
+  #falcon2 .f9grid{display:grid;grid-template-columns:minmax(280px,40%) minmax(0,1fr);gap:20px;align-items:center}
+  #falcon2 .f9board{background:#0b2539;color:#c9ebef;padding:10px;border-radius:15px;text-align:center}
+  #falcon2 .f9board svg{width:100%;max-height:530px;display:block;margin:auto}
+  #falcon2 .f9board button{color:#d7edf3;background:#133850;border-color:#476575}
+  #falcon2 .f9board button[aria-pressed=true]{color:#112c43;background:#ffd07a}
+  #falcon2 .f9board .f9row{justify-content:center}
+  #falcon2 .f9slide{transition:transform .65s cubic-bezier(.4,0,.2,1)}
+  #falcon2 .f9open .f9nose{transform:translateY(-64px)}
+  #falcon2 .f9open .f9upper{transform:translateY(-40px)}
+  #falcon2 .f9open .f9base{transform:translateY(22px)}
+  #falcon2 .f9label{cursor:pointer;fill:#c8e2ec;font-size:14px}
+  #falcon2 .f9label:hover,#falcon2 .f9label.f9active{fill:#ffd074;font-weight:700}
+  #falcon2 .f9note{padding:12px 14px;background:#ebf7f5;border-left:3px solid #007c75}
+  #falcon2 article{padding:16px}
+  @media(max-width:780px){#falcon2 .f9grid{grid-template-columns:minmax(0,1fr);gap:10px}#falcon2 .f9versions button{flex-basis:40%}#falcon2 .f9board svg{max-height:420px}}
+  @media(prefers-reduced-motion:reduce){#falcon2 .f9slide{transition:none}}
+  </style>
+  <p>先从尾部看九台发动机怎么排，再把整箭拆开，看二级喷管藏在哪里。切换年代，比较同一个部件在不同任务中的作用。</p>
+  <div class="f9row f9versions">${versions.map(([year,name])=>`<button><small>${year}</small>${name}</button>`).join('')}</div>
+  <div class="f9grid">
+  <div class="f9board"><div class="f9row"><button>整箭</button><button>分解剖视</button></div>
+  <svg viewBox="0 0 310 470" aria-label="猎鹰九号侧视图与发动机尾视图"></svg>
+  <small>结构示意 · 部件间距与宽度经夸张</small></div>
+  <div><div class="f9story" aria-live="polite"></div>
+  <div class="f9row f9tabs"></div><article aria-live="polite"></article>
+  </div></div>
+  <details><summary>资料核对 · 版本与图示的边界</summary>
+  <p>四个年份代表四个演进节点。为便于比较，图中各版本选取代表性载荷和回收配置，剖面统一采用功能分区。分解图将推力结构移开以展示安装关系，实际飞行时它随一级返回。部件说明中的材料与分离机构以 2025 年版手册为准。</p>
+  <div class="f9row">
+  <a href="https://www.nasa.gov/blogs/spacex/2014/04/18/meet-the-octaweb/">NASA · 九机布局 ↗</a>
+  <a href="https://www.nasa.gov/wp-content/uploads/2018/07/spacexcrs-3_presskit_042014.pdf#page=15">CRS-3 · 1C 与 1D ↗</a>
+  <a href="https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/">NASA · 首次陆地着陆 ↗</a>
+  <a href="https://www.spacex.com/media/falcon-users-guide-2025-03-14.pdf#page=17">SpaceX · 用户手册 §2 ↗</a>
+  </div></details>`
+  const all = s=>[...root.querySelectorAll(s)], el=s=>root.querySelector(s)
+  let version=3, current=2, open=true
+  const mark=(s,n)=>all(s).forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+  function select(n){
+    current=n
+    const [,text,tip]=n===0&&version===0?['','货运龙飞船的返回舱本身就是航天器。它下方的非加压舱可以承载舱外货物，两者一起接在二级上方。','切换到卫星任务，比较最上方如何变成两瓣式整流罩。']:parts[n]
+    mark('.f9tabs button',n)
+    all('.f9label').forEach((g,i)=>g.classList.toggle('f9active',i===n))
+    el('article').innerHTML=`<h3>${parts[n][0]} · ${['载荷怎样连接','谁接力加速','筒壳跟谁走','薄壳怎样承载','九股力如何汇合','飞行与着地'][n]}</h3><p>${text}</p><div class="f9note">${tip}</div>`
+  }
+  function mode(flag){
+    open=flag
+    mark('.f9board button',+open)
+    el('svg').classList.toggle('f9open',open)
+    all('.f9cut').forEach(g=>g.style.opacity=open?1:0)
+  }
+  function draw(v){
+    version=v
+    const [,name,title,story]=versions[v], h=[62,12,0,0][v]
+    mark('.f9versions button',v)
+    el('.f9story').innerHTML=`<h3>${name} · ${title}</h3><p>${story}</p>`
+    const shown=parts.slice(0,v>1?6:5)
+    el('.f9tabs').innerHTML=shown.map(([t])=>`<button>${t}</button>`).join('')
+    all('.f9tabs button').forEach((b,i)=>b.onclick=()=>select(i))
+    const array=Array.from({length:9},(_,i)=>{
+      const a=i*Math.PI/4,rad=i===8?0:29
+      const x=v?Math.cos(a)*rad:(i%3-1)*24,y=v?Math.sin(a)*rad:(Math.floor(i/3)-1)*24
+      return `<g transform="translate(${x},${y})"><circle r="10.5" stroke="#b9d2dc" stroke-width="2" fill="#173749"/><circle r="6.6" fill="#071422" stroke="#567285"/><circle r="2.6" fill="#ffbf67"/></g>`
+    }).join('')
+    const tanks=(top,bot,mid)=>`<rect x="133" y="${top}" width="36" height="${bot-top}" fill="url(#f9skin)"/><g class="f9cut"><rect x="137" y="${top+3}" width="28" height="${mid-top-4}" rx="12" fill="#3db3d9"/><rect x="137" y="${mid}" width="28" height="${bot-mid-3}" rx="11" fill="#e7a744"/><path d="M143 ${top+13}V${bot-11}" stroke="#fff" opacity=".55" stroke-width="2"/></g>`
+    el('svg').innerHTML=`
+    <defs><linearGradient id="f9skin"><stop stop-color="#829dac"/><stop offset=".3" stop-color="white"/><stop offset=".65" stop-color="#e6edf0"/><stop offset="1" stop-color="#7692a3"/></linearGradient>
+    <pattern id="f9mesh" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="#24445a" fill="none"/></pattern></defs>
+    <rect width="310" height="470" fill="url(#f9mesh)"/>
+    <g class="f9slide f9nose" style="translate:0 ${h}px">
+    ${v?`<path d="M133 145L125 132V112Q125 89 151 76Q177 89 177 112V132L169 145Z" fill="url(#f9skin)"/><path d="M151 77V145" stroke="#8598a4"/><path class="f9cut" d="M151 88Q171 98 171 114V131L165 140H151Z" fill="#213e55"/><path class="f9cut" d="M151 111H163V132H151ZM151 134H158L164 140H151Z" fill="#ffc269"/>`:`<path d="M133 145V111L143 94H159L169 111V145Z" fill="url(#f9skin)"/><path d="M133 115H169M133 121H169" stroke="#364d5e" stroke-width="4"/>`}
+    </g>
+    <g class="f9slide f9upper" style="translate:0 ${h}px">${tanks(145,199,178)}
+    <path d="M146 199H156Q155 213 165 226H137Q147 213 146 199Z" fill="url(#f9skin)" stroke="#536b7c"/>
+    <path d="M142 215H160M140 219H162M138 223H164" stroke="#668397"/></g>
+    <g transform="translate(0 ${h})"><rect x="133" y="199" width="36" height="34" fill="${v===3?'#23313e':'url(#f9skin)'}" stroke="#96b0ba"/>
+    ${v>1?'<path d="M133 205h-21v7h21M169 205h21v7h-21" stroke="#acbcc5" fill="#203847"/><path d="M113 208h19M170 208h19" stroke="#8fb0c1" stroke-width="5" stroke-dasharray="1 3"/>':''}</g>
+    ${tanks(233+h,402,339+h/2)}
+    ${v>1?'<path d="M133 335L124 401H133ZM169 335L178 401H169Z" fill="#273747" stroke="#a1b9c4"/>':''}
+    <g class="f9slide f9base"><rect x="132" y="402" width="38" height="10" fill="#546c7b" stroke="#b3c9d2"/>
+    ${[139,151,163].map(x=>`<path transform="translate(${x} 412)" d="M-3 0H3L6 15H-6Z" fill="url(#f9skin)"/>`).join('')}</g>
+    <g transform="translate(57 381)"><circle r="46" fill="#2d4a5f" stroke="#809cac"/>${array}</g>
+    <text x="57" y="454" text-anchor="middle" font-size="13" fill="#b4dfdf">${v?'八围一':'九宫格'} · 尾视</text>
+    ${shown.map(([t],i)=>{
+      const y=[114+h,170+h,215+h,276+h,414,377][i],dx=i===5?176:169
+      return `<g class="f9label f9slide ${['f9nose','f9upper','','','f9base',''][i]}"><path d="M${dx} ${y}h34" stroke="#6da9ba"/><circle cx="${dx}" cy="${y}" r="3"/><rect x="204" y="${y-17}" width="106" height="34" fill="transparent"/><text x="211" y="${y+5}">${t}</text></g>`
+    }).join('')}
+    <g font-size="13" fill="#adc9d7"><text x="10" y="24">F9 / ${versions[v][0]}</text><text x="10" y="48" fill="#79d9fe">● 液氧</text><text x="10" y="69" fill="#ffca77">● 煤油</text></g>`
+    all('.f9label').forEach((g,i)=>g.onclick=()=>select(i))
+    mode(open)
+    select(current>=shown.length?4:current)
+  }
+  all('.f9versions button').forEach((b,i)=>b.onclick=()=>draw(i))
+  all('.f9board button').forEach((b,i)=>b.onclick=()=>mode(!!i))
+  draw(version)
+})()

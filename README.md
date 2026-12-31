@@ -1,9 +1,13 @@
 ﻿# 可回收火箭 · 从起飞到复飞
 
-[打开互动课](https://undonem.github.io/rocket-lab-cn/)
+[打开第 2 版互动课](https://undonem.github.io/rocket-lab-cn/)
 
-从推力、圆轨道和分级入门，逐步学习姿态控制、着陆力学和复飞成本。第 5 节收录五组型号案例，第 7 节有论文、专利及基础公式出处。
+16 章中文互动教材，下载解压后直接打开 index.html 即可离线学习。文献和任务报告需要联网。
 
-下载并解压仓库，直接打开 index.html 即可离线使用。外部参考资料需要联网。
+- [分级与结构](https://undonem.github.io/rocket-lab-cn/#systems) 含地面、一级、上面级的 17 个部件，以及载荷路径和设计评审案例。
+- [发动机](https://undonem.github.io/rocket-lab-cn/#power) 含 5 种循环图、喷管实验和 18 款发动机对照。
+- [飞行力学](https://undonem.github.io/rocket-lab-cn/#ballistics) 从关机滑行到平面运动，再到二体轨道和霍曼转移。
+- [型号演化](https://undonem.github.io/rocket-lab-cn/#f9) 含猎鹰 9 号与星舰交互分解图。
+- 返回控制、着陆实验、五组型号任务、复飞成本、论文专利和自测沿用首版课程。
 
-轨迹为过程示意。实验使用简化模型和假设参数，不代表特定型号的飞行数据、控制程序或真实报价。
+示意图按教学需要调整比例，图中的飞行过程不代表实测遥测。各实验采用简化条件，不能替代工程设计与验证。发动机推力请按具体型号和工况解读。
