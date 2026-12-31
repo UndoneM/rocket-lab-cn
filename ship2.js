@@ -42,13 +42,13 @@
   #ship2 .sh-caption{font-weight:700;letter-spacing:1px;font-size:13px;color:#00746e}
   #ship2 .sh-aside hr{border:0;border-top:1px solid #d6e2e2;margin:16px 0}
   #ship2 .sh-piece{transition:transform .75s cubic-bezier(.22,.71,.23,1)}
-  #ship2 .sh-open .sh-piece{transform:translateY(var(--shift))}
+  #ship2.sh-open .sh-piece{transform:translateY(var(--shift))}
   #ship2 .sh-tag{cursor:pointer;outline:none}
   #ship2 .sh-tag:hover text,#ship2 .sh-tag:focus-visible text,#ship2 .sh-tag[aria-pressed=true] text{fill:#ffce79;font-weight:bold}
   #ship2 .sh-tag:hover path,#ship2 .sh-tag:focus-visible path,#ship2 .sh-tag[aria-pressed=true] path{stroke:#ffce79;stroke-width:2}
   #ship2 .sh-tag[aria-pressed=true] circle{fill:#ffca61;stroke:#fff}
-  #ship2 .sh-outer .sh-fluid{opacity:0}
-  #ship2 .sh-fluid{transition:opacity .35s}
+  #ship2 .sh-fluid{opacity:0;transition:opacity .35s}
+  #ship2.sh-cut .sh-fluid{opacity:1}
   #ship2 .sh-ends{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
   #ship2 .sh-ends svg{width:86px}
   #ship2 .sh-ends div{flex:1;min-width:140px;font-size:14px;line-height:1.65}
@@ -68,9 +68,9 @@
   <div class="sh-versions">${flights.map(([y,name],i)=>`<button data-year="${i}"><small>${y}</small>${name}</button>`).join('')}</div>
   <div class="sh-body">
     <div class="sh-plate">
-      <div class="sh-actions"><button data-act="open" aria-pressed="false">分解结构</button><button data-act="cut" aria-pressed="true">显示剖面</button><button data-act="next">下一部件 →</button></div>
+      <div class="sh-actions"><button data-act="open" aria-pressed="false">分解结构</button><button data-act="cut" aria-pressed="false">显示剖面</button><button data-act="next">下一部件 →</button></div>
       <div class="sh-svg"></div>
-      <small>颜色区分液态甲烷和液氧 · 结构示意，比例已调整</small>
+      <small class="sh-note" aria-live="polite">外观图 · 点击“显示剖面”查看贮箱</small>
     </div>
     <div class="sh-aside"><div class="sh-event"></div><hr><div class="sh-info" aria-live="polite"></div><div class="sh-ends"></div></div>
   </div>
@@ -106,9 +106,9 @@
   const nozzle=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M-2 0H2L3 5L6 14Q0 16-6 14L-3 5Z" fill="url(#sh-metal)" stroke="#0c2940"/>`
   const label=(id,y,right=false,x=right?217:163)=>`<g class="sh-tag" data-part="${id}" tabindex="0" role="button" aria-label="${parts[id][0]}" transform="translate(0 ${y})">
     <rect x="${right?230:1}" y="-17" width="149" height="34" fill="transparent"/>
-    <path d="M${x} 0H${right?245:135}" stroke="#80becc"/>
+    <path d="M${x} 0H${right?245:id===5?116:135}" stroke="#80becc"/>
     <circle cx="${x}" cy="0" r="4" fill="#7fefdc"/>
-    <text x="${right?251:129}" y="5" font-size="15" text-anchor="${right?'start':'end'}" fill="#e0f6f9">${parts[id][0]}</text></g>`
+    <text x="${right?251:id===5?110:129}" y="5" font-size="15" text-anchor="${right?'start':'end'}" fill="#e0f6f9">${parts[id][0]}</text></g>`
   const tank=(y,h,top)=>`<g class="sh-fluid"><rect x="167" y="${y}" width="46" height="${h}" rx="13" fill="url(#${top?'sh-ch4':'sh-lox'})" stroke="#d6ffff"/>
     <text x="190" y="${y+h/2+5}" text-anchor="middle" fill="#09263c" font-size="13" font-weight="bold">${top?'CH₄':'O₂'}</text></g>`
   function plate(){
@@ -199,7 +199,12 @@
       b.setAttribute('aria-pressed',open)
       b.textContent=open?'合拢结构':'分解结构'
     }
-    if(act==='cut')b.setAttribute('aria-pressed',!base.classList.toggle('sh-outer'))
+    if(act==='cut'){
+      const cut=base.classList.toggle('sh-cut')
+      b.setAttribute('aria-pressed',cut)
+      b.textContent=cut?'显示外观':'显示剖面'
+      get('.sh-note').textContent=cut?'绿色 CH₄ 为液态甲烷，蓝色 O₂ 为液氧 · 比例已调整':'外观图 · 点击“显示剖面”查看贮箱'
+    }
     if(act==='next')choose(v===0?sel%3+1:(sel+1)%8)
   })
   base.addEventListener('keydown',e=>{
