@@ -5,7 +5,7 @@
     ['2021','SN15','原型机能从横卧变成直立吗？','5 月 5 日，三台猛禽把 SN15 送到约 10 千米高度。原型机切换至着陆用小贮箱，以前后四片襟翼调节姿态，最后重新点火、翻转、着陆。此时要验证的是低空返回，尚未带助推器测试分级。',1,0],
     ['2023','第 2 飞','两级还靠在一起，怎样点火？','11 月 18 日，超重型助推器与上面级完成热分级。上面级的喷流从级间开口向外排出，飞船随即加速离开。这个接口要先传递整船的载荷，再短时间承受高温喷流。',4,2],
     ['2024','第 5 飞','把着陆支点搬到塔上','10 月 13 日，发射塔首次接住返回的助推器，飞船则在印度洋溅落。发动机先消去大部分下降速度，塔臂再承受剩余冲击与静重。沿着接触点往下找，最后支撑整枚助推器的是塔基。',5,5],
-    ['2025','第 11 飞','飞船换代，助推器沿用上一代','10 月 13 日，第二代飞船与第一代助推器完成这组构型的最后一次试飞。飞船释放了八个模拟载荷，并在太空重新点燃一台猛禽。一次飞行先检验释放机构，再检验在轨点火。',0,11],
+    ['2025','第 11 飞','飞船换代，助推器沿用上一代','10 月 13 日，第二代飞船与第一代助推器完成这组构型的最后一次试飞。飞船释放了八个模拟载荷，并在太空重新点燃一台猛禽。这次走的是亚轨道轨迹，能验证太空再点火，尚不能据此判断已经入轨。',0,11],
     ['2026','V3','从可抛级间段到一体化接口','第 12 飞首次将 V3 两级、猛禽 3 和新发射台放到同一场飞行中验证。到 12 月 21 至 22 日的第 16 飞，两级先后由塔臂捕获。两次捕获之间，飞船要完成轨道任务和再入，经历的热环境与助推器不同。',4,12]
   ]
   const parts = [
@@ -52,6 +52,15 @@
   #ship2 .sh-ends{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
   #ship2 .sh-ends svg{width:86px}
   #ship2 .sh-ends div{flex:1;min-width:140px;font-size:14px;line-height:1.65}
+  #ship2 .sh-track{margin:18px 0 10px;padding:16px}
+  #ship2 .sh-track .sh-times{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+  #ship2 .sh-times button{flex:1 1 90px}
+  #ship2 .sh-times small{font:13px/1.5 monospace;display:block}
+  #ship2 .sh-track .sh-leg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #ship2 .sh-leg div{padding:12px;border-radius:8px;background:#e7f5f3}
+  #ship2 .sh-leg div+div{background:#fff3dd}
+  #ship2 .sh-leg p{margin:4px 0}
+  @container (max-width:510px){#ship2 .sh-track .sh-leg{grid-template-columns:1fr}}
   @container (max-width:740px){#ship2 .sh-body{grid-template-columns:1fr}#ship2 .sh-plate svg{max-height:480px}#ship2 .sh-plate{padding:6px}#ship2 .sh-actions button{padding:7px 9px}}
   @media(prefers-reduced-motion:reduce){#ship2 .sh-piece,#ship2 .sh-fluid{transition:none}}
   </style>
@@ -65,8 +74,33 @@
     </div>
     <div class="sh-aside"><div class="sh-event"></div><hr><div class="sh-info" aria-live="polite"></div><div class="sh-ends"></div></div>
   </div>
+  <article class="sh-track">
+    <h3>看懂第 16 飞　·　同一只秒表，两条回程路</h3>
+    <p>2026 年 12 月 21 日至 22 日，星舰两级先后回到发射场。点选一个时刻，比较两级当时各自在做什么。按钮按事件排列，时间间隔长短不一。</p>
+    <div class="sh-times"></div>
+    <div class="sh-leg" aria-live="polite"></div>
+    <p class="sh-why"></p>
+    <small>时刻取自 SpaceX 第 16 飞公开近似时间表，按起飞后的时、分、秒排列。对照此前两次任务，可分别查阅 ${ref(14,'第 14 飞')} 和 ${ref(15,'第 15 飞')}。</small>
+  </article>
   <div class="sh-source">SpaceX 原始资料　${ref(0,'SN15 与 V3 改动')} ${ref(5,'塔架捕获')} ${ref(11,'抛弃级间段')} ${ref(12,'V3 首飞')} ${ref(16,'两级返回')} <a href="https://www.spacex.com/vehicles/starship/" target="_blank" rel="noopener">动力系统 ↗</a></div>`
   const get = s=>base.querySelector(s)
+  const timeline=[
+    ['00:02:20','热分级','多数发动机已经关机。两级分开后，助推器将翻转，准备反推返场。','六台发动机点火，飞船离开助推器，继续向轨道加速。','观察上方的热分级接口。两级还很近，一级顶部必须经得住上面级排气带来的热量和冲击。'],
+    ['00:06:29','接住一级','着陆点火结束，塔臂接住助推器。','仍在加速，约 99 秒后才会首次关机。','同一时刻，助推器已经回到塔边，飞船还在努力获得水平速度。入轨需要足够快地向前飞，飞得高只是其中一个条件。'],
+    ['00:26:16','完成入轨','已由塔架捕获。','滑行后重新点燃的一台猛禽在工作约 20 秒后关机，飞船完成入轨。','飞船在太空中无需一直开着发动机。它像一个向前抛得足够快的球，不断向地球下落，却又因地表弯曲而一直落不到地面。'],
+    ['01:15:10','部署完毕','已由塔架捕获。','完成 24 颗星链卫星的部署，接下来要长时间绕地球飞行。','从开始释放到完成，任务表给出了约 40 分钟。分级、入轨和部署载荷是三个单独的事件，不能用同一个时间点代替。'],
+    ['21:35:27','离轨点火','已由塔架捕获。','重新点燃一台海平面型猛禽。约 10 秒后关机，约 35 分钟后进入大气层。','想象在轨道一侧沿来路轻轻刹车，对侧的轨道就会降低。等轨迹进入大气层，空气阻力才会接手，带走大量机械能。'],
+    ['22:32:09','接住飞船','此前已完成捕获。','捕获前约 18 秒开始着陆点火。三台、两台、一台，最后关机，由塔臂接住。','比较两次捕获相隔的 22 小时 25 分 40 秒。大部分时间飞船都在轨道上，进入大气层到被接住仅约 22 分钟。']
+  ]
+  get('.sh-times').innerHTML=timeline.map(([t,l])=>`<button><small>${t}</small>${l}</button>`).join('')
+  function step(i){
+    const [,,booster,ship,why]=timeline[i]
+    base.querySelectorAll('.sh-times button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+    get('.sh-leg').innerHTML=`<div><b>一级 · 超重型</b><p>${booster}</p></div><div><b>上面级 · 星舰飞船</b><p>${ship}</p></div>`
+    get('.sh-why').textContent=why
+  }
+  base.querySelectorAll('.sh-times button').forEach((b,i)=>b.onclick=()=>step(i))
+  step(1)
   let v=4,sel=4
   const multi=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
   const nozzle=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M-2 0H2L3 5L6 14Q0 16-6 14L-3 5Z" fill="url(#sh-metal)" stroke="#0c2940"/>`

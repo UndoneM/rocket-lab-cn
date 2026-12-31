@@ -38,4 +38,78 @@
  root.querySelector('.loadText').innerHTML='<h3>'+title+'</h3><p>'+body+'</p><b>评审时看什么？</b><p>'+test+'</p>'
  }
  buttons.forEach((b,i)=>b.onclick=()=>draw(i));draw(0)
+ root.querySelector('.pair').insertAdjacentHTML('afterend',`
+ <article class="rx-demo" style="margin:18px 0">
+ <h3>同样一枚助推器，从底下托和从上面挂，受力一样吗？</h3>
+ <p>想象提起一只装满水的长桶。托住桶底，桶底要把水的重量传给双手。抓住提手，两侧桶壁则要把桶底吊起来。先观察支点，再看两条青色线代表的承力筒段。</p>
+ <div class="pair">
+  <div>
+   <svg viewBox="0 0 400 360" style="background:#0c2b40;border-radius:12px;width:100%" role="img" aria-label="接地与悬挂两种状态下的竖直支反力图"></svg>
+   <small>金色向下为重力，青色向上为支点反力。箭头长度表示力的相对大小。</small>
+  </div>
+  <div>
+   <div class="buttons"><button type="button">猎鹰 9 号 · 支腿</button><button type="button">超重型 · 塔臂</button></div>
+   <p class="rx-notes"></p>
+   <label>重心偏移量 e　<output></output><input type="range" min="-100" max="100" step="5" value="30"></label>
+   <div class="eq" aria-live="polite"></div>
+   <p class="rx-summary"></p>
+   <button type="button">重心回到中线</button>
+  </div>
+ </div>
+ <details><summary>为什么重心向右移，右边就要多出力？</summary>
+ <p>用两只手平托一块木板，板上放一本书。把书推向右手，右手更吃力。这就是力矩平衡。设两个支点相距 2b，整箭重量为 W，重心相对中线向右偏 e。左右支点合力 R左 + R右 = W。以左支点为轴取矩，可得 R右 × 2b = W × (b + e)。</p>
+ <div class="eq">R右 = W(1 + e/b)/2<br>R左 = W(1 − e/b)/2</div>
+ <p>试把重心移到右边一半，右边便承担四分之三的重量。只要外力都竖直，力臂就取水平距离。图中两种支承的高度不同，保持 e/b 相同，左右分担比例仍一样。真正改变的是筒段怎样传力。</p>
+ </details>
+ <p><small>这是接触已经稳定后的静力示意。把左右两侧各自的支承合成一个力，不推算每条腿的载荷。重心偏移经过夸张，图中没有考虑冲击、侧风、甲板运动和塔臂柔性。实际捕获还要分析接触瞬间的相对运动。</small></p>
+ <a href="https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19" target="_blank" rel="noopener">猎鹰 9 号四条着陆腿 ↗</a>　<a href="https://www.spacex.com/launches/starship-flight-5/" target="_blank" rel="noopener">超重型首次塔架捕获 ↗</a>
+ </article>`)
+ const demo=root.querySelector('.rx-demo')
+ const slider=demo.querySelector('input')
+ const controls=[...demo.querySelectorAll('button')]
+ let suspended=false
+ function reactions(){
+  const k=slider.valueAsNumber/100
+  const left=50*(1-k),right=100-left,half=suspended?60:96
+  const x=200+k*half,y=suspended?69:216
+  const rx=(cx,pct)=>`<g transform="translate(${cx},${y})">
+    <circle r="5" fill="#fff"/>
+    ${pct>0?`<path stroke="#63ead7" stroke-width="5" d="M0 5V${5+pct*.38}"/><path fill="#63ead7" d="M-7 11L0 0 7 11Z"/>`:''}
+    <text x="${cx<200?-42:42}" y="${24+pct/2}" fill="#63ead7" font-weight="bold">${+pct.toFixed(1)}%</text></g>`
+  demo.querySelector('svg').innerHTML=`
+   <g font-size="17" text-anchor="middle" fill="white">
+    <text x="200" y="25" fill="#91d2de">${suspended?'上端悬挂 · 下方筒段受拉':'下端支承 · 上方筒段受压'}</text>
+    <path d="M163 44H237V207H163Z" fill="#d8e8eb"/>
+    <path d="M163 55V197M237 55V197" stroke="#33bfae" stroke-width="7"/>
+    <path d="M200 36V213" stroke-dasharray="4 4" stroke="#527685" stroke-width="2"/>
+    <path d="M163 62H237M163 186H237" stroke="#6694a2" stroke-width="5"/>
+    ${suspended?`<path d="M18 69H140L163 55M382 69H260L237 55" stroke="#89aaba" stroke-width="10" fill="none"/>`:
+      `<path d="M163 142L104 216L163 193M237 142L296 216L237 193" stroke="#8facbb" stroke-width="8" fill="none"/><path stroke="#adbfc4" stroke-width="5" d="M37 217H363"/>`}
+    <path d="M${x} 138v38" stroke="#a7630b" stroke-width="8"/>
+    <path d="M${x} 138v38" stroke="#ffcb69" stroke-width="5"/>
+    <circle cx="${x}" cy="133" r="8" fill="#ffcb69" stroke="#574022" stroke-width="2"/>
+    <path d="M${x-9} 170h18l-9 13Z" fill="#ffcb69" stroke="#a7630b"/>
+    <path d="M${200-half} 279v12m0-6h${half*2}m0-6v12M200 277v16" stroke="#acd2df" fill="none" stroke-width="2"/>
+    <text x="${200-half/2}" y="310" fill="#acd2df">b</text>
+    <text x="${200+half/2}" y="310" fill="#acd2df">b</text>
+    <path d="M200 285H${x}" stroke="#ffcf78" stroke-width="4"/>
+    <circle cx="${x}" cy="285" r="5" fill="#ffcf78"/>
+    <text x="200" y="340" fill="#ffcf78">重心偏移 e = ${k.toFixed(2)} b</text>
+    ${rx(200-half,left)}${rx(200+half,right)}
+   </g>`
+  slider.parentNode.querySelector('output').textContent=(k===0?'居中':(k>0?'向右 ':'向左 ')+Math.abs(slider.valueAsNumber)+'% 半跨')
+  demo.querySelector('.eq').textContent='左 '+(+left.toFixed(1))+'%　＋　右 '+(+right.toFixed(1))+'%　＝　100%'
+  demo.querySelector('.rx-summary').textContent=Math.abs(k)===1?'重力线正好通过一个支点，另一侧反力为零。若只能向上托，再向外移就无法静止平衡。':k===0?'重心在中线上，左右平分重量。试试切换支承方式。':'重心向'+(k>0?'右':'左')+'偏，靠近重心的一侧承担更多重量。试试切换支承方式，分担比例会变吗？'
+ }
+ function switchSupport(value){
+  suspended=value
+  demo.querySelector('.rx-notes').textContent=value?'塔臂在靠近上端的位置支承助推器。想象在重心下方把筒段切开，切口上方需要向上拉住下方的质量。':'地面托住脚垫，力沿支腿传入箭体。在支腿连接处上方横切一刀，下段需要向上顶住上方的质量。'
+  controls.slice(0,2).forEach((b,j)=>{b.classList.toggle('on',value===!!j);b.setAttribute('aria-pressed',value===!!j)})
+  reactions()
+ }
+ controls[0].onclick=()=>switchSupport(false)
+ controls[1].onclick=()=>switchSupport(true)
+ controls[2].onclick=()=>{slider.value=0;reactions()}
+ slider.oninput=reactions
+ switchSupport(false)
 })()

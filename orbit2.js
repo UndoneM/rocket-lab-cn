@@ -17,6 +17,9 @@
  #orbit2 .orb-math{border-left:3px solid #0a8d82;background:#ecf7f6;color:#123849;padding:10px 14px;font:normal 1.12em/1.8 Cambria,"Times New Roman",serif;margin:10px 0;overflow-wrap:anywhere}
  #orbit2 .orb-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding:6px 0;border-bottom:1px solid #dbe9e9}
  #orbit2 .orb-note{font-size:14px;line-height:1.7}
+ #orbit2 .orb-key{padding:12px 15px;background:#ecf6f4;border-radius:9px}
+ #orbit2 .orb-key strong{display:block;font-size:15px;margin-bottom:6px}
+ #orbit2 .orb-key p{margin:4px 0}
  #orbit2 details p:last-child{margin-bottom:5px}
  #orbit2 .orb-dash{color:#4d6779;font-size:14px}
  #orbit2 .orb-sources{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px}
@@ -24,6 +27,7 @@
  @media(max-width:500px){#orbit2 article{padding:12px}#orbit2 .orb-read{font-size:11px}#orbit2 .orb-math{font-size:1.02em;padding:8px}#orbit2 details{padding:11px 13px}}
  </style>
  <p>假设上面级已把卫星送入低圆轨道。想去更高的圆轨道，为什么两次都要沿飞行方向加速，最后的环绕速度反而更低？先拖动时间，再沿着下方的推导找答案。</p>
+ <p class="orb-note">接着看 SPHEREx 任务。<a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">NASA 在宣布猎鹰 9 号一级落地时 ↗</a>，同时报告了二级发动机关机，预计约半小时后才释放望远镜。这段时间里，两者仍携手绕地球飞行。下面换一组教学轨道，把一次自由滑行拆开观察。</p>
  <article>
  <h3>霍曼转移实验　·　从一个圆到另一个圆</h3>
  <div class="orb-layout">
@@ -46,6 +50,9 @@
  <path id="orb-area" fill="#ffcb694f"/>
  <circle r="2.6" fill="white"/>
  <path id="orb-line" stroke="#deeafa" stroke-dasharray="3 3"/>
+ <path id="orb-axes" fill="none" stroke="#f2fafa" stroke-width="1" stroke-dasharray="3 3" opacity=".75"/>
+ <path id="orb-vr" stroke="#ffb34d" stroke-width="3"/>
+ <path id="orb-vt" stroke="#58ffe0" stroke-width="3"/>
  <circle id="orb-a" r="5" fill="#ffcb69"/>
  <circle cx="-168" r="5" fill="#ffcb69"/>
  <g font-size="15" fill="#ffdb98" text-anchor="middle">
@@ -63,6 +70,11 @@
  <div class="orb-btns"><button type="button" class="orb-start" id="orb-play">播放转移</button><button type="button" data-step="0">A 点</button><button type="button" data-step="500">半程时间</button><button type="button" data-step="1000">B 点</button></div>
  <label>滑行时间占比 <output id="orb-percent"></output><input type="range" id="orb-t" min="0" max="1000" value="300" step="1"></label>
  <div class="orb-dash">从 A 点加速后到 B 点加速前。阴影表示地心连线扫过的面积，虚线表示若不再点火将继续飞过的路径。</div>
+ <div class="orb-key">
+ <strong>白箭头可以拆成两段</strong>
+ <div id="orb-components"></div>
+ <p class="orb-note" id="orb-readout"></p>
+ </div>
  </div>
  <div>
  <label>起始圆轨道高度 <output id="orb-start-alt"></output><input id="orb-low" type="range" min="200" max="1000" step="50" value="400"></label>
@@ -78,8 +90,8 @@
  <p>把地心作为近似惯性系的原点。设地球平均半径 R ≈ 6,371 km，地球引力参数 μ ≈ 398,600 km³/s²。下式中的 r 是<strong>地心距离</strong>，量纲为 km。时间单位是秒。点号表示对时间求导。</p>
  <details open><summary>01　引力指向地心，为什么能把三维问题化为二维？</summary>
  <p>在发动机关机的滑行段，只保留地球引力。把牛顿第二定律两边除以航天器质量，得到加速度。再对单位质量的角动量求导。</p>
- <div class="orb-math">r̈⃗ = −μ r⃗ / r³<br>h⃗ = r⃗ × v⃗<br>dh⃗ / dt = v⃗ × v⃗ + r⃗ × (−μ r⃗ / r³) = 0</div>
- <p>第一项是同一矢量的叉积，第二项的两个矢量共线。只要角动量非零，位置和速度就始终落在垂直于 h⃗ 的同一个平面。选取该平面内的极坐标 r、θ，θ 沿运动方向增大。单位径向矢量随 θ 旋转，故其时间导数为 θ̇ 倍的切向单位矢量，切向单位矢量的导数则沿负径向。</p>
+ <div class="orb-math"><strong>a</strong> = −μ <strong>r</strong> / r³<br><strong>h</strong> = <strong>r</strong> × <strong>v</strong><br>d<strong>h</strong> / dt = <strong>v</strong> × <strong>v</strong> + <strong>r</strong> × (−μ <strong>r</strong> / r³) = 0</div>
+ <p>粗体表示矢量。第一项是同一矢量的叉积，第二项的两个矢量共线。只要角动量非零，位置和速度就始终落在垂直于 <strong>h</strong> 的同一个平面。选取该平面内的极坐标 r、θ，θ 沿运动方向增大。单位径向矢量随 θ 旋转，故其时间导数为 θ̇ 倍的切向单位矢量，切向单位矢量的导数则沿负径向。</p>
  <div class="orb-math">vᵣ = ṙ，v<sub>θ</sub> = rθ̇<br>aᵣ = r̈ − rθ̇² = −μ / r²<br>a<sub>θ</sub> = rθ̈ + 2ṙθ̇ = 0</div>
  <p>将最后一式乘 r，左边正好是 r²θ̇ 的导数。于是 h = r²θ̇ 为常量。扇形面积微元 dA = r²dθ / 2，所以 dA/dt = h/2。点“半程时间”看阴影，它恰好占整个椭圆面积的四分之一。</p>
  </details>
@@ -93,7 +105,7 @@
  <p>e = 0 是圆，0 &lt; e &lt; 1 是椭圆，e = 1 是抛物线，e &gt; 1 是双曲线。椭圆上 θ 取 0 与 π，得近地点半径 rₚ = p/(1 + e)、远地点半径 rₐ = p/(1 − e)。两者相加等于长轴 2a，故 p = a(1 − e²)。</p>
  </details>
  <details><summary>03　为什么只知道地心距离和半长轴，就能算速率？</summary>
- <p>把加速度与速度做点积。左边是单位质量动能的变化率，右边是引力做功的功率。利用 r⃗ · v⃗ = rṙ，把势能项移到左边。</p>
+ <p>把加速度与速度做点积。左边是单位质量动能的变化率，右边是引力每单位质量做功的功率。利用 <strong>r</strong> · <strong>v</strong> = rṙ，把势能项移到左边。</p>
  <div class="orb-math">d(v²/2)/dt = −μṙ/r²<br>ε = v²/2 − μ/r = 常量</div>
  <p>在椭圆近地点，径向速度为零，因此 vₚ = h/rₚ。用 h² = μa(1 − e²) 和 rₚ = a(1 − e) 消去 h 与 rₚ。</p>
  <div class="orb-math">ε = μ(1 + e) / [2a(1 − e)] − μ / [a(1 − e)]<br>　= −μ/(2a)<br><strong>v² = μ(2/r − 1/a)</strong></div>
@@ -156,6 +168,13 @@
    for(let i=0;i<8;i++) E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E))
    const c=Math.cos(E),s=Math.sin(E),r=a*(1-e*c),x=a*(c-e)*k,y=-b*s*k
    const rate=pi/t/(1-e*c),vx=-a*s*rate,vy=-b*c*rate
+   const ex=x/(r*k),ey=y/(r*k),vr=vx*ex+vy*ey,vt=vx*ey-vy*ex
+   const rx=x+5*vr*ex,ry=y+5*vr*ey,tx=x+5*vt*ey,ty=y-5*vt*ex
+   attr('vr',{d:`M${x} ${y}L${rx} ${ry}`})
+   attr('vt',{d:`M${x} ${y}L${tx} ${ty}`})
+   attr('axes',{d:`M${rx} ${ry}L${x+5*vx} ${y+5*vy}L${tx} ${ty}`})
+   $('components').textContent='橙色 · 向外 '+fmt(Math.abs(vr))+' km/s　青色 · 沿当地水平 '+fmt(vt)+' km/s'
+   $('readout').textContent=(f===0||f===1?'端点处只剩水平速度，白箭头与青线重合。':'白箭头沿椭圆切线，橙色分量让高度增加。')+'此刻已扫过整个椭圆面积的 '+(50*f).toFixed(1)+'%。'
    attr('dot',{cx:x,cy:y})
    attr('line',{d:`M0 0L${x} ${y}`})
    attr('v',{d:`M${x} ${y}l${vx*5} ${vy*5}`})

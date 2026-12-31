@@ -1,9 +1,10 @@
-﻿# 可回收火箭 · 从起飞到复飞
+# 可回收火箭 · 从起飞到复飞
 
-[打开第 2 版互动课](https://undonem.github.io/rocket-lab-cn/)
+[打开第 3 版互动课](https://undonem.github.io/rocket-lab-cn/)
 
-16 章中文互动教材，下载解压后直接打开 index.html 即可离线学习。文献和任务报告需要联网。
+17 章中文互动教材，下载解压后直接打开 index.html 即可离线学习。文献和任务报告需要联网。
 
+- [SpaceX 三维展厅](https://undonem.github.io/rocket-lab-cn/#gallery) 收录 10 个第三方模型，可旋转、缩放和切换视角。模型按需加载，离线使用请解压整个文件夹。支持 WebGL 2 的浏览器可用三维交互，其他浏览器显示静态预览。详见[作者、来源和许可](models/CREDITS.md)。
 - [分级与结构](https://undonem.github.io/rocket-lab-cn/#systems) 含地面、一级、上面级的 17 个部件，以及载荷路径和设计评审案例。
 - [发动机](https://undonem.github.io/rocket-lab-cn/#power) 含 5 种循环图、喷管实验和 18 款发动机对照。
 - [飞行力学](https://undonem.github.io/rocket-lab-cn/#ballistics) 从关机滑行到平面运动，再到二体轨道和霍曼转移。

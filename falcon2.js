@@ -33,7 +33,13 @@
   #falcon2 .f9open .f9upper{transform:translateY(-40px)}
   #falcon2 .f9open .f9base{transform:translateY(22px)}
   #falcon2 .f9label{cursor:pointer;fill:#c8e2ec;font-size:14px}
-  #falcon2 .f9label:hover,#falcon2 .f9label.f9active{fill:#ffd074;font-weight:700}
+  #falcon2 .f9label:hover,#falcon2 .f9label:focus-visible,#falcon2 .f9label.f9active{fill:#ffd074;font-weight:700}
+  #falcon2 .f9clock{margin-top:22px}
+  #falcon2 .f9clock svg{display:block;width:100%;border-radius:10px;background:#0b2539}
+  #falcon2 .f9clock .f9clockRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  #falcon2 .f9clock .f9dial{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  #falcon2 .f9clock output{color:#006e68;font:bold 20px monospace}
+  @media(max-width:620px){#falcon2 .f9clock .f9clockRow{grid-template-columns:minmax(0,1fr);gap:4px}}
   #falcon2 .f9note{padding:12px 14px;background:#ebf7f5;border-left:3px solid #007c75}
   #falcon2 article{padding:16px}
   @media(max-width:780px){#falcon2 .f9grid{grid-template-columns:minmax(0,1fr);gap:10px}#falcon2 .f9versions button{flex-basis:40%}#falcon2 .f9board svg{max-height:420px}}
@@ -48,6 +54,17 @@
   <div><div class="f9story" aria-live="polite"></div>
   <div class="f9row f9tabs"></div><article aria-live="polite"></article>
   </div></div>
+  <article class="f9clock">
+  <h3>同样是分级，为什么星舰要留一圈开口？</h3>
+  <p>把两场发射的秒表都从离地算起。拖到 2 分 20 秒，观察上面级的喷管。这时猎鹰的两级已分开，星舰却正把火焰喷向两级之间。</p>
+  <div class="f9dial"><label for="f9sec">起飞后时间 · 分 : 秒</label><output for="f9sec"></output></div>
+  <input type="range" min="134" max="146" value="140" id="f9sec" step="1">
+  <div class="f9row">${[135,138,140,146].map(t=>`<button data-t="${t}">02:${t-120}</button>`).join('')}</div>
+  <div class="f9clockRow"><div><b>猎鹰 9 号 · Twilight</b><div class="f9demo"></div></div><div><b>星舰 · 第 16 飞</b><div class="f9demo"></div></div></div>
+  <div class="f9note">看级间段的两个任务。上升时，它像接在两根立柱之间的承重套筒。分级时，猎鹰先用推杆拉开间距，星舰则要给上面级的高温燃气留下侧向出口。两种结构各自对应一套动作顺序。</div>
+  <p><small>两次任务来自 2026 年 1 月与 12 月。时间取自各自的公开近似时间表，图中只表示分离和点火先后，间距、喷焰和姿态均为示意。</small></p>
+  <div class="f9row"><a href="https://www.spacex.com/launches/twilight" target="_blank" rel="noopener">SpaceX · Twilight 时间表 ↗</a><a href="https://www.spacex.com/launches/starship-flight-16/" target="_blank" rel="noopener">SpaceX · 第 16 飞时间表 ↗</a></div>
+  </article>
   <details><summary>资料核对 · 版本与图示的边界</summary>
   <p>四个年份代表四个演进节点。为便于比较，图中各版本选取代表性载荷和回收配置，剖面统一采用功能分区。分解图将推力结构移开以展示安装关系，实际飞行时它随一级返回。部件说明中的材料与分离机构以 2025 年版手册为准。</p>
   <div class="f9row">
@@ -63,7 +80,7 @@
     current=n
     const [,text,tip]=n===0&&version===0?['','货运龙飞船的返回舱本身就是航天器。它下方的非加压舱可以承载舱外货物，两者一起接在二级上方。','切换到卫星任务，比较最上方如何变成两瓣式整流罩。']:parts[n]
     mark('.f9tabs button',n)
-    all('.f9label').forEach((g,i)=>g.classList.toggle('f9active',i===n))
+    all('.f9label').forEach((g,i)=>{g.classList.toggle('f9active',i===n);g.setAttribute('aria-pressed',i===n)})
     el('article').innerHTML=`<h3>${parts[n][0]} · ${['载荷怎样连接','谁接力加速','筒壳跟谁走','薄壳怎样承载','九股力如何汇合','飞行与着地'][n]}</h3><p>${text}</p><div class="f9note">${tip}</div>`
   }
   function mode(flag){
@@ -109,11 +126,47 @@
       return `<g class="f9label f9slide ${['f9nose','f9upper','','','f9base',''][i]}"><path d="M${dx} ${y}h34" stroke="#6da9ba"/><circle cx="${dx}" cy="${y}" r="3"/><rect x="204" y="${y-17}" width="106" height="34" fill="transparent"/><text x="211" y="${y+5}">${t}</text></g>`
     }).join('')}
     <g font-size="13" fill="#adc9d7"><text x="10" y="24">F9 / ${versions[v][0]}</text><text x="10" y="48" fill="#79d9fe">● 液氧</text><text x="10" y="69" fill="#ffca77">● 煤油</text></g>`
-    all('.f9label').forEach((g,i)=>g.onclick=()=>select(i))
+    all('.f9label').forEach((g,i)=>{
+      g.setAttribute('tabindex','0')
+      g.setAttribute('role','button')
+      g.onclick=()=>select(i)
+      g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}}
+    })
     mode(open)
     select(current>=shown.length?4:current)
   }
   all('.f9versions button').forEach((b,i)=>b.onclick=()=>draw(i))
   all('.f9board button').forEach((b,i)=>b.onclick=()=>mode(!!i))
   draw(version)
+  const dial=el('#f9sec')
+  function frame(){
+    const t=Number(dial.value)
+    el('.f9clock output').value='T+02:'+(t-120)
+    all('.f9clock [data-t]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t))
+    all('.f9demo').forEach((slot,k)=>{
+      const start=k?140:146,sep=k?140:138,off=k?138:135
+      const gap=t<sep?0:Math.min(74,7+(t-sep)*11)
+      const status=k
+        ? t<off?'助推器仍在推举飞船。':t<sep?'助推器多数发动机关机，仍有发动机工作。':t===sep?'飞船点火并分离，喷流经级间段侧向排出。':t<145?'飞船继续加速，助推器开始调转方向。':'助推器开始返场点火，飞船继续加速。'
+        : t<off?'一级仍在推举整箭。':t<sep?'一级主发动机关机，两级仍相连。':t<start?'两级已分开，二级尚未点火。关机后仍有向上的速度。':'二级真空梅林点火。此时距离分级已过去约 8 秒。'
+      const hot=t>=start
+      slot.innerHTML=`<svg viewBox="0 0 340 120" role="img" aria-label="${status}">
+      <path stroke="#365873" stroke-dasharray="4 4" d="M12 60H328"/>
+      <path d="M14 32H100V88H14Z" fill="#c7d8de"/>
+      <path d="M100 32H134V88H100Z" fill="${k?'#99b1bc':'#465e73'}" stroke="#c7d8de"/>
+      ${k?'<path d="M107 36V84M117 36V84M127 36V84" stroke="#0b2539" stroke-width="6"/>':''}
+      <g transform="translate(${gap} 0)">
+        ${hot?'<path d="M122 50L57 60L122 70Z" fill="#ffad45"/><path d="M122 55L84 60L122 65Z" fill="#fff1b6"/>':''}
+        <path d="M134 32H234V88H134Z" fill="#e9f3f4"/>
+        ${gap?'<path d="M134 54L120 47V73L134 66Z" fill="#7396a6" stroke="#dfe8ef"/>':''}
+      </g>
+      ${k&&t===140?'<path d="M118 52L98 8L122 27L137 10L126 52ZM118 68L98 112L122 93L137 110L126 68Z" fill="#ffbb51"/>':''}
+      <text x="54" y="65" fill="#0e3041" text-anchor="middle" font-size="16">一级</text><text x="${184+gap}" y="65" fill="#0e3041" text-anchor="middle" font-size="16">上面级</text>
+      <text x="320" y="21" fill="#7ad9ce" text-anchor="end" font-size="13">飞行方向 →</text>
+      </svg><p>${status}</p>`
+    })
+  }
+  dial.oninput=frame
+  all('.f9clock [data-t]').forEach(b=>b.onclick=()=>{dial.value=b.dataset.t;frame()})
+  frame()
 })()

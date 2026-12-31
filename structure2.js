@@ -23,6 +23,26 @@
     ['整流罩与载荷',231,75,54,'卫星为什么藏在罩内？','整流罩保护载荷免受稠密大气中的气动加热和气流冲击。上升中满足环境条件后抛罩，后续就不必再加速这部分质量。这里把载荷区与二级一起讲，卫星本身是独立航天器。','检查可用空间时要考虑振动挠度、装配误差和分离运动。静止时卫星与罩壁之间的距离只是第一项检查。']
   ];
   const layer = i => i < 6 ? 0 : i < 12 ? 1 : 2;
+  const guide = 'https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf';
+  const spacex = [
+    ['猎鹰 9 号 · 地面怎样知道两级各自的状态？','分级后，两级仍各自用 S 波段把遥测和视频发回地面。分屏里一边是一级返回，一边是二级加速，两个画面对应两套正在独立工作的飞行器。','§2.5'],
+    ['猎鹰 9 号 · 三种流体，三份工作','倒计时里要加注液氧、RP-1 煤油和增压气体。先认清谁参加燃烧，谁负责维持箱压，再去看一级的“输送与增压”。','表 2-1'],
+    ['星舰 · 高塔还要做起重机','在星基地，两条巨大的机械臂能把飞船吊到助推器上方完成堆叠。回收时又能接住助推器。这两项任务都要求塔架和基础承担箭体传来的力。','星基地概览','https://www.spacex.com/vehicles/starship/assets/media/Starbase%20Overview.pdf#page=3'],
+    ['星舰 · 发射台也参与回收','想象一座码头。补给管线脱开，船才能离港。返港时，接船的设施又得准备好。2024 年第 5 次飞行尝试捕获之前，SpaceX 同时核对了助推器和发射台的状态。','第 5 次飞行','https://www.spacex.com/launches/starship-flight-5/'],
+    ['猎鹰 9 号 · 已经点火，为什么还压着？','先让发动机建立推力，飞行计算机检查工作状态，条件满足后地面液压机构才放行。想象起跑前先绷紧肌肉，起跑器还在提供约束。','发射流程'],
+    ['猎鹰 9 号 · 隔着整流罩也能听见吗？','整流罩会隔开迎面气流，但外部噪声仍可激起罩壁振动，再传入罩内。读用户指南中的声学环境时，先看它描述的是罩内还是罩外。','§5 飞行环境'],
+    ['猎鹰 9 号 · 从箭底往上看','中心一台梅林，外圈八台。把它们看成九只手一起推一块托盘。即使合力穿过中心，托盘上每个安装点附近依旧需要单独检查。','§2.3'],
+    ['猎鹰 9 号 · 同样会摆，能转的方向却不同','一级靠多台发动机摆动控制俯仰、偏航和滚转。二级只有一台主发动机，绕箭身长轴的滚转交给氮气喷口。可以用两手拧毛巾来体会力偶。','表 2-1'],
+    ['猎鹰 9 号 · 两个罐子共用一面墙','本图为了看清箱间段，画了两个独立箱底。猎鹰 9 号一级把中间两面墙合成一块拱形隔板，一面接触液氧，另一面接触煤油。','§2.3'],
+    ['猎鹰 9 号 · 让液氧穿过煤油箱','图中把输送管挪到侧面方便观察。实物的液氧通过一根双壁管从煤油箱中央穿过，两种液体沿途隔开。加热后的氦气为贮箱增压。','§2.3 和表 2-1'],
+    ['猎鹰 9 号 · 上方四片，下方四条','靠近级间段的四片栅格舵借气流调整姿态。箭底的四条着陆腿展开后负责接地支承。先看它们分别装在哪一端，再想想受力会从哪里进入箭身。','§2.3'],
+    ['猎鹰 9 号 · 开锁后还要推门','机械锁扣负责把两级连在一起。解除约束后，气动推杆再让两级拉开距离。推杆与锁扣分别解决“能不能动”和“怎样分开”两个问题。','§2.4'],
+    ['猎鹰 9 号 · 大喷管藏在哪里？','沿图中的二级喷管向下看，套在外面的短筒就是级间段。两级先分开，过几秒真空梅林才点火。看发射直播时可以留意这段短暂的间隔。','猎鹰 9 号','https://www.spacex.com/vehicles/falcon-9/'],
+    ['猎鹰 9 号 · 关机也算任务的一部分','真空梅林可以再次点火。把二级想成在轨道上换乘的列车，滑行时等到适合的位置再改变速度。一趟任务便有机会把不同载荷送往不同轨道。','猎鹰 9 号','https://www.spacex.com/vehicles/falcon-9/'],
+    ['猎鹰 9 号 · 不点火也能转身','二级滑行期间用冷氮气调整姿态。气体喷出时，箭体受到反作用力。在离质心较远的位置施力，便能产生转动效果。','表 2-1'],
+    ['猎鹰系列 · 同一个箭头能装不同卫星吗？','用户指南列出多种圆形接口和方形接口。把它们想成相机的转接环。除了尺寸配得上，还要检查卫星质量和质心离安装面有多远。','§4.1.5、图 4-12'],
+    ['猎鹰系列 · 同样是两瓣罩，打开方式也有区别','标准罩沿纵缝用机械锁扣连接，加长罩采用可断开的连接缝。两者都靠气动推杆帮助两瓣罩张开。读资料时别只看型号，还要认准整流罩版本。','§2.4']
+  ];
   const refs = [
     ['NASA · 地面脐带','https://www.nasa.gov/missions/artemis/nasa-kennedy-ground-systems-prepping-hardware-for-artemis-ii-beyond/'],
     ['NASA · 导流设施与喷水','https://www.nasa.gov/wp-content/uploads/2023/05/artemis-i-reference-guide-inter.pdf#page=72'],
@@ -52,6 +72,10 @@
     #structure2 .st-choices [aria-pressed=true]{color:#fff;background:#006e68}
     #structure2 .st-small button{font-size:14px;background:#f4f8f8}
     #structure2 .st-question{padding:12px 15px;background:#eef7f5;border-left:3px solid #008a81;border-radius:4px}
+    #structure2 .st-example{margin-top:15px;padding:12px 15px;background:#fff7e7;border-left:3px solid #e9a32a;border-radius:4px}
+    #structure2 .st-example strong{color:#6a440e}
+    #structure2 .st-example p{margin:5px 0}
+    #structure2 .st-example a{font-size:14px;text-decoration:underline}
     #structure2 .st-step{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:14px}
     #structure2 .st-step button{padding:6px 9px;font-size:14px}
     #structure2 .st-src{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;margin:12px 0}
@@ -145,7 +169,9 @@
       b.setAttribute('aria-pressed',+b.dataset.st===current);
       if(b.tagName==='BUTTON') b.hidden = layer(+b.dataset.st)!==stage;
     });
-    host.querySelector('.st-text').innerHTML = `<b>${names[stage]}　/　${label}</b><h3>${title}</h3><p>${body}</p><div class="st-question"><b>接口复核</b><br>${review}</div>`;
+    const [example,description,chapter,src=guide] = spacex[current];
+    host.querySelector('.st-text').innerHTML = `<b>${names[stage]}　/　${label}</b><h3>${title}</h3><p>${body}</p><div class="st-question"><b>接口复核</b><br>${review}</div>
+      <div class="st-example"><strong>${example}</strong><p>${description}</p><a href="${src}" target="_blank" rel="noopener">SpaceX · ${src===guide?'《猎鹰用户指南》':''}${chapter} ↗</a></div>`;
     host.querySelector('.st-step small').textContent = `${current+1} / ${parts.length}`;
   }
   host.addEventListener('click',e=>{

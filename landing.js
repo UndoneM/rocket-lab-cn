@@ -20,6 +20,8 @@
   @media(max-width:740px){#landing .ld-flex{grid-template-columns:1fr;gap:16px}}
   </style>
   <div class="ld-box">
+    <p><a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">猎鹰 9 号把 SPHEREx 送上太空那天 ↗</a>，一级回到范登堡 4 号着陆区。快着地时，火箭看起来像在空中停了一下。想象一台下行的电梯，乘客开始觉得脚底变重时，轿厢往往还在下降。速度向下，净加速度却可以向上。</p>
+    <p>下面用假设数据模拟最后一小段。先单击“匹配点火高度”，再降低推重比，看看高度曲线在接触地面时是否已经变平。</p>
     <div class="ld-flex">
       <div>
         <label for="ld-h">点火高度 h <output id="ld-ho"></output></label>
@@ -33,6 +35,12 @@
       <svg viewBox="0 0 390 243" role="img" aria-label="点火后高度随时间变化曲线"></svg>
     </div>
     <div role="status" class="ld-report"></div>
+    <details><summary>读懂曲线　为什么触地时曲线要变平？</summary>
+     <p>从喷气开始计时，高度是 y(t) = h − vt + at²/2。这里 v 是初始下落速度的大小，始终填正数。高度曲线的斜率 ẏ = −v + at 才是带方向的速度。斜率为零，表示这一瞬间竖直速度为零。</p>
+     <div class="eq">a = T/m − g<br>t<sub>停</sub> = v/a<br>y(t<sub>停</sub>) = h − v²/(2a)</div>
+     <p id="ld-live"></p>
+     <p>停住和悬停有区别。若让火箭原地悬停，速度和净加速度要同时为零，推力恰好等于重量。本实验的推重比始终大于 1，所以就算速度减到零，继续保持推力也会向上加速。</p>
+    </details>
     <div class="ld-note">试一试，匹配高度后把初始下落速度减半。要让速度恰好在地面降到零，点火高度应降到原来的四分之一。<br>取竖直向上为正，初速度为 −v。假定质量、推力恒定，忽略空气阻力，取 g = 9.81 m/s²。曲线在触地或首次停住时终止。实际着陆还需考虑发动机节流、点火延迟、姿态和地面运动。</div>
   </div>`;
 
@@ -52,6 +60,10 @@
     get('#ld-vo').value = v + ' m/s';
     get('#ld-ro').value = fmt(r);
     const report = get('.ld-report');
+    get('#ld-live').textContent = '按当前设定，完全消去下落速度需要 ' + fmt(v/a) + ' 秒。' +
+      (gap<0 ? '但第 '+fmt(t)+' 秒就会碰到地面，所以图线提前结束。' :
+       gap>0 ? '此刻还差 '+fmt(y)+' 米才能接触地面，曲线在空中就已经变平。' :
+       '曲线刚好在地面处变平。');
     report.classList.toggle('ld-warn', gap < 0);
     const verdict = gap < 0 ? '点火偏晚，触地时仍以 ' + fmt(speed) + ' m/s 下落'
       : gap > 0 ? '点火偏早，在离地 ' + fmt(y) + ' m 处停住'

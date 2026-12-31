@@ -38,6 +38,14 @@
     #engine2 .e2body small{display:block;border-top:1px solid #cbdeda;padding-top:10px}
     #engine2 .e2flow{animation:e2stream 1.2s linear infinite}
     #engine2 .e2stop .e2flow{animation-play-state:paused}
+    #engine2 .e2track{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+    #engine2 .e2track button{font-size:13px;flex:1 1 auto;white-space:nowrap}
+    #engine2 .e2track button[aria-pressed=true]{background:#ffcf81;border-color:#ffcf81;color:#102c40}
+    #engine2 .e2hint{color:#dceff4;font-size:14px;line-height:1.65;min-height:3.3em}
+    #engine2 .e2body a{text-decoration:underline;text-underline-offset:3px}
+    #engine2 .e2figure .e2dim{opacity:.18}
+    #engine2 .e2figure .e2dim .e2flow{animation:none}
+    #engine2 .e2caption{padding:13px 16px;background:#e5f4f0;border-left:4px solid #007c75;margin-top:12px}
     @keyframes e2stream{to{stroke-dashoffset:-24}}
     #engine2 .e2foot{font-size:14px;color:#516975;margin:10px 0 26px}
     #engine2 .e2parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:start;margin-bottom:20px}
@@ -57,13 +65,16 @@
     <article><b>混合　·　两种相态接触</b><p>典型组合是固体燃料和流动的氧化剂。可通过切断氧化剂供给关机。燃料表面不断后退，参与反应的面积也在变，维持理想混合状态是难点。</p></article>
   </div>
   <p>再问能量从哪里来。上面三类都属于化学推进。电推进可以借电场加速离子，适合在轨长时间小推力工作。Electron 火箭的 Rutherford 虽然用电池带动泵，主推力仍来自化学燃烧。</p>
-  <h3>沿着管线看循环　·　谁带动泵，涡轮排气又去了哪里？</h3>
-  <div class="e2switch" role="group" aria-label="选择发动机循环">${cycles.map(c=>'<button type="button">'+c[0]+'</button>').join('')}</div>
+  <h3 id="cycles">从 Merlin 到 Raptor，涡轮排气去了哪里？</h3>
+  <p>先想象一台水车带动两台水泵。水流推着水车转，转轴带着泵转。换到火箭上，推着叶片转的是热气，泵送的是燃料和氧化剂。水车做过功，水还在流。不同循环的关键区别之一，就在于做完功的气体接着流向哪里。</p>
+  <div class="e2switch" role="group" aria-label="选择发动机循环">${cycles.map((c,i)=>'<button type="button">'+(i===0?'Merlin · ':i===3?'Raptor · ':'')+c[0]+'</button>').join('')}</div>
   <div class="e2lab">
     <div class="e2figure">
       <div class="e2bar"><strong></strong><button type="button"></button></div>
       <svg viewBox="0 0 540 490" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="e2legend">${['燃料','氧化剂','涡轮工质','机械轴'].map((s,i)=>'<span><i style="color:'+['#4ce5bc','#79baff','#ffc16a','#bacbd3'][i]+'"></i>'+s+'</span>').join('')}</div>
+      <div class="e2track" role="group" aria-label="高亮循环图中某一路径">${['全部','燃料','氧化剂','涡轮工质','机械轴'].map(s=>'<button type="button">'+s+'</button>').join('')}</div>
+      <div class="e2hint" aria-live="polite"></div>
     </div>
     <div class="e2body" aria-live="polite"></div>
   </div>
@@ -93,6 +104,9 @@
   </div>
   <details class="e2refs"><summary>原始资料与延伸阅读</summary>
   ${[
+    ['SpaceX · Merlin 单轴双泵与推力室','https://www.spacex.com/media/falcon-users-guide-2021-09.pdf#page=7'],
+    ['SpaceX · SN6 与 Raptor 循环','https://www.spacex.com/launches/starship-sn6'],
+    ['NASA · 真空猛禽低温启动试验','https://www.nasa.gov/blogs/artemis/2023/09/14/spacex-completes-engine-tests-for-nasas-artemis-iii-moon-lander/'],
     ['NASA · 推进系统分类','https://www.nasa.gov/smallsat-institute/sst-soa/in-space_propulsion/'],
     ['Rocket Lab · Rutherford 电动泵','https://rocketlabcorp.com/launch/electron/'],
     ['NASA · 开闭式循环对照，第 21 页','https://ntrs.nasa.gov/api/citations/20110003599/downloads/20110003599.pdf#page=21'],
@@ -107,16 +121,33 @@
   const q=s=>root.querySelector(s)
   const diagram=q('svg'), figure=q('.e2figure'), play=q('.e2bar button')
   const fuel='#4ce5bc', ox='#79baff', hot='#ffc16a'
+  const focusButtons=[...root.querySelectorAll('.e2track button')]
+  let focus=0, cycle=0
+  const walks=[
+    ['把绿色煤油管看成一条有岔口的河。主流去喷注器，小支流去燃气发生器。','蓝色液氧管也有一处分流。一小股液氧与煤油一起给涡轮提供动力。','沿橙色线走到末端。图中这股排气绕开主燃烧室，单独排出。','Merlin 1D 的两台泵和涡轮共用一根轴。灰线弯折只为排版，实际共轴旋转。'],
+    ['燃料主流先进入预燃室，只有一部分在这里燃烧。','少量氧化剂去预燃室，主流留给主燃烧室。','富燃气经过涡轮，进主室后还能继续与氧化剂反应。','涡轮带动泵。这里把轴系画在一起，实际发动机可能分成多套。'],
+    ['少量燃料去预燃室，主流绕开涡轮，直接去喷注器。','氧化剂主流先去预燃室，与少量燃料反应。','富氧气驱动涡轮后进入主室，在那里遇到燃料主流。','灰线传递转矩。实际泵和涡轮数量取决于具体型号。'],
+    ['甲烷主流走左边，少量甲烷跨到右边的富氧预燃室。换成氧化剂视图，观察相反的分流。','液氧主流走右边，少量液氧跨到左边的富燃预燃室。','两条橙色路线都经过涡轮，随后在主燃烧室会合。对比 Merlin，找一找少了哪条排气支路。','左、右各有一套涡轮泵。两根轴可以各自旋转，但推进剂在两侧交叉供给，工作状态仍相互影响。'],
+    ['顺着绿线看，燃料经过推力室壁吸热后变成涡轮工质。','氧化剂直接流向主室，图中没有预燃室。','橙线从冷却通道出口开始。受热的燃料驱动涡轮，再进主室参与燃烧。','泵的动力来自燃料吸收的热。图中合并了轴系，用来追踪功的去向。']
+  ]
+  function trace(n){
+    focus=n
+    diagram.querySelectorAll('[data-trace]').forEach(g=>g.classList.toggle('e2dim',n!==0 && +g.dataset.trace!==n))
+    focusButtons.forEach((b,k)=>b.setAttribute('aria-pressed',String(n===k)))
+    q('.e2hint').textContent=n?walks[cycle][n-1]:'点亮一条路线，再切换上方的发动机循环。高亮会保留，方便比较同一股流体的去向。'
+  }
+  focusButtons.forEach((b,n)=>b.onclick=()=>trace(n))
   function draw(i){
+    cycle=i
     const [name,type,title,first,last,trade,ref]=cycles[i]
     const full=i===3, exp=i===4
-    const pipe=(d,c)=>`<path d="${d}" fill="none" stroke="#092b41" stroke-width="10"/><path d="${d}" fill="none" stroke="${c}" stroke-linejoin="round" stroke-width="5"/><path d="${d}" fill="none" stroke="white" stroke-width="3.5" stroke-dasharray="5 19" class="e2flow"/>`
-    const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`
+    const pipe=(d,c)=>`<g data-trace="${c===fuel?1:c===ox?2:3}"><path d="${d}" fill="none" stroke="#092b41" stroke-width="10"/><path d="${d}" fill="none" stroke="${c}" stroke-linejoin="round" stroke-width="5"/><path d="${d}" fill="none" stroke="white" stroke-width="3.5" stroke-dasharray="5 19" class="e2flow"/></g>`
+    const dot=(x,y,c)=>`<circle data-trace="${c===fuel?1:2}" cx="${x}" cy="${y}" r="6" fill="${c}"/>`
     const label=(x,y,t,c='white')=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="18" font-weight="600" fill="${c}">${t}</text>`
     const box=(x,y,t,c,w=130)=>`<rect x="${x-w/2}" y="${y-20}" width="${w}" height="40" fill="#133e53" stroke="${c}" stroke-width="2" rx="12"/>`+label(x,y+6,t,c)
     const shaft=full?'M90 97H107V243H143M450 97H433V243H397':'M90 97H450M162 97V229H240'
     let g=`<defs><linearGradient id="e2fire" x2="0" y2="1"><stop stop-color="#fff0ba"/><stop offset=".5" stop-color="#fab457"/><stop offset="1" stop-color="#e56842" stop-opacity=".05"/></linearGradient></defs>
-    <path d="${shaft}" stroke="#b9cdd4" stroke-width="8" fill="none"/><path d="${shaft}" stroke="#577583" stroke-width="3" stroke-dasharray="5 5" fill="none"/>
+    <g data-trace="4"><path d="${shaft}" stroke="#b9cdd4" stroke-width="8" fill="none"/><path d="${shaft}" stroke="#577583" stroke-width="3" stroke-dasharray="5 5" fill="none"/></g>
     <path d="M208 322H332V373Q332 387 294 401Q291 410 344 454H196Q249 410 246 401Q208 387 208 373Z" fill="url(#e2fire)" stroke="#d5e5eb" stroke-width="5"/>
     <path d="M239 414L208 486H332L301 414" fill="url(#e2fire)"/>`
     g+=pipe('M90 50V140',fuel)+pipe('M450 50V140',ox)
@@ -148,9 +179,13 @@
     g+=box(270,323,'喷注器','#c6dae5',140)+label(270,370,'主燃烧室','#492b10')
     g+=label(407,406,'喉部')+label(407,457,'扩张段')+'<path d="M301 402H379M345 452H371" stroke="#c9deeb" stroke-width="2"/>'
     diagram.innerHTML=g
+    trace(focus)
     diagram.setAttribute('aria-label',name+'循环流路示意。'+first+last)
     q('.e2bar strong').textContent=type
     q('.e2body').innerHTML=`<h3>${title}</h3><b>01　追踪动力来源</b><p>${first}</p><b>02　看排气去向</b><p>${last}</p><b>03　比较工程取舍</b><p>${trade}</p><small>${ref}</small>`
+    if(i===0||i===3)q('.e2body').insertAdjacentHTML('beforeend','<div class="e2caption">'+(i===0?
+      '<b>猎鹰 9 号 · Merlin 1D</b><p>在图中选「机械轴」。同一根轴带动液氧泵和煤油泵，转速相同。就像把大小不同的风扇装在同一根轴上，转速一样，送出的流量仍可以不同。</p><a href="https://www.spacex.com/media/falcon-users-guide-2021-09.pdf#page=7" target="_blank" rel="noopener">读 SpaceX 2021 年用户指南第 3 页 ↗</a>':
+      '<b>星舰 · Raptor 猛禽</b><p>选「涡轮工质」再切回 Merlin，留意橙线的终点。猛禽让两股气体都去主室。SpaceX 在 SN6 试飞记录里明确写出了这种循环。</p><a href="https://www.spacex.com/launches/starship-sn6" target="_blank" rel="noopener">读 SpaceX 的 SN6 记录 ↗</a>')+'</div>')
     root.querySelectorAll('.e2switch button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
   }
   root.querySelectorAll('.e2switch button').forEach((b,i)=>b.onclick=()=>draw(i))
@@ -161,6 +196,7 @@
   play.onclick=()=>pause(!figure.classList.contains('e2stop'))
   pause(matchMedia('(prefers-reduced-motion: reduce)').matches)
   draw(0)
+  root.addEventListener('cycle-view',e=>{if([0,1,2,3,4].includes(e.detail)){draw(e.detail);trace(3)}})
   const range=q('.e2test input')
   function update(){
     const pa=+range.value, pressure=(60-pa)*.5, f=300+pressure

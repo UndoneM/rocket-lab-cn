@@ -13,12 +13,14 @@
   ['NASA','https://www.nasa.gov/reference/space-launch-system-rs-25-core-stage-engine/'],
   ['ESA','https://www.esa.int/articles/about-us/directorates/space-transportation/ariane/the-engines-of-ariane-6'],
   ['国家航天局','https://www.cnsa.gov.cn/n6758968/n6758973/c10342660/content.html'],
-  ['SpaceX · 星舰','https://www.spacex.com/vehicles/starship/']
+  ['SpaceX · 星舰','https://www.spacex.com/vehicles/starship/'],
+  ['SpaceX · 猎鹰用户指南','https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19'],
+  ['NASA · 猛禽试验','https://www.nasa.gov/blogs/artemis/2023/09/14/spacex-completes-engine-tests-for-nasas-artemis-iii-moon-lander/']
  ]
  const rows=[
- ['Merlin 1D','美国','液氧煤油','燃气发生器','海平面',845,'猎鹰 9 号一级','九台并联起飞，回程只让部分发动机工作。这样即便单机节流范围有限，也能大幅改变总推力。',0],
- ['Merlin Vacuum','美国','液氧煤油','燃气发生器','真空',981,'猎鹰 9 号二级','沿用同类推进剂和循环，改用大面积比喷管。再点火能力让二级在滑行后还能改变轨道。',0],
- ['Raptor 猛禽','美国','液氧甲烷','全流量分级燃烧','多代机型',null,'星舰与超重型助推器','富氧、富燃两路预燃气分别驱动涡轮，最后进入主室。比较推力时要先分清代次、海平面版与真空版。',1,11],
+ ['Merlin 1D','美国','液氧煤油','燃气发生器','海平面',845,'猎鹰 9 号一级','从箭底往上看，八台围住中间一台。起飞时九台并联，回收时只开其中部分发动机。单机还有调节推力的余地。',0,12],
+ ['Merlin Vacuum','美国','液氧煤油','燃气发生器','真空',981,'猎鹰 9 号二级','只需放下一台发动机，就能给喷管多留空间。用户指南中真空梅林的出口面积是喉部的 165 倍，这个数字比较的是面积。',0,12],
+ ['Raptor 猛禽','美国','液氧甲烷','全流量分级燃烧','多代机型',null,'星舰与超重型助推器','两股预燃气各推一台涡轮，再进入主燃烧室。猛禽既有适应海平面的版本，也有真空版。不同代次和版本的推力不能合成一个数。',1,11,13],
  ['天鹊 TQ-12A','中国','液氧甲烷','燃气发生器','海平面',830,'朱雀二号系列','蓝箭给出的海平面推力为 84.6 吨力，比冲 293 秒。A 型做过二次起动试车，朱雀三号产品页列出的一级动力则为 12B。',2],
  ['天鹊 TQ-12B','中国','液氧甲烷','天鹊系列','单机未单列',null,'朱雀三号一级','一级采用九台发动机并联。资料中的 900 吨力是全箭起飞推力，不宜直接当成一台发动机的额定推力。',2],
  ['天鹊 TQ-15B','中国','液氧甲烷','天鹊系列','单机未单列',null,'朱雀三号二级','上面级采用一台真空型发动机。一级需要给九台发动机分配底部空间，上面级可为单个喷管留出较大的扩张空间。',2],
@@ -48,25 +50,53 @@
  #catalog2 .ct-value{font-size:clamp(20px,2vw,29px);font-weight:bold;line-height:1.4}
  #catalog2 .ct-box p{font-size:15px;margin:8px 0}
  #catalog2 .ct-summary{margin:15px 0;padding:12px 16px;background:#103045;color:white;border-radius:9px}
+ #catalog2 .ct-box a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+ #catalog2 .ct-cycle{display:block;margin-top:9px;font-size:14px;white-space:normal}
+ #catalog2 .ct-story{background:#f2f7fa;border-radius:10px;padding:14px 16px;margin-top:15px}
+ #catalog2 .ct-story p{margin:6px 0}
  #catalog2 .ct-options button[aria-pressed=true]{background:#fff1cf;color:#643904;border-color:#d99d39}
  @media(max-width:550px){#catalog2 .ct-choice{gap:7px}#catalog2 .ct-box p,#catalog2 select{font-size:13px}}
- </style><h3>同一种推进剂，为什么要用两套循环？</h3>
- <p>先选一组例子，或者直接更换左右两台发动机。看推力时先看环境和额定档位，再看喷管与任务。</p>
+ </style><h3>从两台发动机，看懂一次设计选择</h3>
+ <p>先选「同族换喷管」，观察上下两级怎样分工。再选「梅林与猛禽」，看 SpaceX 怎样改变涡轮排气的去向。也可以用下拉框自由配对。</p>
  <div class="ct-options"></div>
  <div class="ct-choice"><label>发动机 A<select></select></label><label>发动机 B<select></select></label></div>
  <div class="ct-summary" aria-live="polite"></div><div class="ct-choice ct-cards"></div>
+ <div class="ct-story"></div>
  <h3 style="margin-top:20px">按推进剂找型号 · ${rows.length} 款</h3><div class="ct-filter"></div>
  <div class="ct-options ct-list"></div>
  <small>点击型号替换 A，B 保留作参照。1 吨力约为 9.807 kN，1 磅力约为 4.448 N。厂商标称表示该表未区分环境压力。破折号表示未摘录同口径数据。未核实循环的型号只标系列。</small>`
  const el=s=>root.querySelector(s), sels=[...root.querySelectorAll('select')]
  const button=(holder,name,action)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.onclick=action;holder.append(b);return b}
  sels.forEach((s,i)=>{rows.forEach(([n],k)=>s.add(new Option(n,k)));s.value=i;s.onchange=draw})
- const presets=[['同族换喷管',0,1],['甲烷循环',2,3],['氢氧上下级',12,13],['煤油双机',0,10],['欧日芯级',15,12]]
+ const presets=[['同族换喷管',0,1],['甲烷循环',2,3],['氢氧上下级',12,13],['煤油双机',0,10],['欧日芯级',15,12],['梅林与猛禽',0,2]]
+ const lessons=[
+  ['看喷管口径，别急着算推力差','一级要在海平面点火，还要给相邻的八台发动机留出空间。二级在高空点火，周围空气稀薄，燃气可以继续向外膨胀。两台发动机的喷管和工作环境都变了，不能把两栏相差的 136 kN 全算在喷管头上。对照用户指南，九台一级发动机的起飞推力合计约为 7,605 kN。'],
+  ['同样烧甲烷，热气还可以走两条不同的路','把燃料和氧化剂的名称先遮住，只问涡轮排气去哪里。猛禽的两路排气都通向主室，天鹊 12A 采用燃气发生器循环。推进剂相同，只说明它们带着相似的原料。'],
+  ['氢氧发动机也能分担起飞任务','LE-9 在 H3 的一级，LE-5B-3 在二级。一级需要尽快把整箭推离发射台。到二级工作时，许多质量已经抛掉，可以花更长时间积累速度。表里两项均为真空推力，不能直接用来计算起飞推重比。'],
+  ['数喷管，为什么会数错发动机？','在一台 RD-180 上能找到两个推力室，两者共用一套涡轮泵系统。猎鹰 9 号一级的九台梅林则各有自己的泵。图中喷口数量能帮助识别外形，判断有几台独立发动机还得看供给系统。'],
+  ['让氢先带走热量，还是先让一小股推进剂燃烧？','LE-9 让吸收室壁热量的氢驱动涡轮。Vulcain 2.1 另用燃气发生器供给涡轮。两台都在芯级工作，推动泵轴旋转的能量却来自不同环节。'],
+  ['把「点得着」和「持续工作」分开验证','沿两张卡片回到流路图，看橙线在哪里结束。再想一想，流路图画的是稳定工作状态，发动机在太空中冷了很久，还能顺利起动吗？NASA 报道的两次猛禽试验分别检验了长时间低温后的真空版起动，以及持续 281 秒、推力随时间变化的下降工况。']
+ ]
  presets.forEach(([name,a,b])=>button(el('.ct-options'),name,()=>{sels[0].value=a;sels[1].value=b;draw()}))
  function draw(){
   const ids=sels.map(s=>+s.value),[a,b]=ids.map(i=>rows[i])
   el('.ct-cards').innerHTML=[a,b].map(([name,region,fuel,cycle,condition,thrust,vehicle,detail,...refs])=>`<div class="ct-box"><small>${region} · ${vehicle}</small><h3>${name}</h3><div>${fuel}<br>${cycle}</div><hr style="border:0;border-top:1px solid #bacccb"><small>${condition}</small><div class="ct-value">${thrust?thrust+' kN':'—'}</div><p>${detail}</p>${refs.map(i=>`<a href="${sources[i][1]}" target="_blank" rel="noopener">${sources[i][0]} ↗</a>`).join(' · ')}</div>`).join('')
   const same=a[4]===b[4]&&['海平面','真空'].includes(a[4])
+  const which=presets.findIndex(([,x,y])=>x===ids[0]&&y===ids[1]||x===ids[1]&&y===ids[0])
+  const story=el('.ct-story')
+  story.hidden=which<0
+  story.innerHTML=which<0?'':'<b>'+lessons[which][0]+'</b><p>'+lessons[which][1]+'</p>'
+  const engine=document.getElementById('engine2')
+  if(engine)Array.from(el('.ct-cards').children).forEach((card,k)=>{
+    const cycle=['燃气发生器','富燃分级燃烧','富氧分级燃烧','全流量分级燃烧','闭式膨胀'].indexOf(rows[ids[k]][3])
+    if(cycle<0)return
+    const b=button(card,'追踪涡轮排气 ↑',()=>{
+      engine.dispatchEvent(new CustomEvent('cycle-view',{detail:cycle}))
+      engine.querySelector('.e2switch button[aria-pressed=true]')?.focus({preventScroll:true})
+      engine.querySelector('.e2switch')?.scrollIntoView({block:'start'})
+    })
+    b.className='ct-cycle'
+  })
   el('.ct-summary').textContent=a===b?'两边选中了同一款。换一台试试。':(a[2]===b[2]?'推进剂相同。':'推进剂不同。')+(same?'按表中'+a[4]+'推力，A 约为 B 的 '+(a[5]/b[5]).toPrecision(3)+' 倍。推力大小不能直接代表效率。':'两项数据缺少统一工况，先比较循环、使用级和任务。')
   Array.from(el('.ct-options').children).forEach((e,i)=>e.setAttribute('aria-pressed',presets[i][1]===ids[0]&&presets[i][2]===ids[1]))
   Array.from(el('.ct-list').children).forEach(e=>e.setAttribute('aria-pressed',e.textContent===a[0]))

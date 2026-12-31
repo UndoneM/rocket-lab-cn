@@ -102,8 +102,8 @@ addNav('toc','home','首页 · 回收过程')
 const sections=[...document.querySelectorAll('main > section')]
 sections.forEach((s,i)=>{
  const title=s.querySelector('h2'),num=String(i+1).padStart(2,'0')
- addNav('toc',s.id,num+'　'+title.textContent,s.id==='s5'?'':s.innerText+' '+({systems:'地面级 一级 二级 航电 热防护',power:'泵 喷注器 喷管 冷却',ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',design:'薄壁圆筒 屈曲 应力 模态'}[s.id]||'')+' '+[...s.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' '))
- addNav('short',s.id,num+' '+['结构','设计','入轨','发动机','图鉴','分级','弹道','轨道','返回','着陆','猎鹰','星舰','对照','复飞','文献','自测'][i])
+ addNav('toc',s.id,num+'　'+title.textContent,s.id==='s5'?'':s.innerText+' '+({gallery:'3D spacex Raptor Starship Falcon Dragon Merlin 三维 火箭模型',systems:'地面级 一级 二级 航电 热防护',power:'泵 喷注器 喷管 冷却',ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',design:'薄壁圆筒 屈曲 应力 模态'}[s.id]||'')+' '+[...s.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' '))
+ addNav('short',s.id,num+' '+['三维','结构','设计','入轨','发动机','图鉴','分级','弹道','轨道','返回','着陆','猎鹰','星舰','对照','复飞','文献','自测'][i])
  title.innerHTML='<span>'+num+'</span>'+title.textContent
  if(s.id==='s5')models.forEach((m,j)=>addNav('toc',s.id,m.name,JSON.stringify(m),true,j))
 })
