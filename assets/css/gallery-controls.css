@@ -1,0 +1,31 @@
+.g-head{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;pointer-events:none}
+.g-head .g-name{position:static;min-width:0;line-height:1.35}
+.g-modes{display:flex;flex:none;pointer-events:auto;border:1px solid #608799;border-radius:8px;overflow:hidden;background:#092537}
+.g-modes button{font-size:14px;line-height:1.4;background:transparent;color:#def4f3;border:0;border-radius:0;padding:6px 13px}
+.g-modes button[aria-pressed=true]{background:#ffcf79;color:#112f43}
+.g-modes button:focus-visible{outline:2px solid white;outline-offset:-3px}
+#g-stage canvas{cursor:grab;user-select:none}
+#g-stage.is-pan canvas{cursor:move}
+#g-stage canvas:active{cursor:grabbing}
+@media(max-width:600px){.g-modes button{padding:6px 10px;font-size:13px}.g-head{padding:7px 9px}}
+.g-work{display:flex;flex-direction:column;min-width:0}
+.g-work .g-view{flex:1}
+.slice-controls{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.slice-tabs,.slice-ops{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.slice-tabs b{font-size:15px;margin-right:auto}
+.slice-controls button{font-size:14px;padding:5px 12px}
+.slice-tabs button[aria-pressed=true]{background:#006e68;color:white;border-color:#006e68}
+.slice-controls button:disabled{opacity:.5;cursor:wait}
+.slice-adjust{display:grid;grid-template-columns:auto minmax(75px,1fr);align-items:center;gap:0 14px;margin-top:6px;font-size:14px}
+.slice-adjust output{color:#006e68;display:inline-block;width:4em;font-weight:bold;font-variant-numeric:tabular-nums}
+.slice-adjust input{height:22px;margin:7px 0}
+.slice-ops{grid-column:1/-1;justify-content:flex-end}
+.slice-detail canvas{width:100%;height:clamp(215px,27vw,345px);border-radius:10px;background:#0a2539;display:block}
+.slice-detail p,.slice-detail small{font-size:14px;line-height:1.65;display:block}
+.slice-detail small{color:#586b78;margin-bottom:10px}
+.slice-key{font:600 14px/1.7 'Segoe UI','Microsoft YaHei',sans-serif;margin-top:10px;color:var(--teal)}
+.g-grid.slicing article>h3,.g-grid.slicing article>p,.g-grid.slicing .g-try{display:none}
+.g-grid.slicing .g-view{max-height:655px}
+@media(max-width:1120px){.slice-detail canvas{height:315px}}
+@media(max-width:600px){.slice-controls{padding:8px}.slice-tabs,.slice-ops{gap:4px}.slice-controls button{padding:5px 8px;font-size:13px}.slice-tabs b{font-size:14px}.slice-detail canvas{height:265px}.slice-ops{justify-content:space-between}}
+@media(max-width:355px){.slice-controls button{padding:5px 6px}.slice-tabs b{font-size:13px}}

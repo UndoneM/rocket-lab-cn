@@ -1,0 +1,19 @@
+.g-tabs,.g-tools,.g-foot{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.g-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:16px}
+.g-view{position:relative;min-height:530px;background:radial-gradient(ellipse at 50% 45%,#31516a,#102b44 66%,#071c2e);border-radius:16px;overflow:hidden;color:white}
+#g-stage{position:absolute;inset:0}
+.g-name,.g-notice{position:absolute;left:16px;top:12px;font-weight:600;pointer-events:none}
+.g-notice{top:44%;text-align:center;right:16px}.g-notice a{pointer-events:auto;color:#ffda88}
+.g-tools{position:absolute;bottom:0;left:0;right:0;justify-content:center}
+.g-tools button{padding:5px 10px;background:#0b263bee;color:white;border-color:#53748b;font-size:14px}
+.g-tools button:hover{color:#ffcf7e}
+.g-try{padding:14px;border-left:3px solid #ecaf40;background:#fff7e6;margin:18px 0}
+.g-grid article{align-content:center}.g-grid h3{font-size:23px;line-height:1.5}
+.g-foot{justify-content:space-between;font-size:14px;color:#416274}
+@media(max-width:1120px){.g-grid{grid-template-columns:1fr}.g-view{min-height:460px}}
+@media(max-width:600px){.g-view{min-height:420px}.g-tabs button,.g-tools button{font-size:13px;padding:5px 7px}.g-name{font-size:13px}.g-tools{gap:4px}}
+
+#g-stage{inset:0 0 48px}
+.g-tools{margin:8px}
+.g-tools button{line-height:1.4}
+@media(max-width:390px){.g-tools button{padding:6px 5px;font-size:12px}.g-tools{margin:6px;gap:3px}}
