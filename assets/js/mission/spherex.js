@@ -240,6 +240,7 @@
  }
  const point=`
  <p>想象在一辆绕地球飞行的车上拍摄远方的灯。车在前进，镜头要对准恒星。SPHEREx 没有在轨推进系统，姿态机动靠四个反作用飞轮，双头星敏感器给出天球参考，陀螺测量角速率，磁力矩器借地磁场卸去积累的角动量。改变朝向和改变轨道是两件不同的事。</p>
+ <div class="ms-cites"><a href="#attitude">三维姿态与视轴 →</a><a href="#wheels">转角与飞轮余量 →</a><a href="#determination">星测与陀螺 →</a><a href="#settling">从残振到曝光 →</a></div>
  <h4>先算一圈的时间给了谁</h4>
  <div class="ms-duo">
  ${figure('schedule','一圈中按转动、稳定、曝光和预留时间分配的示例节拍','第一条横带放大一次动作，第二条压缩到整圈。蓝色为转动，金色为稳定，青色为曝光，灰色为留给通信等活动的时间。',224)}
@@ -453,6 +454,7 @@
   if(inputChanged('event','load',...Object.keys(BurnCase.defaults)))drawFlight()
   BurnCase.sync(state)
   GroundBook.sync(state)
+  EngineReview.sync(state)
   if(inputChanged('i','a','days'))drawOrbit(O)
   if(inputChanged('i','a','days','warm','power','decl'))drawPower(O,E)
   if(inputChanged('a','angle','exposure','margin','jitter','bias'))drawPoint(O,C)
@@ -507,6 +509,7 @@
  q('.ms-hide').onclick=()=>close('mission')
  all('.ms-close').forEach(b=>b.onclick=()=>close('studies'))
  window.addEventListener('hashchange',navigate)
+ EngineReview.connect(patch=>{Object.assign(state,patch);update(Object.keys(patch)[0])})
  GroundBook.connect(patch=>{Object.assign(state,patch);update(Object.keys(patch).length===1?Object.keys(patch)[0]:undefined)})
  BurnCase.connect(patch=>{Object.assign(state,patch);update()})
  update()

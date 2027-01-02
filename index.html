@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/css/burn.css?v=ab01">
 <link rel="stylesheet" href="assets/css/reading.css?v=flight02">
 <link rel="stylesheet" href="assets/css/ground.css?v=ops01">
+<link rel="stylesheet" href="assets/css/engineering.css?v=eng01">
 <body>
 <aside id="drawer" aria-label="手册目录">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -132,6 +133,9 @@
 <nav id="book-map" aria-label="分章阅读"></nav></div>
 <div id="mission" role="region" aria-label="SPHEREx 实际任务剖析"></div>
 <div id="studies"><div class="kicker">工程算例　 /　 从测点到模型</div>
+<div class="bc-index"><h3>一次转向之后，望远镜何时能曝光？</h3>
+<p>从 SPHEREx 的 35° 机动出发，依次核对姿态、飞轮、测量和曝光。再看冷却通道和仪器支架，最后把各项计算带到可靠性评估。</p>
+<div class="buttons"><a href="#attitude">三维姿态</a><a href="#wheels">飞轮机动</a><a href="#determination">姿态测量</a><a href="#settling">曝光稳定</a><a href="#cooling">再生冷却</a><a href="#modes">模态试验</a><a href="#reliability">故障树</a><a href="#life">寿命验证</a></div></div>
 <div class="bc-index"><h3>二级再点火的 42 秒　从发动机到望远镜</h3>
 <p>沿着一股推力，追踪泵的轴功、燃气的焓降、壳体受压和支架变形。改一次流量，五处图解一起重算。</p>
 <div class="buttons"><a href="#feed">泵与管路</a><a href="#enthalpy">焓降与推力</a><a href="#shell">筒段屈曲</a><a href="#fem">支架有限元</a><a href="#ringdown">关机振动</a></div></div>
@@ -146,7 +150,7 @@
 <a href="#fatigue"><b>05</b><strong>飞一次，结构经历几次循环？</strong><span>应力寿命曲线 · 比较载荷谱与损伤</span></a>
 <a href="#spectrum"><b>06</b><strong>复算猎鹰手册中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
 <a href="#thermal"><b>07</b><strong>表面冷却后，内层还在升温吗？</strong><span>从星舰热防护看瞬态导热 · 峰值滞后</span></a>
-<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>26 条常用关系式 · 返回对应推导</span></a>
+<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>34 条常用关系式 · 返回对应推导</span></a>
 </div></div>
 <section class="chapter" id="architecture" data-short="构型" data-title="总体构型与分级" data-guide="三维剖面、分级接口与星地数据系统"><div class="chapter-head"><b>01　总体构型与分级</b><h2>从发射台到载荷适配器</h2><p>先看整箭如何组装，再沿接口逐级拆开。地面设备负责加注、供电与支承，分级后，两个飞行器各自需要哪些独立能力？</p></div>
 <div class="topic" id="gallery"></div>
@@ -159,13 +163,13 @@
 <div class="topic" id="power"><h3 class="topic-title">发动机分类与循环</h3><div id="engine2"></div></div>
 <div class="topic" id="atlas"><h3 class="topic-title">主流发动机图鉴</h3><div id="catalog2"></div></div>
 </section>
-<section class="chapter" id="thermofluids" data-short="热力与流动" data-title="热力学与流体力学" data-guide="泵与管路、壅塞、焓降与推力"><div class="chapter-head"><b>03　热力学与流体力学</b><h2>沿着推进剂，算清压力与能量</h2><p>从涡轮交给泵的轴功出发，核对管路所需的压升。进入喷管后，再从质量守恒和焓降计算喷流速度，把结果交给推力架。</p></div>
+<section class="chapter" id="thermofluids" data-short="热力与流动" data-title="热力学与流体力学" data-guide="泵、喷管焓降、再生冷却与热应力"><div class="chapter-head"><b>03　热力学与流体力学</b><h2>沿着推进剂，算清压力与能量</h2><p>从涡轮交给泵的轴功出发，核对管路所需的压升。进入喷管后，再从质量守恒和焓降计算喷流速度，把结果交给推力架。</p></div>
 <div class="topic" id="energy"><h3 class="topic-title">推进系统能量与功率</h3><div id="propbook"></div></div>
 </section>
 <section class="chapter" id="structure" data-short="结构" data-title="载荷、强度与稳定性" data-guide="应变反算、薄壳屈曲与有限元"><div class="chapter-head"><b>04　载荷、强度与稳定性</b><h2>沿推力架向上，哪一段更吃力？</h2><p>先在箭体上截取自由体，再用应变片反推截面内力。圆筒会不会先起皱，支架会缩短多少，需要分别检查稳定性与刚度。</p></div>
 <div class="topic" id="design"><h3 class="topic-title">载荷路径与结构设计</h3><div id="designLab"></div></div>
 </section>
-<section class="chapter" id="vibration" data-short="振动" data-title="结构动力学与振动" data-guide="耦合模态、关机响应与随机振动"><div class="chapter-head"><b>05　结构动力学与振动</b><h2>从箭体晃动到仪器响应</h2><p>同一个支架，关机时会自由振荡，在持续激励下还会放大某些频率。用振型、衰减曲线和接口振动谱分别描述这三件事。</p></div>
+<section class="chapter" id="vibration" data-short="振动" data-title="结构动力学与振动" data-guide="耦合模态、振动谱、反共振与模态试验"><div class="chapter-head"><b>05　结构动力学与振动</b><h2>从箭体晃动到仪器响应</h2><p>同一个支架，关机时会自由振荡，在持续激励下还会放大某些频率。用振型、衰减曲线和接口振动谱分别描述这三件事。</p></div>
 <div class="topic" id="flex"><h3 class="topic-title">箭体弯曲与液体晃动</h3><div id="mechbook"></div></div>
 </section>
 <section class="chapter" id="trajectory" data-short="弹道" data-title="分级与上升弹道" data-guide="变质量积分、分段比冲与弹道"><div class="chapter-head"><b>06　分级与上升弹道</b><h2>从推进剂预算到关机状态</h2><p>给一级留出返航燃料，向上飞时能获得的速度增量就会改变。沿着质量随时间的变化，比较动力段和关机后的滑行段。</p></div>
@@ -182,7 +186,8 @@
 <div class="topic" id="orbits"><h3 class="topic-title">轨道方程与变轨</h3><div id="orbit2"></div></div>
 <div class="topic" id="elements"><h3 class="topic-title">空间轨道与轨道根数</h3><div id="orbitbook"></div></div>
 </section>
-<section class="chapter" id="recovery" data-short="返回" data-title="返回控制与着陆" data-guide="姿态、闭环响应与垂直制动"><div class="chapter-head"><b>08　返回控制与着陆</b><h2>在剩余高度内把速度降下来</h2><p>分级带走了机械约束，一级还保留着惯性速度。先分析姿态如何响应力矩，再看延迟、推力和剩余高度怎样影响着陆。</p></div>
+<section class="chapter" id="recovery" data-short="姿态" data-title="航天器姿态与返回控制" data-guide="三维姿态、飞轮、星测、曝光与着陆"><div class="chapter-head"><b>08　航天器姿态与返回控制</b><h2>望远镜如何转向恒星，一级如何转身着陆？</h2><p>用同一套刚体力学区分两种任务。望远镜在真空中靠飞轮交换角动量，曝光要等残振衰减。返回的一级还要利用气动力和发动机，在有限高度内制动。</p></div>
+<div class="topic" id="attitude-book"><h3 class="topic-title">从视轴到星像的四步核算</h3><p>先在三维图里区分机体姿态和镜筒指向。再取<a href="#mission-point">任务页的转角与曝光时长</a>，分别核对能否按时转到、能否测准、成像能否稳定。前三者各有独立的误差来源，不能只用一个角度概括。</p></div>
 <div class="topic" id="s3"><h3 class="topic-title">返回与姿态控制</h3><div class="trio">
 <article><h3>① 分离后往哪飞？</h3><p>一级仍有向前的速度。沿航向布置回收船，可以让一级继续向前飞一段。若要回到发射场附近，就得先消掉这部分水平速度，再向回加速。</p></article>
 <article><h3>② 高空如何转身？</h3><p>用扳手拧螺母时，力臂越长越省力。姿控喷口也利用这个原理。推力的作用线偏离质心，就产生力矩。绕主轴近似有 α = M / I，惯量越大，同样力矩带来的角加速度越小。</p></article>
@@ -191,7 +196,7 @@
 <div class="topic" id="feedback"><h3 class="topic-title">闭环控制与动态响应</h3><div id="controlbook"></div></div>
 <div class="topic" id="s4"><h3 class="topic-title">垂直制动与着陆窗口</h3><div id="landing"></div></div>
 </section>
-<section class="chapter" id="reuse" data-short="复用" data-title="热防护与复飞评估" data-guide="瞬态导热、疲劳损伤与复飞成本"><div class="chapter-head"><b>09　热防护与复飞评估</b><h2>发动机熄火后，哪些载荷还在继续？</h2><p>外表面冷却时，结构内部可能仍在升温。把温度、应力循环与检修记录放在一起，再讨论回收一次能给下一次任务留下什么。</p></div>
+<section class="chapter" id="reuse" data-short="复用" data-title="热防护、复飞与可靠性" data-guide="热浸、疲劳、故障树与寿命验证"><div class="chapter-head"><b>09　热防护、复飞与可靠性</b><h2>发动机熄火后，哪些载荷还在继续？</h2><p>外表面冷却时，结构内部可能仍在升温。把温度、应力循环与检修记录放在一起，再讨论回收一次能给下一次任务留下什么。</p></div>
 <div class="topic" id="s6"><h3 class="topic-title">回收检查与单次成本</h3>
 <div class="pair"><article><h3>检查一枚回来的一级</h3><p>从落地视频里能看到姿态，却看不到发动机经历了几次热循环、焊缝有没有裂纹。工程师还要回看温度、压力和振动记录，检查结构和发动机，再判断哪些部件可以继续用。</p><p>读任务公告时，找出助推器编号，再在下一次任务中找同一个编号。这样才能把两次发射连成一条复飞记录。</p></article>
 <article><h3>算例　复飞次数与单次成本</h3><p>用相对成本做一笔简账。一次性一级造价为 100，可复用一级造价为 150，每次回收和整修花 25。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>假设每次都回收，忽略运力差异、损失和固定费用。这些数字只用于演算。</small></article></div></div>
@@ -225,7 +230,7 @@
 <script src="assets/js/propulsion/propbook.js?v=hb01"></script>
 <script src="assets/js/trajectory/orbitbook.js?v=hb01"></script>
 <script src="assets/js/recovery/controlbook.js?v=hb01"></script>
-<script src="assets/js/core/handbook.js?v=ops01"></script>
+<script src="assets/js/core/handbook.js?v=eng01"></script>
 <script src="assets/js/core/studies.js?v=studies01"></script>
 <script src="assets/js/structure/strain.js?v=studies01"></script>
 <script src="assets/js/trajectory/weighted.js?v=studies01"></script>
@@ -237,7 +242,8 @@
 <script src="assets/js/trajectory/visibility.js?v=ops01"></script>
 <script src="assets/js/trajectory/ranging.js?v=ops01"></script>
 <script src="assets/js/mission/recorder.js?v=ops01"></script>
-<script src="assets/js/mission/spherex.js?v=ops01"></script>
+<script src="assets/js/core/engineering.js?v=eng01"></script>
+<script src="assets/js/mission/spherex.js?v=eng01"></script>
 <script src="assets/js/propulsion/feed.js?v=ab01"></script>
 <script src="assets/js/propulsion/expansion.js?v=studies01"></script>
 <script src="assets/js/propulsion/enthalpy.js?v=ab01"></script>
@@ -247,6 +253,14 @@
 <script src="assets/js/vehicles/spectrum.js?v=ten01"></script>
 <script src="assets/js/vehicles/thermal.js?v=ten01"></script>
 <script src="assets/js/recovery/fatigue.js?v=studies01"></script>
+<script src="assets/js/recovery/attitude.js?v=eng01"></script>
+<script src="assets/js/recovery/wheels.js?v=eng01"></script>
+<script src="assets/js/recovery/determination.js?v=eng01"></script>
+<script src="assets/js/recovery/settling.js?v=eng01"></script>
+<script src="assets/js/propulsion/cooling.js?v=eng01"></script>
+<script src="assets/js/structure/modes.js?v=eng01"></script>
+<script src="assets/js/recovery/reliability.js?v=eng01"></script>
+<script src="assets/js/recovery/life.js?v=eng01"></script>
 <script src="assets/js/core/launch.js?v=flight02"></script>
-<script src="assets/js/core/app.js?v=ops01"></script>
+<script src="assets/js/core/app.js?v=eng01"></script>
 </body></html>

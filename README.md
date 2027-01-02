@@ -8,13 +8,13 @@
 | --- | --- |
 | [01 总体构型与分级](https://undonem.github.io/rocket-lab-cn/#architecture) | SpaceX 三维图册与剖切、地面级、一级与二级接口、星地数据系统 |
 | [02 发动机原理与循环](https://undonem.github.io/rocket-lab-cn/#propulsion) | 推力方程、五种流路与 18 款发动机 |
-| [03 热力学与流体力学](https://undonem.github.io/rocket-lab-cn/#thermofluids) | 轴功、泵与管路、壅塞、喷管焓降 |
+| [03 热力学与流体力学](https://undonem.github.io/rocket-lab-cn/#thermofluids) | 轴功、泵与管路、壅塞、喷管焓降与再生冷却 |
 | [04 载荷、强度与稳定性](https://undonem.github.io/rocket-lab-cn/#structure) | 载荷路径、应变反算、薄壳屈曲与支架有限元 |
-| [05 结构动力学与振动](https://undonem.github.io/rocket-lab-cn/#vibration) | 弯曲与晃动耦合、关机卸载与随机振动 |
+| [05 结构动力学与振动](https://undonem.github.io/rocket-lab-cn/#vibration) | 弯曲与晃动耦合、关机卸载、随机振动与模态试验 |
 | [06 分级与上升弹道](https://undonem.github.io/rocket-lab-cn/#trajectory) | 推进剂预留、分段比冲与滑行 |
 | [07 轨道力学与变轨](https://undonem.github.io/rocket-lab-cn/#orbital) | 变轨、空间根数、轨道积分、过境与测距反算 |
-| [08 返回控制与着陆](https://undonem.github.io/rocket-lab-cn/#recovery) | 姿态、闭环响应与垂直制动 |
-| [09 热防护与复飞评估](https://undonem.github.io/rocket-lab-cn/#reuse) | 热浸、疲劳、复飞检查与成本 |
+| [08 航天器姿态与返回控制](https://undonem.github.io/rocket-lab-cn/#recovery) | 姿态矩阵、飞轮、星测、曝光与垂直制动 |
+| [09 热防护、复飞与可靠性](https://undonem.github.io/rocket-lab-cn/#reuse) | 热浸、疲劳、复飞检查、故障树与寿命试验 |
 | [10 火箭型号与技术演化](https://undonem.github.io/rocket-lab-cn/#vehicles) | 猎鹰 9 号、星舰与五种型号对照 |
 
 ## 首页与目录
@@ -37,7 +37,22 @@
 
 ## 工程算例
 
-[工程算例索引](https://undonem.github.io/rocket-lab-cn/#studies)汇总五组再点火计算、四组星地系统计算和七组专项算例，支持独立书签和离线复算。
+[工程算例索引](https://undonem.github.io/rocket-lab-cn/#studies)汇总 24 组算例，覆盖姿态与跨系统评估、再点火、星地系统和专项计算，支持独立书签和离线复算。
+
+### 从转向到曝光，再核对三个系统的裕度
+
+| 入口 | 复核方法 |
+| --- | --- |
+| [08.2 姿态与视场](https://undonem.github.io/rocket-lab-cn/#attitude) | 旋转三维坐标架，交换乘法顺序。对照轴角、旋转矩阵、四元数和星场投影。 |
+| [08.3 飞轮](https://undonem.github.io/rocket-lab-cn/#wheels) | 按任务页的转角分别核对三轮与四轮的力矩、动量和所需时长。 |
+| [08.4 姿态测量](https://undonem.github.io/rocket-lab-cn/#determination) | 从固定种子的模拟读数估计零偏，对比遮挡与未建模安装偏差。 |
+| [08.5 曝光稳定](https://undonem.github.io/rocket-lab-cn/#settling) | 沿用任务曝光时长，对比解析积分与中点积分。可将等效标准差写入任务星像。 |
+| [03.5 再生冷却](https://undonem.github.io/rocket-lab-cn/#cooling) | 从三段热阻求局部壁温，沿程核对流体焓升，反算给定换热条件下的流量。 |
+| [05.4 频响与模态试验](https://undonem.github.io/rocket-lab-cn/#modes) | 用双质量支架比较两测点的复响应，检查反共振与传感器极性对 MAC 的影响。 |
+| [09.4 故障树](https://undonem.github.io/rocket-lab-cn/#reliability) | 并列核对抖动、温度与位移。单独用机动时限确定轮组冗余，改变共因假设。 |
+| [09.5 寿命与试验](https://undonem.github.io/rocket-lab-cn/#life) | 区分条件生存率、右删失与零失效试验的单侧置信下限。 |
+
+转角和曝光时长与任务页双向同步。其他新算例参数限当前页面，独立于任务页的快照。旋转动画采用假设轴与等角速度。任务排程按[任务论文 V.3](https://arxiv.org/html/2511.02985v1#S5.SS3)，示例惯量、噪声、支架和热壁试件均为假设。失效概率不能用于评定真实系统。
 
 ### 从轨道到地面
 
@@ -92,11 +107,12 @@
 | 联动算例 | `assets/js/mission/burn.js` 与 `assets/css/burn.css` 维护共用工况与样式。推进章的 `feed.js`、`enthalpy.js` 和结构章的 `shell.js`、`fem.js`、`ringdown.js` 负责各自的数值模型与图形。 |
 | 星地系统 | `trajectory/pass-model.js` 实现数值计算，`mission/ground.js` 绑定任务参数。图文在 `trajectory/propagate.js`、`trajectory/visibility.js`、`trajectory/ranging.js` 和 `mission/recorder.js`。 |
 | [models/](models/) | `lib.js`、10 组同名的模型脚本和 WebP 预览图、[作者署名](models/CREDITS.md)与软件许可 |
+| 姿态与可靠性 | `core/engineering.js` 管理跨章节输入与结果，`recovery/` 下的 `attitude.js`、`wheels.js`、`determination.js`、`settling.js`、`reliability.js`、`life.js` 实现姿态和可靠性，热与模态模型在 `propulsion/cooling.js`、`structure/modes.js`。 |
 
 ### 修改后如何检查
 
 1. **新增专题**时，在对应章节加入带唯一 `id` 的 `.topic` 和 `.topic-title`，在入口登记脚本。保留现有章节与专题的 `id`，以免读者的书签失效。专题内嵌的局部样式随对应脚本维护。
-2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js`、普通算例、`mission/burn.js`、星地系统脚本、`mission/spherex.js` 和使用共用工况的算例（`fem.js` 先于 `ringdown.js`），最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
+2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js`、普通算例、`mission/burn.js`、星地系统脚本、`core/engineering.js`、`mission/spherex.js`，再加载使用共用工况的算例（`fem.js` 先于 `ringdown.js`），最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
 3. **更新模型**时，在 `gallery.js` 核对模型键、展品信息和跳转链接。`models/` 中的脚本和预览图应与模型键同名，署名及许可需同步更新。通过 [猎鹰一级直达链接](https://undonem.github.io/rocket-lab-cn/?model=falcon9-stage1#gallery) 可检查 `?model=…#gallery` 选中状态。
 4. **回归检查**时，断网打开完整目录中的 `index.html`，检查目录检索、公式跳转、展品切换、剖切与算例联动。再从静态站点的项目子目录检查深链接和 `models/` 请求。
 
@@ -112,6 +128,7 @@ python tools/test-mission.py "output/现代航天工程手册.html"
 python tools/test-chapters.py "output/现代航天工程手册.html"
 python tools/test-launch.py "output/现代航天工程手册.html"
 python tools/test-ground.py "output/现代航天工程手册.html"
+python tools/test-engineering.py "output/现代航天工程手册.html"
 ```
 
 打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。任务案例也会内嵌 `assets/media/` 的三张图像。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。
