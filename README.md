@@ -17,6 +17,12 @@
 | [09 热防护、复飞与可靠性](https://undonem.github.io/rocket-lab-cn/#reuse) | 热浸、疲劳、复飞检查、故障树与寿命试验 |
 | [10 火箭型号与技术演化](https://undonem.github.io/rocket-lab-cn/#vehicles) | 猎鹰 9 号、星舰与五种型号对照 |
 
+## 航天影像
+
+[15 幅任务影像](https://undonem.github.io/rocket-lab-cn/#photos)分为近地轨道、发射与回收、月球与地球三组。点击预览看完整画幅，在大图上轻点放大或还原，放大后可拖动。左右键或滑动切换，Esc 退出。第二、七、八、十章也可直接打开对应影像。
+
+影像和缩略图存放在 `assets/media/flight/`。逐图任务日期、图注、署名与来源见 [photos.js](assets/js/data/photos.js)，展示逻辑见 [core/photos.js](assets/js/core/photos.js)。星舰第 16 飞的离台画面为 SpaceX 官方视频帧，猎鹰 9 号海上着陆画面为 2016 年 CRS-8 的历史对照。照片只做缩放和格式转换，卡片会裁切预览。影像权利归原始来源，使用前请核对 [NASA 影像说明](https://www.nasa.gov/nasa-brand-center/images-and-media/)和 [SpaceX 影像说明](https://www.spacex.com/trademark)。
+
 ## 首页与目录
 
 点击目录中的章名可跳至章首，右侧箭头控制展开。使用「当前位置」可回到自动跟随。宽屏时目录与正文共同居中，窄屏时目录覆盖在正文上方。
@@ -129,6 +135,7 @@ python tools/test-chapters.py "output/现代航天工程手册.html"
 python tools/test-launch.py "output/现代航天工程手册.html"
 python tools/test-ground.py "output/现代航天工程手册.html"
 python tools/test-engineering.py "output/现代航天工程手册.html"
+python tools/test-photos.py "output/现代航天工程手册.html"
 ```
 
-打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。任务案例也会内嵌 `assets/media/` 的三张图像。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。
+打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。单文件版也会内嵌任务案例的三张图像和航天影像集。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。

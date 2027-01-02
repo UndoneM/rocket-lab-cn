@@ -83,6 +83,7 @@ function addNav(el,id,title,keywords='',sub=false,model){
  $(el).append(a)
 }
 addNav('toc','home','手册首页')
+addNav('toc','photos','航天影像')
 addNav('toc','chapters','全书十章')
 addNav('toc','mission','SPHEREx 任务剖析')
 const missionLinks=[...document.querySelectorAll('.ms-tabs a')].map(tab=>{
@@ -220,7 +221,7 @@ function setExpansion(mode){
 $('toc-here').onclick=()=>setExpansion('here')
 $('toc-all').onclick=()=>setExpansion('all')
 $('toc-none').onclick=()=>setExpansion('none')
-const markers=[...document.querySelectorAll('#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
+const markers=[...document.querySelectorAll('#photos,#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
  const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
  const id=active?.id||'home'

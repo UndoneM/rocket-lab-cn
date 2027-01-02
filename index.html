@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="assets/css/reading.css?v=flight02">
 <link rel="stylesheet" href="assets/css/ground.css?v=ops01">
 <link rel="stylesheet" href="assets/css/engineering.css?v=eng01">
+<link rel="stylesheet" href="assets/css/photos.css?v=pic01">
 <body>
 <aside id="drawer" aria-label="手册目录">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -28,8 +29,9 @@
 <div class="intro">
 <div class="kicker">现代航天工程手册　 /　 运载器篇</div>
 <h1>可复用运载器<br><em>系统与力学</em></h1>
+<button type="button" id="cover-view" data-picture="wing" aria-label="放大查看奋进号与地球弧线"></button>
 <p>同一枚一级，上升时由尾部推力架承载，返回时靠支腿或塔臂支承。沿着这条变化的载荷路径，可以把结构、推进、轨道与控制放进同一个工程问题里。</p>
-<div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
+<div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#photos">航天影像</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
 <div class="flight" id="launch">
 <svg viewBox="0 0 620 344" role="img" aria-labelledby="scene-title scene-description">
@@ -129,6 +131,7 @@
 <small class="flight-key">色带仅标点火段，上排为一级，下排为二级。轨迹和时间均为示意。</small>
 </div>
 </div></div>
+<div id="photos" role="region" aria-label="航天影像"></div>
 <div id="chapters"><div class="book-heading"><h2>全书十章</h2><a href="#appendix">附录　公式与文献 ↗</a></div>
 <nav id="book-map" aria-label="分章阅读"></nav></div>
 <div id="mission" role="region" aria-label="SPHEREx 实际任务剖析"></div>
@@ -211,6 +214,9 @@
 <div class="topic" id="s7"><h3 class="topic-title">论文与专利导读</h3><p>读论文先看工况，读专利先看权利要求。点击标题打开原始资料或出版机构的收录页。</p><div id="papers"></div><h3>基础公式 · NASA Glenn</h3><div class="buttons" id="refs"></div></div>
 <div class="topic" id="s8"><h3 class="topic-title">工程判断与常见误区</h3><div id="quiz"></div></div>
 </section>
+<div id="photo-sources"><h3>航天影像与来源</h3>
+<p>照片按拍摄或任务所在地日期标注。点击图像可查看完整画幅、署名和原始资料。星舰第 16 飞的离台画面取自 <a target="_blank" rel="noopener" href="https://content.spacex.com/cms-assets/assets/F16_Launch_Website_1920x1080_fa9d1e3364.mp4">SpaceX 官方影像</a>。猎鹰 9 号海上回收画面来自 2016 年 CRS-8 任务，与 2026 年星链发射分开标注。</p>
+<p>图片经等比缩小并转换为 WebP，预览按版面裁切。影像用于说明文中工程现象，权利归各原始来源。另见 <a target="_blank" rel="noopener" href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 影像说明</a> 与 <a target="_blank" rel="noopener" href="https://www.spacex.com/trademark">SpaceX 影像说明</a>。<a href="#photos">回到影像集 ↑</a></p></div>
 <footer><a href="https://github.com/UndoneM/rocket-lab-cn">手册源码 ↗</a> <a href="#home">回到开头 ↑</a></footer>
 </main>
 <script src="assets/js/data/usa.js?v=hb01"></script>
@@ -262,5 +268,7 @@
 <script src="assets/js/recovery/reliability.js?v=eng01"></script>
 <script src="assets/js/recovery/life.js?v=eng01"></script>
 <script src="assets/js/core/launch.js?v=flight02"></script>
-<script src="assets/js/core/app.js?v=eng01"></script>
+<script src="assets/js/data/photos.js?v=pic01"></script>
+<script src="assets/js/core/photos.js?v=pic01"></script>
+<script src="assets/js/core/app.js?v=pic01"></script>
 </body></html>
