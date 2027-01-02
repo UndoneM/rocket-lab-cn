@@ -34,7 +34,7 @@
         <div class="pb-form">P<sub>涡轮</sub> = ṁ Δp / (ρ ηₚ ηₘ)</div>
       </div>
       <div class="pb-plot">
-        <svg viewBox="0 0 392 396" role="img" aria-label="涡轮输出、泵轴输入和液压功率的流向，以及涡轮功率随液体密度变化的曲线"></svg>
+        <svg viewBox="0 0 392 411" role="img" aria-label="涡轮输出、泵轴输入和液压功率的流向，以及涡轮功率随液体密度变化的曲线"></svg>
         <small>上图带宽与损失百分数都以涡轮输出为基准，橙色为损失。下图纵轴固定，白点为当前工况，灰色虚线为基准泵效率 75%，恢复基准时与实线重合。</small>
       </div>
     </div>
@@ -47,16 +47,16 @@
     <p><b>② 机械侧。</b> 泵效率 ηₚ 是液压功率与泵轴输入功率之比，传动效率 ηₘ 是泵轴输入与涡轮轴输出之比。逆着功率传递方向，连续除以两个效率就得到涡轮所需轴功率。</p>
     <div class="pb-form">P<sub>泵轴</sub> = P<sub>液压</sub> / ηₚ<br>P<sub>涡轮</sub> = P<sub>泵轴</sub> / ηₘ = M ω</div>
     <p>轴转过微小角度 dθ 时，转矩 M 做功 M dθ。除以 dt 即得 Mω，角速度 ω 的单位为 rad/s。把转速提高一倍，同功率下所需的转矩就减半。这个关系本身并不能保证轴承、叶轮或转子临界转速满足要求。</p>
-    <p><b>③ 热力侧。</b> 把涡轮包在控制体内。单位质量气体含有内能 u、推动流体进出的流动功 p/ρ 和动能 v²/2。三者之和是总比焓 h₀。取轴向外做功为正，忽略高差并假定稳态绝热，第一定律给出</p>
+    <p><b>③ 热力侧。</b> 把涡轮包在控制体内。单位质量气体含有内能 u、推动流体进出的流动功 p/ρ 和动能 v²/2。三者之和是总比焓 h₀。取工质通过转轴对外做功为正，忽略高差并假定稳态绝热，第一定律给出</p>
     <div class="pb-form">h₀ = u + p/ρ + v²/2<br>P<sub>涡轮</sub> = ṁ<sub>气</sub> (h₀<sub>入</sub> − h₀<sub>出</sub>)</div>
     <p>这里使用实际总焓降，涡轮内部不可逆损失已经反映在出口状态中。若用理想等熵焓降估算，才需另乘相应的涡轮效率。气体流量与被泵送的液体流量分属两条路径，应各自取值。</p>
     <p><b>边界。</b> 本图从涡轮输出轴开始，只核算一条供给支路。泵和传动的损失通常转化为热等形式。燃烧室放热、喷管射流动能和火箭对外做功均在图外。启动过程中，轴两端的功率差还会改变转子的动能 Jω²/2。</p>
   </details>
   <h4 style="margin-top:22px">选型时，三个指标回答三个问题</h4>
   <div class="pb-row">
-   <article><b>携带的质量能换来多少冲量？</b><p class="pb-form">I<sub>sp</sub> = F / (ṁ<sub>总</sub> g₀)</p><p>稳态比冲的单位是秒。ṁ<sub>总</sub> 包括消耗的燃料和氧化剂。推力相同，比冲越高，每秒耗掉的推进剂质量越小。比较时应统一环境压力。</p></article>
+   <article><b>携带的质量能换来多少冲量？</b><p class="pb-form">I<sub>sp</sub> = F / (ṁ<sub>总</sub> g₀)</p><p>稳态比冲的单位是秒。g₀ 为标准重力加速度，取 9.80665 m/s²。ṁ<sub>总</sub> 包括消耗的燃料和氧化剂。推力相同，比冲越高，每秒耗掉的推进剂质量越小。比较时应统一环境压力。</p></article>
    <article><b>起飞时能否加速？</b><p class="pb-form">T/W = ΣF / (m g)</p><p>竖直起飞、忽略阻力时，a/g = T/W − 1。这里 m 是当时整箭质量，g 为当地重力加速度。若只用发动机自身重量作分母，得到的是另一个指标。</p></article>
-   <article><b>可用空间能装下多少？</b><p class="pb-form">V = Σ(mᵢ / ρᵢ)</p><p>不同组元各占一部分容积。增大贮箱还会改变壳体面积、隔热需求和转动惯量。相同比冲的两套系统，整级质量和外形也可能不同。</p></article>
+   <article><b>可用空间能装下多少？</b><p class="pb-form">V = Σ(mᵢ / ρᵢ)</p><p>求和得到各组元的液体总体积，贮箱还须预留气枕空间。增大贮箱还会改变壳体面积、隔热需求和转动惯量。相同比冲的两套系统，整级质量和外形也可能不同。</p></article>
   </div>
   <div class="pb-links">
     <a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/conservation-of-energy/" target="_blank" rel="noopener">NASA Glenn · 能量守恒 ↗</a>
@@ -71,10 +71,10 @@
   const svg = root.querySelector('svg')
   function draw(){
     const r=+rho.value, e=+eff.value/100, m=.95
-    const hydraulic=10000/r, shaft=hydraulic/e, turbine=shaft/m
+    const volume=10/r, hydraulic=1e6*volume/1000, shaft=hydraulic/e, turbine=shaft/m
     density.value=r+' kg/m³'
     eta.value=eff.value+'%'
-    root.querySelector('.pb-read').textContent='体积流量 '+fmt(hydraulic)+' L/s，涡轮需输出 '+fmt(turbine)+' kW。其中 '+fmt(turbine-shaft)+' kW 损失在传动中，'+fmt(shaft-hydraulic)+' kW 损失在泵内。'
+    root.querySelector('.pb-read').textContent='体积流量 '+fmt(volume*1000)+' L/s，涡轮需输出 '+fmt(turbine)+' kW。其中 '+fmt(turbine-shaft)+' kW 损失在传动中，'+fmt(shaft-hydraulic)+' kW 损失在泵内。'
     root.querySelector('.pb-tip').textContent='在同样的泵效率下，密度从 800 降至 400 kg/m³，每秒通过泵的液体从 12.5 L 增至 25 L。曲线左端变陡，同样减少 100 kg/m³，低密度区增加的轴功率更多。这里把效率视为独立变量，算例不代表具体发动机。'
     const X=x=>48+(x-400)*.39,Y=y=>357-2.25*y
     const curve=v=>Array.from({length:81},(_,i)=>{const x=400+10*i;return (i?'L':'M')+X(x)+' '+Y(10000/(x*v*m))}).join('')
@@ -91,8 +91,8 @@
     <g fill="${amber}" text-anchor="middle"><text x="113" y="184">传动损失 5%</text><text x="273" y="184">泵损失 ${(100*m*(1-e)).toFixed(1)}%</text></g>
     <text x="12" y="205">涡轮输出 / kW</text>
     ${[0,20,40,60].map(v=>`<path stroke="#3e6173" d="M48 ${Y(v)}H360"/><text x="38" y="${Y(v)+5}" text-anchor="end">${v}</text>`).join('')}
-    ${[400,600,800,1000,1200].map(v=>`<text x="${X(v)}" y="375" text-anchor="middle">${v}</text>`).join('')}
-    <text x="204" y="394" text-anchor="middle">液体密度 / (kg/m³)</text>
+    ${[400,600,800,1000,1200].map(v=>`<text x="${X(v)}" y="382" text-anchor="middle">${v}</text>`).join('')}
+    <text x="204" y="405" text-anchor="middle">液体密度 / (kg/m³)</text>
     <path d="${curve(.75)}" fill="none" stroke="#b2c3d1" stroke-dasharray="5 4" stroke-width="2"/>
     <path d="${curve(e)}" stroke="${green}" stroke-width="3" fill="none"/>
     <path d="M${X(r)} ${Y(turbine)}V357" stroke="white" stroke-dasharray="3 3"/>

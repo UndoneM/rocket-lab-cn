@@ -1,10 +1,10 @@
 (()=>{
  const {mount,plot,range,presets,teal,blue,rust,ink,fix,label,line,dot,seq}=HandbookStudy
  const {q,el,bind,readouts}=mount('orbits','kepler','04　轨道计算　/　时间与位置','过了一半时间，为什么卫星已经绕过了 90°？',`
- <p>前面的<a href="#orbits">霍曼转移图</a>用时间驱动白点。这里把同一个白点的求解过程展开。试着把它想成装在偏心轴上的指针。地心在椭圆的一个焦点，卫星离地心近时转得快，远时转得慢。等时间扫过等面积，通常对应不同的转角。</p>
+ <p>前面的<a href="#orbits">霍曼转移图</a>用时间驱动白点。这里把同一个白点的求解过程展开。从地心向白点连一条线，就像看一根转速不停变化的指针。地心在椭圆的一个焦点，卫星离地心近时转得快，远时转得慢。等时间扫过等面积，通常对应不同的转角。</p>
  <div class="study-grid">
  <figure>${plot('由辅助圆投影到轨道椭圆，比较近似位置和等面积解',320)}
- <figcaption>从右端 A 沿上半椭圆飞向左端 B。青色是地心扫过的面积，蓝虚线是辅助圆。青点是二分法复核的位置，橙圈是所选迭代步给出的近似位置。两者都在椭圆上。</figcaption></figure>
+ <figcaption>从右端 A 沿上半椭圆飞向左端 B。青色是地心与卫星的连线扫过的面积，蓝虚线是辅助圆。青点是二分法复核的位置，橙圈是所选迭代步给出的近似位置。两者都在椭圆上。</figcaption></figure>
  <div>${range('起始圆轨道高度',200,1000,400,50,' km')}${range('目标圆轨道高度',1200,36000,20200,100,' km')}${range('半圈滑行时间占比',0,100,30,.1,'%',1)}${range('牛顿迭代步数',0,6,0)}
  ${presets([['半程时间','400,20200,50,0'],['近圆对照','1000,1200,50,0'],['大偏心率','200,36000,20,1'],['到达 B 点',',,100,0']])}<small>高度和时刻与上图双向同步。第 0 步直接把平近点角当作偏近点角。增加步数，观察橙圈怎样靠近青点。</small></div></div>
  <div class="study-metrics"></div><p class="study-note"></p>
@@ -17,7 +17,7 @@
  <div class="eq">x = a(cos E − e)，y = b sin E<br>r = a(1 − e cos E)，ν = atan2(y, x)<br>b = a√(1 − e²)</div>
  <p>面积微元 dS = (x dy − y dx)/2。把上式的 x 和 y 分别求导，正弦与余弦的平方之和等于 1，剩下一项来自焦点偏移。</p>
  <div class="eq">2 dS = ab[(cos E − e) cos E + sin² E] dE<br>2S/(ab) = ∫₀ᴱ (1 − e cos u) du = E − e sin E</div>
- <p>面积速度恒为 h/2，整圈面积 πab，故 S/(πab) = t/T。把两种面积写法相等，得 M = E − e sin E。当 e &gt; 0 且 0 &lt; E &lt; π 时，E 总比 M 大。从近地点到远地点的半程时 M = π/2，卫星的 x 坐标已经为负，所以 ν 也超过了 90°。</p></details>
+ <p>面积速度恒为 h/2，整圈面积 πab，故 S/(πab) = t/T。把两种面积写法相等，得 M = E − e sin E。当 e &gt; 0 且 0 &lt; E &lt; π 时，E 总比 M 大。从近地点到远地点，经过一半时间时 M = π/2，卫星的 x 坐标已经为负，所以 ν 也超过了 90°。</p></details>
  <details><summary>数值复核　为什么残差相同，近地点附近的位置误差更大？</summary>
  <p>记 f(E) = E − e sin E − M。把 f 在当前估计附近展开到一阶，令切线过零，就得到下一步。另一条独立路线利用 f′ = 1 − e cos E ≥ 1 − e &gt; 0，在 [0,π] 对半缩小根所在的区间。表格用后者迭代 56 次作参照。</p>
  <div class="eq">E<sub>k+1</sub> = E<sub>k</sub> − f(E<sub>k</sub>)/(1 − e cos E<sub>k</sub>)<br>δt = f(E<sub>k</sub>)/n，|δE| ≤ |f(E<sub>k</sub>)|/(1 − e)<br>δs ≈ v |δt|　（小时间差）</div>

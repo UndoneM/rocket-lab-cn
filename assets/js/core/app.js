@@ -23,37 +23,42 @@ function update(){
  $('fuelOut').textContent=fuel+' 吨'
  $('dv').textContent=dv.toFixed(0)+' m/s'
  $('fill').style.width=100*dv/max+'%'
- $('loss').textContent='与不预留相比，理想速度增量减少 '+(max-dv).toFixed(0)+' m/s（橙色部分）。'
+ $('loss').textContent=fuel?'与不预留相比，理想速度增量减少 '+(max-dv).toFixed(0)+' m/s（橙色部分）。':'未预留回收推进剂，一级上升段用完全部 400 吨。'
  $('calc').textContent='起飞质量 m₀ 为 500 吨，关机分级前质量 m₁ 为 '+(100+fuel)+' 吨。Δv = '+isp+' × 9.80665 × ln(500 / '+(100+fuel)+') ≈ '+dv.toFixed(0)+' m/s。'
- $('count').textContent=n+' 次'
- $('cost').textContent='每次 150 / '+n+' + 25 = '+(150/n+25).toFixed(1)+'，'+(n===2?'刚好持平':n>2?'低于 100':'高于 100')
+ const baseline=100,cost=150/n+25
+ const deltaPct=100*(cost-baseline)/baseline
+ $('count').textContent=`${n} 次（复飞 ${n-1} 次）`
+ $('cost').textContent=`150 / ${n} + 25 = ${cost.toFixed(1)}　${cost===baseline?'与一次性一级持平':(cost>baseline?'高出 ':'节省 ')+Math.abs(deltaPct).toFixed(1)+'%'}`
 }
 $('fuel').oninput=$('uses').oninput=update
 update()
-const questions=[
- ['地面脐带断开后，箭上设备仍需工作，哪项测试最能暴露接口问题？',['检查整流罩外形','模拟地面供电转箭上供电'],1,'切换瞬间的电压和通信连续性需要联合验证。'],
- ['闭式膨胀循环中，涡轮工质主要从哪里吸热？',['推力室冷却通道','外界空气'],0,'燃料带走壁面热量，随后膨胀做功。'],
- ['两台发动机标出的推力不同，先核对什么？',['海平面还是真空、单机还是整级','喷管颜色'],0,'环境压强会影响压力推力，整级可能还包含多台发动机。'],
- ['竖直滑行到最高点的瞬间，重力加速度如何变化？',['变为零','仍然向下'],1,'顶点速度瞬时为零，重力仍存在。'],
- ['从低圆轨道做霍曼转移，到达远地点时为什么还要加速？',['把近地点抬高到目标圆轨道','抵消所有轨道速度'],0,'转移椭圆远地点的速度小于当地圆轨道速度。'],
- ['一级成功落船，卫星一定已经入轨吗？',['一定','还不能判断'],1,'一级返回与二级入轨要分别查看任务记录。'],
- ['同样的净减速度下，下落速度翻倍，需要几倍制动距离？',['两倍','四倍'],1,'由 v² = 2ah 可知，制动距离与速度的平方成正比。'],
- ['同一枚一级飞了十次，哪一项可以直接按十次分摊？',['一级初始制造费','每次出海的费用'],0,'每次出海都要重新支付船队的运营费用。']
+
+const checks=[
+ ['systems','地面供电切换','断开脐带后，箭上设备能否连续工作？','在代表性负载下切换电源，同步记录母线电压、复位标志和通信中断时间。','切换前后电压都合格，毫秒级的瞬态跌落仍可能让飞控计算机复位。'],
+ ['power','膨胀循环','冷却通道吸走的热量够不够带动泵？','由冷却剂流量与焓升估算吸热功率，再用涡轮可用焓降和传动效率核算轴功。','冷却剂已经汽化也不能保证泵能达到目标压升。还要核对涡轮压比、流量和效率。'],
+ ['s1','推力口径','两份推力数据能直接比较吗？','核对单机或整级、海平面或真空、节流状态以及稳态或峰值。','同一喷管若保持出口流动不变，环境压强降低 100 kPa，出口面积为 1 m²，仅压差项就会多出 100 kN。'],
+ ['ballistics','弹道顶点','到达最高点时，哪些量会变成零？','光滑弹道的局部最高点处，高度变化率为零。竖直上抛时，速度在这一瞬间也为零，引力仍指向地心。','椭圆轨道远地点的径向速度为零，切向速度仍在。不能把竖直上抛的结论直接搬到轨道上。'],
+ ['orbits','霍曼转移','升轨时，第二次加速究竟改变了什么？','转移椭圆到达远地点时，速率低于该处的圆轨道速率。沿切向补足差值，原近地点被抬高，轨道圆化。','只做第一次点火也能到达目标高度，但随后会沿椭圆返回低处。到达某个高度不能证明已进入目标圆轨道。'],
+ ['s3','任务判据','一级落船，能否据此确认卫星已经入轨？','分别查一级回收、上面级关机、载荷分离和轨道测定记录。目标轨道要用位置、速度或对应轨道根数检验。','即使一级准确落船，二级也可能尚未完成最后一次点火。回收画面无法给出卫星轨道。'],
+ ['s4','着陆制动','下降速率翻倍，需要多留多少高度？','若向上的净加速度 a 恒定，制动距离 d = v²/(2a)。取 a = 10 m/s²，速率从 20 增至 40 m/s，距离从 20 增至 80 m。','若还有 1 秒点火延迟，延迟期间的下落距离也要计入，并用点火时的实际速率重算制动距离。'],
+ ['s6','复飞成本','同一枚一级飞了十次，哪些钱能摊薄？','首次制造费用按十次分摊。若每次都回收整修，平均成本为 150 / 10 + 25 = 40 个单位。','把制造和一次整修总额一起除以十，会漏掉另外九次整修。若回收还影响运力，需另算每千克入轨成本。']
 ]
-questions.forEach(([q,choices,right,why],i)=>{
- const a=document.createElement('details')
- a.innerHTML='<summary>'+q+'</summary><div class="buttons"></div><div role="status"></div>'
- choices.forEach((c,j)=>{
-  const b=document.createElement('button')
-  b.textContent=c
-  b.onclick=()=>{
-   a.querySelectorAll('button').forEach(el=>el.classList.toggle('on',el===b))
-   a.lastChild.textContent=(j===right?'判断依据　':'需要修正　')+why
-  }
-  a.querySelector('.buttons').append(b)
- })
- $('quiz').append(a)
-})
+for(const [id,tag,title,rule,example] of checks){
+ const item=document.createElement('details')
+ item.innerHTML=`<summary><span>${tag}</span>${title}</summary><p>${rule}</p><p class="check-example"><b>反例</b>　${example}</p><a href="#${id}">回到${$(id).querySelector('.topic-title').textContent} ↑</a>`
+ $('quiz').append(item)
+}
+// In older controls, an output inside the label takes the implicit label away from the slider.
+let nextSliderId=0
+for(const input of document.querySelectorAll('main label input[type=range]')){
+ if(input.labels.length)continue
+ if(!input.id)input.id='handbook-slider-'+(++nextSliderId)
+ input.closest('label').htmlFor=input.id
+ if(input.hasAttribute('aria-label')||input.hasAttribute('aria-labelledby'))continue
+ const label=input.closest('label').cloneNode(true)
+ label.querySelectorAll('input,output').forEach(n=>n.remove())
+ input.setAttribute('aria-label',label.textContent.trim())
+}
 const mobile=matchMedia('(max-width:1000px)')
 // Keep the visible passage anchored when the available text width changes.
 function fold(v,keep=true){
@@ -71,19 +76,44 @@ fold(mobile.matches,false)
 mobile.onchange=()=>fold(mobile.matches,false)
 $('close').onclick=()=>{fold(true);$('menu').focus({preventScroll:true})}
 $('menu').onclick=()=>fold(!document.body.classList.contains('fold'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))fold(true)})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||document.querySelector('dialog[open]'))return
+ if(e.target.matches('input[type=search]')){
+  if(e.target.value||e.target.id==='formula-find')return
+ }
+ if($('drawer').contains(e.target))$('menu').focus({preventScroll:true})
+ fold(true)
+})
 document.querySelector('main').addEventListener('click',e=>{if(mobile.matches&&!e.target.closest('#menu'))fold(true)})
 function addNav(el,id,title,keywords='',sub=false,model){
  const a=document.createElement('a')
  a.href='#'+id
  a.textContent=title
  a.className=sub?'sub':''
- a.dataset.key=title+keywords
+ a.dataset.key=title+' '+keywords
  a.onclick=()=>{if(model!==undefined)showModel(model);if(mobile.matches)fold(true)}
  $(el).append(a)
 }
 addNav('toc','home','手册首页')
-addNav('toc','photos','航天影像')
+addNav('toc','photos','航天影像',' 近地轨道 发射与回收 月球与地球 照片')
+const photoLinks=window.FlightPhotos.map(([key,title,mission,date,credit,url,alt,note],i)=>{
+ const link=document.createElement('button')
+ link.type='button'
+ link.className='photo-hit'
+ link.textContent='影像 · '+title
+ link.dataset.key=[title,mission,date,credit,alt,note].join(' ')
+ $('toc').append(link)
+ link.onclick=e=>{
+  e.preventDefault()
+  if(mobile.matches)fold(true)
+  document.querySelector(`#photos [data-series="${Math.floor(i/5)}"]`).click()
+  location.hash='photos'
+  const tile=document.querySelector(`#photos [data-picture="${key}"]`)
+  tile.focus({preventScroll:true})
+  tile.click()
+ }
+ return link
+})
 addNav('toc','chapters','全书十章')
 addNav('toc','mission','SPHEREx 任务剖析')
 const missionLinks=[...document.querySelectorAll('.ms-tabs a')].map(tab=>{
@@ -178,14 +208,65 @@ const groups=chapters.map((chapter,i)=>{
  chapter.append(turn)
  return group
 })
-const clean=s=>s.toLowerCase().replace(/[–‑−]/g,'-').replace(/\s/g,'')
+const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[–‑−]/g,'-').replace(/δv/g,'dv').replace(/[\s_]/g,'')
+const frontLinks=[...$('toc').querySelectorAll(':scope > a:not(.sub)')]
+const matches=(text,q)=>clean(text).includes(q)
+
+// Number and order the reference from the actual section anchors.
+const formulas=[...$('formulaIndex').querySelectorAll('a')].map(a=>{
+ const dest=$(a.hash.slice(1))
+ const chapter=dest.closest('.chapter')
+ const code=dest.querySelector('.section-code').textContent
+ const nav=$('toc').querySelector(`a[href="${a.hash}"]`)
+ const badge=document.createElement('strong')
+ badge.textContent=code
+ a.querySelector('b').prepend(badge)
+ const key=clean([a.textContent,chapter.dataset.title,nav.textContent].join(' '))
+ nav.dataset.key+=' '+key
+ return {a,chapter,code,key}
+}).sort((x,y)=>x.code.localeCompare(y.code,'en',{numeric:true}))
+const bands=new Map()
+for(const row of formulas){
+ const {a,chapter}=row
+ if(!bands.has(chapter)){
+  const heading=document.createElement('h4')
+  heading.textContent=chapter.querySelector('.chapter-head b').textContent
+  $('formulaIndex').append(heading)
+  bands.set(chapter,heading)
+ }
+ $('formulaIndex').append(a)
+}
+function filterFormulas(){
+ const query=clean($('formula-find').value)
+ const visible=new Map()
+ let count=0
+ for(const {a,chapter,key} of formulas){
+  a.hidden=!key.includes(query)
+  if(!a.hidden){count++;visible.set(chapter,(visible.get(chapter)||0)+1)}
+ }
+ for(const [chapter,heading] of bands){
+  heading.hidden=!visible.has(chapter)
+ }
+ for(const {a,chapter} of formulas){
+  a.classList.toggle('one-formula',visible.get(chapter)===1)
+ }
+ $('formula-count').textContent=count?`${count} / ${formulas.length} 条`:'无匹配公式'
+ $('formula-reset').disabled=!query
+}
+$('formula-find').oninput=filterFormulas
+$('formula-reset').onclick=()=>{
+ $('formula-find').value=''
+ filterFormulas()
+ $('formula-find').focus({preventScroll:true})
+}
+filterFormulas()
 let current,previousGroup,manual=false,priorSearch=null
 const empty=document.createElement('p')
 empty.textContent='没有找到相关内容，试试“发动机”或“轨道”。'
 $('toc').append(empty)
 function search(){
  const query=clean($('search').value)
- if(query&&!priorSearch)priorSearch={open:groups.map(g=>g.open),y:$('toc').scrollTop}
+ if(query&&!priorSearch)priorSearch={open:groups.map(g=>g.open),y:$('toc').scrollTop,group:previousGroup}
  groups.forEach((group,i)=>{
   const match=clean(group.firstChild.textContent).includes(query)||clean(chapters[i].querySelector('h2').textContent).includes(query)
   for(const a of group.querySelectorAll('a.sub')){
@@ -193,13 +274,18 @@ function search(){
   }
   group.hidden=!group.querySelector('a.sub:not([hidden])')
   if(query)group.open=!group.hidden
-  else if(priorSearch)group.open=priorSearch.open[i]
+  else if(priorSearch&&(manual||previousGroup===priorSearch.group))group.open=priorSearch.open[i]
   else if(!manual)group.open=i===previousGroup
  })
- missionLinks.forEach(a=>a.hidden=!query||!clean(a.dataset.key).includes(query))
- empty.hidden=groups.some(group=>!group.hidden)||missionLinks.some(a=>!a.hidden)
+ for(const a of [...missionLinks,...photoLinks])a.hidden=!query||!matches(a.dataset.key,query)
+ for(const a of frontLinks)a.hidden=!!query&&!matches(a.dataset.key,query)
+ empty.hidden=!!$('toc').querySelector(':scope > :is(a,details,.photo-hit):not([hidden])')
  if(query)$('toc').scrollTop=0
- else if(priorSearch){$('toc').scrollTop=priorSearch.y;priorSearch=null}
+ else if(priorSearch){
+  if(!manual&&priorSearch.group!==previousGroup)revealCurrent(true)
+  else $('toc').scrollTop=priorSearch.y
+  priorSearch=null
+ }
 }
 $('search').oninput=search
 function revealCurrent(force=false){
@@ -223,7 +309,13 @@ $('toc-all').onclick=()=>setExpansion('all')
 $('toc-none').onclick=()=>setExpansion('none')
 const markers=[...document.querySelectorAll('#photos,#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
- const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
+ let low=0,high=markers.length
+ while(low<high){
+  const mid=(low+high)>>1
+  if(markers[mid].getBoundingClientRect().top<=105)low=mid+1
+  else high=mid
+ }
+ const active=markers[low-1]
  const id=active?.id||'home'
  if(current===id)return
  current=id

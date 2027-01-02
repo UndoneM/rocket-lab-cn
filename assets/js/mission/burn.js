@@ -34,7 +34,7 @@ window.BurnCase=(()=>{
    <details><summary>调整共用参数　·　质量、流量与喷管状态</summary>
     <div class="bc-inputs">${config.map(field).join('')}</div>
     <button type="button" data-bc-reset>恢复这 6 项</button>　<a href="#mission-flight">对照发射计划与速度增量 ↗</a>
-    <p>取 NASA 计划中 T+39:28 至 T+40:10 的时间窗，以及任务论文表 1 的望远镜质量 499.9 kg。其余参数用于独立推演。0 s 和 42 s 分别取推力建立后与卸载前的稳态极限。参数会同步到发射页与上面五个算例。</p>
+    <p>取 NASA 计划中 T+39:28 至 T+40:10 的时间窗，以及任务论文表 1 的望远镜质量 499.9 kg。其余参数用于独立推演。取样范围是点火后 0 至 42 s，假设推力恒定，质量随耗量连续减少。0 s 取推力刚建立后的值，42 s 取关机前的值。六项参数在任务的发射页与这五个算例之间同步。</p>
    </details></div>`
  }
  function render(box){

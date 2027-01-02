@@ -16,9 +16,9 @@
   return {k,u,reaction,stress}
  }
  const card=BurnCase.mount('design','fem','B2　有限元与解析解','支架划成两段，能信小数点后几位？',`
- <p>从<a href="#shell">筒段顶部</a>再取出一根假想支杆。四根相同的平行杆对称支承一块刚性平台，望远镜重心在中心。沿杆向右取正，左端固定，右端受压。先算静态缩短量，再把四根杆的合成刚度交给<a href="#ringdown">关机振动</a>。</p>
+ <p>从<a href="#shell">筒段顶部</a>再取出一根假想支杆。四根相同的平行杆对称支承一块刚性平台，望远镜重心在中心。记总压力为 N，每根杆承担的压力大小 P = N/4。沿杆向右取正，左端固定，右端受压。先算静态缩短量，再把四根杆的合成刚度交给<a href="#ringdown">关机振动</a>。</p>
  <div class="study-grid"><figure>${plot('变截面支杆、节点与各单元轴向压应力阶梯',276)}
- <figcaption>纵向宽度表示截面积，节点沿长度均分。下图青色阶梯取单元常应力，橙线为截面平衡给出的连续解。局部危险位置在截面小的一端。</figcaption></figure>
+ <figcaption>纵向宽度表示截面积，节点沿长度均分。下图青色阶梯取单元常应力，橙线为截面平衡给出的连续解。图中压应力按绝对值绘制，面积越小，压应力越大。</figcaption></figure>
  <div>${range('末端与根部的面积比 r',.2,2,.4,.1,'',1)+range('轴杆单元数 n',1,32,2)}
  ${presets([['一根等截面杆','1,1'],['变截面 · 两段','0.4,2'],['细端更薄','0.2,2'],['加密至 16 段','0.2,16']])}
  <small>每杆长 L = 400 mm，根部 A₀ = 200 mm²，A(x) = A₀[1 + (r−1)x/L]。弹性模量 E = 70,000 MPa。采用小变形假设，忽略杆件自重、惯性和弯曲。</small></div></div>
@@ -28,14 +28,14 @@
  <div class="eq">u(s) = (1 − s/ℓ)uᵢ + (s/ℓ)uⱼ　→　ε = (uⱼ − uᵢ)/ℓ<br>Uₑ = ½ ∫₀<sup>ℓ</sup> EA(s)ε² ds = ½ (EĀₑ/ℓ)(uⱼ − uᵢ)²<br>kₑ = EĀₑ/ℓ　　{fᵢ, fⱼ} = kₑ {uᵢ − uⱼ, uⱼ − uᵢ}</div>
  <p class="fe-local"></p>
  <h5>二　把相邻单元的力加在同一节点上</h5>
- <div class="study-grid"><figure>${plot('三节点两单元装配，固定端的反力与节点位移',230)}<figcaption>这幅图固定用两单元手算，面积比和载荷跟随上方工况。蓝色是固定端反力，橙色是外载。负位移代表压缩。</figcaption></figure>
+ <div class="study-grid"><figure>${plot('三节点两单元装配，固定端的反力与节点位移',230)}<figcaption>这幅图固定用两单元手算，面积比和载荷跟随上方工况。蓝色是固定端反力，橙色是外载。图中负位移表示节点向左移动。杆件是否受压取决于右端相对左端的位移。</figcaption></figure>
  <div><p>单元 1 和 2 共用节点 1。中间节点没有外力，左右两段的端力之和应为零。施加 u₀ = 0 后，剩下两个未知量。</p>
  <div class="eq">(k₁+k₂)u₁ − k₂u₂ = 0<br>−k₂u₁ + k₂u₂ = −P<br>u₁ = −P/k₁　　u₂ = u₁ − P/k₂</div>
  <p class="fe-hand"></p></div></div>
  <details><summary>查看当前网格的组装矩阵与每段结果</summary>
  <p>下表用三条对角线存储矩阵。首行给定位移，反力在求解后回代。每一行对应节点 i，列中的左、主、右元素分别乘 uᵢ₋₁、uᵢ、uᵢ₊₁。刚度以 kN/mm 计，位移以 μm 计，两者相乘恰好是 N。</p>
- <div class="scroll-table"><table class="bc-matrix"><caption>整体平衡方程 K u = f</caption><thead><tr><th>节点</th><th>左</th><th>主</th><th>右</th><th>力 N</th><th>位移</th></tr></thead><tbody class="fe-matrix"></tbody></table></div>
- <div class="scroll-table"><table><caption>单元平均面积、应力与内力复核</caption><thead><tr><th>单元</th><th>mm²</th><th>MPa</th><th>轴力 N</th></tr></thead><tbody class="fe-segments"></tbody></table></div>
+ <div class="scroll-table"><table class="bc-matrix"><caption>整体平衡方程 K u = f</caption><thead><tr><th>节点</th><th>左</th><th>主</th><th>右</th><th>力 / N</th><th>位移 / μm</th></tr></thead><tbody class="fe-matrix"></tbody></table></div>
+ <div class="scroll-table"><table><caption>单元平均面积、应力与内力复核（拉为正、压为负）</caption><thead><tr><th>单元</th><th>mm²</th><th>MPa</th><th>轴力 N</th></tr></thead><tbody class="fe-segments"></tbody></table></div>
  <p class="fe-balance"></p></details>
  <p class="study-note"><b>反例　忘掉固定端。</b>　给所有节点位移加同一个常量，任何单元都不会伸长。刚度矩阵的每行之和为零，刚体平移没有恢复力。只有一个外力时甚至无法静力平衡。继续加密网格也补不上丢失的支承。</p>
  <h5>三　用积分解核对位移，再单独核对峰值应力</h5>
@@ -64,10 +64,10 @@
    `<path fill="#d5edea" stroke="${teal}" stroke-width="2" d="M50 ${80-H(0)}L389 ${80-H(1)}V${80+H(1)}L50 ${80+H(0)}Z"/>`+
    line(424,80,392,80,rust,3)+path([[402,73],[392,80],[402,87]],rust)+
    seq(n+1,i=>line(X(i/n),80-H(i/n),X(i/n),80+H(i/n),teal,1)+dot(X(i/n),80,ink,3)).join('')+
-   line(50,231,389,231)+line(50,139,50,231)+L(43,145,f(peak,1),'end',ink,12)+L(43,235,'0','end')+
+   line(50,231,389,231)+line(50,139,50,231)+L(43,145,f(peak,1),'end',ink,14)+L(43,235,'0','end')+
    path(stress.flatMap((s,i)=>[[X(i/n),Y(-s)],[X((i+1)/n),Y(-s)]]),teal,3.2)+
    path(seq(161,i=>[X(i/160),Y(P/(A0*(1+(r-1)*i/160)))]),rust,2,'5 3')+
-   L(50,255,'0')+L(222,255,'压应力 / MPa')+L(389,255,'400 mm')
+   L(50,255,'0')+L(222,255,'沿杆位置 / mm')+L(389,255,'400')+L(56,135,'压应力 / MPa','start',ink,14)
   q('.fe-local').textContent=`单杆压力 P = ${f(N,2)} ÷ 4 ≈ ${f(P,2)} N。第一个单元长 ${f(L0/n,3)} mm，线性面积取两端均值 ${f(k[0]*L0/n/E,3)} mm²。其刚度为 ${f(k[0]/1000,3)} kN/mm。`
   pair.innerHTML=line(65,48,65,115,ink,5)+line(65,80,220,80,teal,12)+line(220,80,375,80,blue,12)+
    line(12,80,55,80,blue,3)+path([[46,74],[55,80],[46,86]],blue)+line(425,80,385,80,rust,3)+path([[395,74],[385,80],[395,86]],rust)+

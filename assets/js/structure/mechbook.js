@@ -5,7 +5,7 @@
   <style>
   #mechbook .mb-frame{background:#fff;border:1px solid #c8dcde;border-radius:14px;padding:clamp(12px,2vw,24px)}
   #mechbook .mb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  #mechbook svg{display:block;width:100%;border-radius:10px;font:13px "Microsoft YaHei",sans-serif}
+  #mechbook svg{display:block;width:100%;border-radius:10px;font:14px "Microsoft YaHei",sans-serif}
   #mechbook .mb-panel{background:#0f2e44;color:#e4f4f7;border-radius:10px;overflow:hidden}
   #mechbook .mb-panel h4{font-size:15px;color:white;margin:12px 16px 0}
   #mechbook .mb-actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
@@ -24,7 +24,7 @@
   <p>端着半杯水横向晃动手腕，手停下来以后，水还会推着杯壁来回动。贮箱有同样的反馈，只是杯壁连着一根会弯的长筒。箭身弯曲带动液体，液体又向筒壁施力，因此装液后的固有频率会偏离单独测得的频率。</p>
   <div class="mb-frame">
    <h3>两个振子，为什么会出现两条绕开的频率曲线？</h3>
-   <p>下图把箭体的一阶弯曲折算到贮箱位置，得到等效质量 M 和刚度 K。将一阶侧向晃动等效为质量 m，靠弹簧 k 连到箱体。参考弯曲频率 fᵦ 固定为 1 Hz，仅用于换算示例。</p>
+   <p>下图把箭体的一阶弯曲折算到贮箱位置，得到等效质量 M 和刚度 K。将一阶侧向晃动等效为质量 m，靠弹簧 k 连到箱体。取 fᵦ = √(K/M)/(2π) = 1 Hz 作为参考。若把箱体固定，液体单独晃动的频率为 fₛ = √(k/m)/(2π)。两条虚线分别给出这两个参考值。</p>
    <div class="mb-pair mb-tune">
     <label>频率比 r = fₛ / fᵦ　<output></output><input type="range" min="0.4" max="1.8" step="0.01" value="1"></label>
     <label>质量比 μ = m / M　<output></output><input type="range" min="0.01" max="0.30" step="0.01" value="0.10"></label>
@@ -33,7 +33,7 @@
    <div class="mb-pair">
     <div class="mb-panel">
      <h4>频率随 r 的变化 · 虚线为未耦合参考</h4>
-     <svg class="mb-plot" viewBox="0 0 360 264" role="img" aria-label="低频支、高频支与未耦合参考频率的关系"></svg>
+     <svg class="mb-plot" viewBox="0 0 360 271" role="img" aria-label="低频支、高频支与未耦合参考频率的关系"></svg>
     </div>
     <div class="mb-panel">
      <h4>振型 · 两个质量沿同一水平方向运动</h4>
@@ -42,7 +42,7 @@
        <text x="108" y="34">箱体等效位移 x</text><text x="263" y="34">液体等效位移 y</text>
        <path d="M108 46V166M263 46V166" stroke="#99b5c6" stroke-dasharray="4 4"/>
        <path d="M18 64V138" stroke="#b0c7d6" stroke-width="5"/>
-       <text x="50" y="79">K</text><text x="187" y="79">k</text>
+       <text x="50" y="66">K</text><text x="187" y="66">k</text>
        <path class="mb-springs" fill="none" stroke="#d5e3eb" stroke-width="2" stroke-linejoin="round"/>
        <g class="mb-block"><rect x="-22" y="76" width="44" height="50" rx="6" fill="#52e2c9"/><text y="107" fill="#102c40" font-size="18" font-weight="700">M</text></g>
        <g class="mb-block"><rect x="-17" y="83" width="34" height="36" rx="5" fill="#ffc477"/><text y="106" fill="#102c40" font-size="17" font-weight="700">m</text></g>
@@ -65,7 +65,7 @@
    <p>积分遍及梁长。ρA 是分布线密度，EI 是弯曲刚度。与箱体一起运动的液体应计入 M，已单列为 m 的部分须扣除，否则会重复计质量。图中固定端代表模态恢复力的参考，不能理解为飞行时箭底被夹住。若贮箱正处在振型节点，φ(z₀) = 0，须换用其他归一化位置并保留参与系数。</p>
   </details>
   <details><summary>推导二　由位移方程求出两支固有频率</summary>
-   <p>x、y 均相对平衡位置测量，向右为正。弹簧 k 的伸长量是 y − x。两个质量由它受到的力大小相等、方向相反。在小振幅、无阻尼、无外力的假设下，分别列出牛顿第二定律。</p>
+   <p>x、y 分别是箱体和液体相对各自平衡位置的位移，都用同一惯性系测量，向右为正。弹簧 k 的伸长量是 y − x。两个质量由它受到的力大小相等、方向相反。在小振幅、无阻尼、无外力的假设下，分别列出牛顿第二定律。</p>
    <div class="mb-equation">Mẍ + Kx + k(x − y) = 0<br>mÿ + k(y − x) = 0</div>
    <p>设 x = X cos ωt，y = Y cos ωt，令 λ = (ω/ωᵦ)²。两式分别除以 Mωᵦ² 和 mωᵦ²。只有系数行列式为零时，X、Y 才能不同时为零。</p>
    <div class="mb-equation">(1 + μr² − λ) X − μr² Y = 0<br>−r² X + (r² − λ) Y = 0<br>λ² − [1 + (1 + μ)r²] λ + r² = 0</div>
@@ -91,13 +91,13 @@
     const B=1+(1+mu)*r*r, h=Math.sqrt((B+Math.sqrt(B*B-4*r*r))/2)
     return [r/h,h]
   }
-  const px=r=>40+292*(r-.4)/1.4, py=f=>222-88*f
+  const px=r=>40+292*(r-.4)/1.4, py=f=>216-82*f
   function graph(r,mu,fs) {
     let svg='<g fill="#c3dfef">'
     for(let f=0;f<=2;f+=.5)svg+='<path d="M40 '+py(f)+'H332" stroke="#365169"/><text text-anchor="end" x="33" y="'+(py(f)+4)+'">'+f+'</text>'
-    for(const v of [.4,.7,1,1.3,1.6,1.8])svg+='<text text-anchor="middle" x="'+px(v)+'" y="240">'+v+'</text>'
-    svg+='<text x="14" y="20">频率 / Hz</text><text x="202" y="20" fill="#56e0d1">低频支</text><text x="272" y="20" fill="#ffbe64">高频支</text><text x="181" y="259" text-anchor="middle">未耦合频率比 r</text><path d="M40 '+py(1)+'H332 M40 '+py(.4)+' L332 '+py(1.8)+'" stroke="#b0d0dc" stroke-dasharray="5 4" fill="none"/>'
-    svg+='<path d="M'+px(r)+' 32V222" stroke="#fff" stroke-opacity=".6"/>'
+    for(const v of [.4,.7,1,1.3,1.6,1.8])svg+='<text text-anchor="middle" x="'+px(v)+'" y="238">'+v+'</text>'
+    svg+='<text x="14" y="20">频率 / Hz</text><text x="202" y="20" fill="#56e0d1">低频支</text><text x="272" y="20" fill="#ffbe64">高频支</text><text x="181" y="263" text-anchor="middle">未耦合频率比 r</text><path d="M40 '+py(1)+'H332 M40 '+py(.4)+' L332 '+py(1.8)+'" stroke="#b0d0dc" stroke-dasharray="5 4" fill="none"/>'
+    svg+='<path d="M'+px(r)+' 32V216" stroke="#fff" stroke-opacity=".6"/>'
     for(const i of [0,1]){
       const color=i?'#ffbe64':'#56e0d1'
       const d=Array.from({length:141},(_,j)=>{const v=.4+j/100;return px(v)+','+py(branches(v,mu)[i])}).join(' ')
@@ -126,6 +126,7 @@
     amp=[scale,a*scale]
     t=last=0
     rOut.value=r.toFixed(2);mOut.value=mu.toFixed(2)
+    ratio.setAttribute('aria-valuetext',rOut.value);mass.setAttribute('aria-valuetext',mOut.value)
     lo.setAttribute('aria-pressed',mode===0);hi.setAttribute('aria-pressed',mode===1)
     graph(r,mu,fs);show()
     q('.mb-ratio').textContent=(mode?'反向':'同向')+'　Y/X = '+a.toFixed(2)

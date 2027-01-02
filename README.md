@@ -25,7 +25,7 @@
 
 ## 首页与目录
 
-点击目录中的章名可跳至章首，右侧箭头控制展开。使用「当前位置」可回到自动跟随。宽屏时目录与正文共同居中，窄屏时目录覆盖在正文上方。
+点击目录中的章名可跳至章首，右侧箭头控制展开。输入概念、型号、公式或照片中的任务名即可检索，点击影像结果可直接看大图。使用「当前位置」可回到自动跟随。宽屏时目录与正文共同居中，窄屏时目录覆盖在正文上方。
 
 首页的海上回收示意可拖动、播放或按 20 个节点前后切换。一级和二级的动力段分别用青色和橙色标出。两级分离后，下方同步显示二级近景。轨迹、时长和动作顺序按一种需要二级再次点火的任务简化，时间轴经过非等比例压缩。下文 SPHEREx 案例是陆地回收，另有独立的任务时钟。
 
@@ -77,7 +77,7 @@
 
 [NASA 发射计划](https://science.nasa.gov/blogs/spherex/2025/03/11/key-milestones-for-tonights-launch-2/)给出二级再次点火至关机的 42 秒时间窗，望远镜发射质量 499.9 kg 取自任务论文表 1。供给、热力学、结构与卸载参数均为演算假设。另用 [NASA CTA8.3 独立压弯试验](https://ntrs.nasa.gov/api/citations/20210024768/downloads/NASA-TM-20210024768.pdf#page=60)比较试前和试后模型。
 
-公式速查可直达对应的模型、单位和适用条件。
+[公式速查](https://undonem.github.io/rocket-lab-cn/#reference)按正文顺序收录 34 条关系式。输入小节号、物理量或符号（如 `04.4`、`阻尼比`、`Δv`），点击结果可回到对应的推导和算例。[工程判断与常见误区](https://undonem.github.io/rocket-lab-cn/#s8)列出八项检查，每项都附反例和正文链接。
 
 | 入口 | 可以直接核对的结果 |
 | --- | --- |
@@ -101,14 +101,14 @@
 
 | 路径 | 维护内容 |
 | --- | --- |
-| [assets/css/](assets/css/) | `base.css` 负责全局布局，`gallery.css` 负责展厅，`handbook.css` 负责章节、目录和公式，`gallery-controls.css` 负责视角与剖切控件 |
+| [assets/css/](assets/css/) | `base.css` 负责全局布局，`gallery.css` 负责展厅，`handbook.css` 负责章节、目录和公式，`gallery-controls.css` 负责视角与剖切控件，`review.css` 管理章首导航、公式速查和工程判据 |
 | [assets/js/data/](assets/js/data/) | `usa.js`、`china.js` 提供型号资料，`reading.js` 提供论文与专利导读 |
 | [assets/js/structure/](assets/js/structure/) | 三维展厅 `gallery.js`、分级剖面 `structure2.js`、载荷路径 `design.js`、弯曲与晃动 `mechbook.js` |
 | [assets/js/propulsion/](assets/js/propulsion/) | 发动机循环 `engine2.js`、能量与功率 `propbook.js`、发动机图鉴 `catalog2.js` |
 | [assets/js/trajectory/](assets/js/trajectory/) | 弹道 `flight.js`、变轨 `orbit2.js`、空间轨道根数 `orbitbook.js` |
 | [assets/js/recovery/](assets/js/recovery/) | 闭环响应 `controlbook.js`、垂直制动 `landing.js` |
 | [assets/js/vehicles/](assets/js/vehicles/) | 猎鹰 9 号 `falcon2.js`、星舰与超重型 `ship2.js` |
-| [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和测验，`launch.js` 控制首页的两级飞行示意，`assets/css/reading.css` 管理目录与首页布局 |
+| [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和工程判据，`launch.js` 控制首页的两级飞行示意，`assets/css/reading.css` 管理目录与首页布局 |
 | 工程算例 | `assets/css/studies.css` 与 `assets/js/core/studies.js` 提供共用排版、图轴、输入与输出。各领域分别维护 `strain.js`、`expansion.js`、`weighted.js`、`kepler.js`、`fatigue.js`、`spectrum.js`、`thermal.js`。 |
 | 联动算例 | `assets/js/mission/burn.js` 与 `assets/css/burn.css` 维护共用工况与样式。推进章的 `feed.js`、`enthalpy.js` 和结构章的 `shell.js`、`fem.js`、`ringdown.js` 负责各自的数值模型与图形。 |
 | 星地系统 | `trajectory/pass-model.js` 实现数值计算，`mission/ground.js` 绑定任务参数。图文在 `trajectory/propagate.js`、`trajectory/visibility.js`、`trajectory/ranging.js` 和 `mission/recorder.js`。 |

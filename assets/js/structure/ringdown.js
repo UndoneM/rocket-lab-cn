@@ -4,17 +4,17 @@
  const card=BurnCase.mount('flex','ringdown','B3　关机与疲劳','发动机关了，接口力为什么没有同时归零？',`
  <p>沿用<a href="#fem">四杆支架的解析刚度</a>。假设发动机在所选时刻瞬间卸载，基座随后自由落体。以基座为参照，支架中储存的弹性能使望远镜越过平衡位置，原先受压的杆会短暂受拉。默认在第 42 秒卸载，选择更早时刻可作对照。</p>
  <div class="study-grid"><figure>${plot('支架与载荷相对运动、弹性势能、动能与耗散能',240)}
- <figcaption>虚线表示卸载后的平衡位置。图中位移按初始压缩量放大，向左为压缩。底部横条依次为弹性能、动能、累计耗散，三项之和等于卸载前的储能。</figcaption></figure>
- <div>${range('黏性阻尼比 ζ',0,20,3,1,' %')+range('关机后经过的周期数',0,5,.5,.05,'',2)}
+ <figcaption>虚线表示卸载后的平衡位置。图中位移按初始压缩量放大，向左为压缩。青色弹簧和下方阻尼器并联，二者的力相加得到接口力。底部横条依次为弹性能、动能、累计耗散，三项之和等于卸载前的储能。</figcaption></figure>
+ <div>${range('黏性阻尼比 ζ',0,20,3,1,' %')+range('关机后经过的阻尼周期数',0,5,.5,.05,'',2)}
  ${presets([['卸载瞬间','3,0'],['首次反向','3,0.5'],['五个周期后','3,5'],['无阻尼','0,5'],['强衰减','12,1']])}
  <p class="rd-origin"></p></div></div>
  <div class="study-metrics"></div>
  <h5>一　把卸载前的静挠度变成初始条件</h5>
- <p>以压缩量 x 为正，τ 从关机瞬间重新计时。忽略卸载过程的冲量，位移和速度连续。若之前的相对运动已平息，x₀ = N镜/K，初速度为零。关机后，在随基座自由落体的参考系里列方程。</p>
+ <p>以压缩量 x 为正，τ 从关机瞬间重新计时。忽略卸载过程的冲量，位移和速度连续。若之前的相对运动已平息，x₀ = N镜/K，初速度为零。N镜 是关机前望远镜受到的总支承力，m 是望远镜质量。关机后，在随基座自由落体的参考系里列方程。</p>
  <div class="eq">m x″ + b x′ + Kx = 0　　x(0) = x₀，x′(0) = 0<br>ωₙ = √(K/m)　　ζ = b/(2mωₙ)　　ωd = ωₙ√(1 − ζ²)</div>
  <p class="rd-init"></p>
  <div class="study-grid"><figure>${plot('关机后五个周期内的位移曲线和指数包络')}
- <figcaption>青线为相对位移除以初始压缩量，蓝虚线是振动包络，橙点为当前时刻。横轴按实际毫秒标注，改变支架截面会改变时间尺度。</figcaption></figure>
+ <figcaption>青线为相对位移除以初始压缩量，蓝虚线是 ±e<sup>−ζωₙτ</sup>/√(1−ζ²) 的包络，橙点为当前时刻。横轴按实际毫秒标注，改变支架截面会改变时间尺度。</figcaption></figure>
  <div><h5>二　用初始速度确定正弦项</h5>
  <p>令 x = e<sup>λτ</sup>，代入得到两个根 −ζωₙ ± iωd。实部决定衰减，虚部决定来回摆动的快慢。令 x(0) = x₀ 确定余弦系数，再用 x′(0) = 0 抵消指数项的初始斜率。</p>
  <div class="eq">x/x₀ = e<sup>−ζωₙτ</sup> [cos(ωdτ) + (ζωₙ/ωd) sin(ωdτ)]<br>F接口 = Kx + bx′</div>
@@ -43,11 +43,11 @@
   const rel=u=>envelope(u)*(d*cos(wd*u)+z*sin(wd*u))
   const vel=u=>-x0*w*envelope(u)*sin(wd*u)
   const x=x0*rel(tau),v=vel(tau),force=K*x+b*v,energy=K*x0*x0/2,U=K*x*x/2,V=m*v*v/2,W=Math.max(0,energy-U-V)
-  const center=288-60*rel(tau),white='#cfe8f4',gold='#ffbd62',mint='#6de5cf'
+  const center=288-60*rel(tau),piston=center-172,white='#cfe8f4',gold='#ffbd62',mint='#6de5cf'
   spring.innerHTML=line(288,12,288,145,'#91b4c9',1.6,'4 3')+line(37,26,37,134,white,5)+
    line(37,58,62,58,white,3)+path(seq(19,i=>[62+(center-124)*i/18,i===0||i===18?58:i%2?42:74]),mint,3)+
-   line(center-62,58,center-44,58,white,3)+line(37,106,86,106,white,3)+path([[140,94],[86,94],[86,118],[140,118]],white,3)+
-   line(116,97,116,115,gold,4)+line(116,106,center-44,106,gold,3)+
+   line(center-62,58,center-44,58,white,3)+line(37,106,46,106,white,3)+path([[180,94],[46,94],[46,118],[180,118]],white,3)+
+   line(piston,97,piston,115,gold,4)+line(piston,106,center-44,106,gold,3)+
    `<rect x="${center-44}" y="34" width="88" height="98" rx="9" fill="#205e7a" stroke="${white}"/>`+
    L(center,78,'望远镜','middle',white,15)+L(center,104,'499.9 kg','middle',white)+
    L(18,162,'τ = '+f(1000*tau,2)+' ms','start',white)+L(422,162,'x = '+f(x*1e6,2)+' μm','end',mint)+

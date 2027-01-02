@@ -7,7 +7,7 @@
  const {set,charts:[slopes,residual,precision],q,update,readouts}=study('elements','ranging','观测与参数估计','测距多了 50 米，是卫星走快了，还是仪器偏了？',`
  <p>沿用上一节的<a href="#visibility">一次可见窗口</a>，假设地面仪器在七个采样点读出星地斜距。卫星相对预测位置稍稍超前和测距仪的固定零偏，都会改变读数。要把它们分开，关键在于同样的相位误差在这七个时刻会不会留下不同的痕迹。</p>
  <p class="op-context"></p>
- <div class="study-grid">${fig('一次过境中斜距对相位超前量的导数及七个观测位置','横轴覆盖整个窗口。青线是灵敏度 g，橙点是选定的七次采样。来向段的相位超前常使斜距变小，去向段则相反。浅蓝虚线是七个灵敏度的均值。')}
+ <div class="study-grid">${fig('一次过境中斜距对相位超前量的导数及七个观测位置','横轴覆盖整个窗口。青线是相位超前量取零时的灵敏度 g，橙点是选定的七次采样。来向段的相位超前常使斜距变小，去向段则相反。浅蓝虚线是七个灵敏度的均值。')}
  <div>${fields('arc','span','delay','offset','noise','iterations')}
  ${choices([['展开采样',reset],['集中在入站段',{...reset,span:2}],['同一时刻测七次',{...reset,span:0}],['无噪声复原',{...reset,noise:0}],['扩大时间误差',{...reset,noise:0,delay:500,iterations:1}]])}</div></div>
  <div class="study-metrics"></div>
@@ -28,7 +28,7 @@
  <p class="op-invert"></p></div></div>
  <h5>三　拟合得好，为什么仍然不敢相信答案？</h5>
  <div class="study-grid">${fig('固定同一测距噪声时，改变采样分布对相位估计标准差的影响','假设每次测距标准差为 1 m，纵轴是相位估计标准差的十进对数。0% 处解不唯一，曲线从 1% 开始。圆点表示当前展开程度。')}
- <div><p>若每次噪声独立、等方差，线性化的两列分别为 g 和常数 1。两列越相似，分离误差就越困难。假定观测标准差为 σ，由这两列得到局部估计不确定度。</p>
+ <div><p>若每次噪声独立、等方差，线性化的两列分别为 g 和常数 1。当七个 g 几乎相等时，第一列就接近第二列的某个倍数，两个参数很难分开估计。假定观测标准差为 σ，由这两列得到局部估计不确定度。</p>
  <div class="eq">σ<sub>b</sub> = σ √(1/7 + ḡ²/D)<br>σ<sub>τ</sub> = σ/√D</div>
  <p class="op-sigma"></p></div></div>
  <details><summary>用二乘二矩阵推导这个放大倍数，检查灵敏度的单位</summary>
@@ -52,11 +52,11 @@
   slopes.innerHTML=ax.axes+ax.curve(x=>one(pass.start+pass.width*x/100),teal)+line(53,ax.Y(p.G),407,ax.Y(p.G),blue,2,'4 4')+
    times.map((t,j)=>dot(ax.X(100*(t-pass.start)/pass.width),ax.Y(p.g[j]),rust,4)).join('')
   set('context',`假设站纬度 ${s.latitude}°，第 ${arc} 次过境从 ${time(pass.start)} 开始，长 ${f(pass.width,1)} s。七次观测首尾隔 ${f(times[6]-times[0],2)} s。把采样展开程度调到 0%，所有观测落在同一时刻。`)
-  readouts([['相位超前估计',z.singular?'不可分辨':f(z.tau,3)+' ms'],['测距零偏估计',z.singular?'不可分辨':f(z.b,3)+' m'],['当前残差 RMS',f(z.rms,3)+' m'],['灵敏度离差平方和',p.D.toPrecision(4)]])
+  readouts([['相位超前估计',z.singular?'不可分辨':f(z.tau,3)+' ms'],['测距零偏估计',z.singular?'不可分辨':f(z.b,3)+' m'],['当前残差 RMS',f(z.rms,3)+' m'],['灵敏度离差平方和',p.singular?'≈ 0':p.D.toPrecision(4)]])
   const start=1000*O.look(times[0]).rho,actual=1000*O.look(times[0],delay/1000).rho
-  set('sample',`第一笔理论距离 ${f(start,3)} m。让卫星相位超前 ${delay} ms 后，距离为 ${f(actual,3)} m。加上零偏 ${offset} m 和扰动 ${f(noise*.4,1)} m，读数 ${f(measured[0],3)} m，初差 ${f(p.y[0],3)} m。`)
+  set('sample',`第一笔理论距离 ${f(start,3)} m。取相位超前量 τ = ${delay} ms 后，距离为 ${f(actual,3)} m。加上零偏 ${offset} m 和扰动 ${f(noise*.4,1)} m，读数 ${f(measured[0],3)} m，初差 ${f(p.y[0],3)} m。`)
   q('.op-samples').innerHTML=times.map((t,j)=>row([f(t-pass.start,2),f(measured[j]/1000,6),f(p.g[j],4),f(p.y[j],3),f(z.y[j],3)])).join('')
-  set('solve',p.singular?'七个 g 完全相同，D = 0。相位变化与固定偏置可以互相替换。计算在初猜处停止，不输出虚假的唯一解。':`首轮 ḡ = ${f(p.G,5)} m/ms，ȳ = ${f(p.Y,4)} m。Δτ = ${p.num.toPrecision(6)} ÷ ${p.D.toPrecision(6)} ≈ ${f(p.dt,4)} ms，Δb ≈ ${f(p.db,4)} m。`)
+  set('solve',p.singular?'七个 g 相同或接近到无法可靠区分，D 为零或接近零。相位变化与固定偏置可以互相替换。计算在初猜处停止，不输出虚假的唯一解。':`首轮 ḡ = ${f(p.G,5)} m/ms，ȳ = ${f(p.Y,4)} m。Δτ = ${p.num.toPrecision(6)} ÷ ${p.D.toPrecision(6)} ≈ ${f(p.dt,4)} ms，Δb ≈ ${f(p.db,4)} m。`)
   residual.innerHTML=[[p,blue,'初始'],[z,teal,'当前']].map(([v,c,text],i)=>{
    const y=80+136*i,lim=max(.001,...v.y.map(abs))
    return L(16,y-55,text+'　±'+f(lim,3)+' m','start',c)+line(26,y,413,y)+v.y.map((d,j)=>line(52+j*55,y,52+j*55,y-45*d/lim,c,16)).join('')
@@ -71,10 +71,10 @@
    const b=chart([0,25,50,75,100],seq(5,i=>lo+i*(hi-lo)/4),'采样展开程度 / %','log₁₀(相位标准差 / ms)',String,x=>String(+f(x)))
    precision.innerHTML=b.axes+path(values.map((v,j)=>[b.X(j+1),b.Y(v)]).filter((v,j)=>Number.isFinite(values[j])),teal)+(span&&Number.isFinite(values[span-1])?dot(b.X(span),b.Y(values[span-1]),rust):'')
   }else precision.innerHTML=L(220,145,'本窗口内灵敏度差异太小')
-  set('sigma',p.singular?'D 为零，两参数的有限标准差无法给出。':`取初猜位置的灵敏度，若 σ = ${f(noise,1)} m，则相位标准差约 ${f(p.st,3)} ms，零偏标准差约 ${f(p.sb,3)} m。固定扰动只展示一种观测结果，不能拿它当作统计分布。`)
+  set('sigma',p.singular?'D 为零或太小，无法给出可靠的参数标准差。':`取初猜位置的灵敏度，若 σ = ${f(noise,1)} m，则相位标准差约 ${f(p.st,3)} ms，零偏标准差约 ${f(p.sb,3)} m。固定扰动只展示一种观测结果，不能拿它当作统计分布。`)
   const t=times[0],g=(O.look(t,.001).rho-O.look(t,-.001).rho)*500
   set('check',`把卫星时间分别拨快、拨慢 1 ms，用两次距离之差除以 2 ms 得 ${f(g,6)} m/ms。解析偏导为 ${f(p.g[0],6)} m/ms。两者相差 ${abs(g-p.g[0]).toExponential(2)} m/ms。`)
   const same=pass.start+.12*pass.width,shift=(O.look(same).rho-O.look(same,.01).rho)*1000
-  set('counter',`只在入窗后 12% 的时刻观测。方案甲取 τ = 0、b = 0。方案乙取 τ = 10 ms，b = ${f(shift,4)} m。两者的预测读数相同。换一个观测时刻后，一般就能看出差别。`)
+  set('counter',`只在入窗后 12% 的时刻观测。方案甲取 τ = 0、b = 0。方案乙取 τ = 10 ms，b = ${f(shift,4)} m。两者的预测读数相同，显示的零偏取四位小数。换一个观测时刻后，一般就能看出差别。`)
  })
 })()

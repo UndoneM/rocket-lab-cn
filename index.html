@@ -3,17 +3,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>现代航天工程手册 · 可复用运载器</title>
-<link rel="stylesheet" href="assets/css/base.css?v=flight02">
-<link rel="stylesheet" href="assets/css/gallery.css?v=cut01">
-<link rel="stylesheet" href="assets/css/handbook.css?v=flight02">
-<link rel="stylesheet" href="assets/css/gallery-controls.css?v=cut01">
-<link rel="stylesheet" href="assets/css/studies.css?v=ten01">
-<link rel="stylesheet" href="assets/css/mission.css?v=sp01">
-<link rel="stylesheet" href="assets/css/burn.css?v=ab01">
-<link rel="stylesheet" href="assets/css/reading.css?v=flight02">
-<link rel="stylesheet" href="assets/css/ground.css?v=ops01">
-<link rel="stylesheet" href="assets/css/engineering.css?v=eng01">
-<link rel="stylesheet" href="assets/css/photos.css?v=pic01">
+<link rel="stylesheet" href="assets/css/base.css?v=review01">
+<link rel="stylesheet" href="assets/css/gallery.css?v=review01">
+<link rel="stylesheet" href="assets/css/handbook.css?v=review01">
+<link rel="stylesheet" href="assets/css/gallery-controls.css?v=review01">
+<link rel="stylesheet" href="assets/css/studies.css?v=review01">
+<link rel="stylesheet" href="assets/css/mission.css?v=review01">
+<link rel="stylesheet" href="assets/css/burn.css?v=review01">
+<link rel="stylesheet" href="assets/css/reading.css?v=review01">
+<link rel="stylesheet" href="assets/css/ground.css?v=review01">
+<link rel="stylesheet" href="assets/css/engineering.css?v=review01">
+<link rel="stylesheet" href="assets/css/photos.css?v=review01">
+<link rel="stylesheet" href="assets/css/review.css?v=review01">
 <body>
 <aside id="drawer" aria-label="手册目录">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -30,7 +31,7 @@
 <div class="kicker">现代航天工程手册　 /　 运载器篇</div>
 <h1>可复用运载器<br><em>系统与力学</em></h1>
 <button type="button" id="cover-view" data-picture="wing" aria-label="放大查看奋进号与地球弧线"></button>
-<p>同一枚一级，上升时由尾部推力架承载，返回时靠支腿或塔臂支承。沿着这条变化的载荷路径，可以把结构、推进、轨道与控制放进同一个工程问题里。</p>
+<p>起飞时，发动机通过推力架把整箭推上天空。返回时，猎鹰 9 号用支腿接触甲板，超重型由塔臂接住。沿着这两条受力路径，读懂推进、结构、轨道与控制如何配合。</p>
 <div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#photos">航天影像</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
 <div class="flight" id="launch">
@@ -137,10 +138,10 @@
 <div id="mission" role="region" aria-label="SPHEREx 实际任务剖析"></div>
 <div id="studies"><div class="kicker">工程算例　 /　 从测点到模型</div>
 <div class="bc-index"><h3>一次转向之后，望远镜何时能曝光？</h3>
-<p>从 SPHEREx 的 35° 机动出发，依次核对姿态、飞轮、测量和曝光。再看冷却通道和仪器支架，最后把各项计算带到可靠性评估。</p>
+<p>以 SPHEREx 的观测节奏为背景，设一次 35° 转向，依次检查飞轮余量、姿态测量与曝光稳定性。另用冷却通道和支架模型，说明怎样把局部失效纳入可靠性评估。</p>
 <div class="buttons"><a href="#attitude">三维姿态</a><a href="#wheels">飞轮机动</a><a href="#determination">姿态测量</a><a href="#settling">曝光稳定</a><a href="#cooling">再生冷却</a><a href="#modes">模态试验</a><a href="#reliability">故障树</a><a href="#life">寿命验证</a></div></div>
-<div class="bc-index"><h3>二级再点火的 42 秒　从发动机到望远镜</h3>
-<p>沿着一股推力，追踪泵的轴功、燃气的焓降、壳体受压和支架变形。改一次流量，五处图解一起重算。</p>
+<div class="bc-index"><h3>二级计划再点火 42 秒　从发动机到望远镜</h3>
+<p>取任务时间表中的燃烧时长，另设发动机和结构参数。改变流量，沿五幅联动图追踪泵轴功、喷管推力、筒段受压、支架变形与关机振动。</p>
 <div class="buttons"><a href="#feed">泵与管路</a><a href="#enthalpy">焓降与推力</a><a href="#shell">筒段屈曲</a><a href="#fem">支架有限元</a><a href="#ringdown">关机振动</a></div></div>
 <div class="bc-index"><h3>从卫星过境到数据落地　一次下传能送回多少观测？</h3>
 <p>先看轨道积分误差，再找一天里的通信窗口。用同一次过境反算测距偏差，最后比较早传、晚传和错过一场下传的后果。</p>
@@ -161,40 +162,40 @@
 </section>
 <section class="chapter" id="propulsion" data-short="发动机" data-title="发动机原理与循环" data-guide="推力方程、五种循环与发动机图鉴"><div class="chapter-head"><b>02　发动机原理与循环</b><h2>从喷流动量到整机循环</h2><p>推力怎样产生？顺着燃料、氧化剂和涡轮排气的去向，辨认不同循环，再对照梅林、猛禽和其他发动机的工况与用途。</p></div>
 <div class="topic" id="s1"><h3 class="topic-title">推力方程与圆轨道速度</h3><div class="pair">
-<article><h3>真空中，火箭在推什么？</h3><p>坐在带轮滑板上向后抛出一只球，人就会向前滑。火箭不断向后排出高速气体，把推进剂的动量变化转成推力。它自己带着燃料和氧化剂，离开大气仍能工作。</p><div class="eq">F = ṁ vₑ + (pₑ − pₐ) Aₑ</div><p>第一项是每秒排出的质量乘以相对喷速。第二项来自喷口出口与环境的压差，乘以出口面积。竖直起飞时，推力还得超过整箭重量。</p></article>
-<article><h3>为什么飞着飞着就转弯了？</h3><p>把球水平抛得更快，落点会更远。若地球表面弯下去的速度恰好赶上球的下落，球便会一直绕着地球自由落体。火箭先穿过稠密大气，再逐步积累水平速度。</p><div class="eq">v = √(μ / r) ≈ 7.67 km/s</div><p>以高度 400 千米的圆轨道为例，地心距离 r 约 6,771 千米，地球引力参数 μ 约 398,600 km³/s²。令引力加速度 μ/r² 等于向心加速度 v²/r，就得到上式。</p></article></div></div>
+<article><h3>真空中，火箭在推什么？</h3><p>坐在滑板上向后抛球，人和滑板就向前滑。化学火箭持续向后排气，自带的推进剂足以让它在真空中工作。取沿推力方向为正，稳态单喷口模型给出</p><div class="eq">F = ṁ vₑ + (pₑ − pₐ) Aₑ</div><p>ṁ 取排出质量流率的正值，vₑ 为相对火箭向后的轴向喷速。出口静压 pₑ 高于环境压强 pₐ 时，压差项增加推力。若两者相等，动量项仍在。竖直离台还要求向上推力超过整箭重量。</p></article>
+<article><h3>为什么飞着飞着就转弯了？</h3><p>火箭离台后通常在大气层内就开始逐渐转弯，积累切向速度。设关机时速度沿当地水平线，且只有地球引力。若引力加速度恰好等于圆周运动所需的向心加速度，飞行器将在同一高度持续自由落体。</p><div class="eq">v = √(μ / r) ≈ 7.67 km/s</div><p>由 μ/r² = v²/r 得上式。取球形地球半径 6,371 km，高度 400 km，地心距 r = 6,771 km，μ ≈ 398,600 km³/s²。这里的 7.67 km/s 是轨道速率。发射所需的速度增量还要计入地球自转、重力与阻力等影响。</p></article></div></div>
 <div class="topic" id="power"><h3 class="topic-title">发动机分类与循环</h3><div id="engine2"></div></div>
 <div class="topic" id="atlas"><h3 class="topic-title">主流发动机图鉴</h3><div id="catalog2"></div></div>
 </section>
-<section class="chapter" id="thermofluids" data-short="热力与流动" data-title="热力学与流体力学" data-guide="泵、喷管焓降、再生冷却与热应力"><div class="chapter-head"><b>03　热力学与流体力学</b><h2>沿着推进剂，算清压力与能量</h2><p>从涡轮交给泵的轴功出发，核对管路所需的压升。进入喷管后，再从质量守恒和焓降计算喷流速度，把结果交给推力架。</p></div>
+<section class="chapter" id="thermofluids" data-short="热力与流动" data-title="热力学与流体力学" data-guide="泵、喷管焓降、再生冷却与热应力"><div class="chapter-head"><b>03　热力学与流体力学</b><h2>沿着推进剂，算清压力与能量</h2><p>从涡轮交给泵的轴功出发，核对管路所需的压升。进入喷管后，由焓降估算喷速，再结合质量流量、出口面积和压差求发动机推力。</p></div>
 <div class="topic" id="energy"><h3 class="topic-title">推进系统能量与功率</h3><div id="propbook"></div></div>
 </section>
 <section class="chapter" id="structure" data-short="结构" data-title="载荷、强度与稳定性" data-guide="应变反算、薄壳屈曲与有限元"><div class="chapter-head"><b>04　载荷、强度与稳定性</b><h2>沿推力架向上，哪一段更吃力？</h2><p>先在箭体上截取自由体，再用应变片反推截面内力。圆筒会不会先起皱，支架会缩短多少，需要分别检查稳定性与刚度。</p></div>
 <div class="topic" id="design"><h3 class="topic-title">载荷路径与结构设计</h3><div id="designLab"></div></div>
 </section>
-<section class="chapter" id="vibration" data-short="振动" data-title="结构动力学与振动" data-guide="耦合模态、振动谱、反共振与模态试验"><div class="chapter-head"><b>05　结构动力学与振动</b><h2>从箭体晃动到仪器响应</h2><p>同一个支架，关机时会自由振荡，在持续激励下还会放大某些频率。用振型、衰减曲线和接口振动谱分别描述这三件事。</p></div>
+<section class="chapter" id="vibration" data-short="振动" data-title="结构动力学与振动" data-guide="耦合模态、振动谱、反共振与模态试验"><div class="chapter-head"><b>05　结构动力学与振动</b><h2>从箭体晃动到仪器响应</h2><p>箭体和液体怎样一起晃动？发动机关机后，仪器支架多久能静下来？分别用耦合振型、自由衰减和接口振动谱分析。各算例的质量、刚度与激励条件单独给出。</p></div>
 <div class="topic" id="flex"><h3 class="topic-title">箭体弯曲与液体晃动</h3><div id="mechbook"></div></div>
 </section>
-<section class="chapter" id="trajectory" data-short="弹道" data-title="分级与上升弹道" data-guide="变质量积分、分段比冲与弹道"><div class="chapter-head"><b>06　分级与上升弹道</b><h2>从推进剂预算到关机状态</h2><p>给一级留出返航燃料，向上飞时能获得的速度增量就会改变。沿着质量随时间的变化，比较动力段和关机后的滑行段。</p></div>
+<section class="chapter" id="trajectory" data-short="弹道" data-title="分级与上升弹道" data-guide="变质量积分、分段比冲与弹道"><div class="chapter-head"><b>06　分级与上升弹道</b><h2>从推进剂预算到关机状态</h2><p>给一级留出返回用的推进剂，向上飞时能获得的速度增量就会改变。沿着质量随时间的变化，比较动力段和关机后的滑行段。</p></div>
 <div class="topic" id="s2"><h3 class="topic-title">分级与回收预算</h3>
-<p>一级分离前，二级、载荷和回收预留的推进剂都参与加速。分离后，一级干重和剩余推进剂一起脱离。这使同样一吨质量在不同阶段有不同的代价。</p>
+<p>一级分离前，二级、载荷和回收预留的推进剂都参与加速。分离后，一级结构、设备和剩余推进剂一起脱离。这使同样一吨质量在不同阶段有不同的代价。</p>
 <article class="pair"><div><h3>算例　回收预留对上升段的影响</h3>
-<p>假设起飞质量 500 吨，其中一级干重和上面各部分共 100 吨，推进剂 400 吨。比冲取 <span id="isp-now">300</span> 秒。拖动滑块，观察一级在上升段可提供的理想速度增量。</p>
+<p>假设起飞质量 500 吨，一级干质量、二级湿质量（含二级推进剂）和载荷合计 100 吨。一级装有 400 吨推进剂，在上升和回收之间分配。一级上升段的有效比冲取 <span id="isp-now">300</span> 秒。拖动滑块，观察一级在上升段可提供的理想速度增量。</p>
 <label>回收预留 <b id="fuelOut"></b><input id="fuel" type="range" min="0" max="100" value="30"></label>
 </div><div><div class="eq">Δv = Iₛₚ g₀ ln(m₀ / m₁)</div><p>一级上升段　<strong id="dv"></strong></p><div class="bar"><div id="fill"></div></div><p id="loss"></p></div></article>
-<details><summary>代入数字，看懂火箭方程</summary><p id="calc"></p><p>比冲乘标准重力加速度就是有效排气速度。忽略重力和阻力，把每个瞬间的微小速度变化 −vₑ dm/m 累加，就得到对数项。这里固定起飞质量和载荷，计算结果无法直接换算成少送多少吨卫星。</p></details></div>
+<details><summary>质量收支与火箭方程　代入当前工况</summary><p>记预留推进剂为 R 吨。一级在上升时消耗 400 − R 吨，因此关机、尚未分离时的整箭质量为 m₁ = 500 − (400 − R) = 100 + R 吨。</p><div class="eq">F = ṁ c，c = Iₛₚ g₀，dm = −ṁ dt<br>dv = F dt / m = −c dm / m<br>Δv = −c ∫<sub>m₀</sub><sup>m₁</sup> dm / m = c ln(m₀/m₁)</div><p>ṁ 为正的排出质量流率，箭体质量变化 dm 为负。有效排气速度 c 包含压力推力的贡献，只有压差项为零时才等于轴向喷速 vₑ。忽略外力，取推力方向和 c 不变，g₀ = 9.80665 m/s²。</p><p id="calc"></p><p><b>反例</b>　若把分离后剩下的二级和载荷质量当作 m₁，就会把丢掉一级结构的质量也当作高速喷出的推进剂，虚增速度增量。实际分级应分段积分。</p></details></div>
 <div class="topic" id="ballistics"><h3 class="topic-title">弹道方程与滑行</h3><div id="coast"></div></div>
 </section>
 <section class="chapter" id="orbital" data-short="轨道" data-title="轨道力学与变轨" data-guide="变轨、数值积分、地面站过境与测距反算"><div class="chapter-head"><b>07　轨道力学与变轨</b><h2>从关机状态推到下一次过境</h2><p>已知某一刻的位置与速度，怎样确定轨道形状、卫星在轨道上的位置和轨道面的朝向？把解析关系与数值积分放在一起核对，再用地面站的测距读数反推误差。</p></div>
 <div class="topic" id="orbits"><h3 class="topic-title">轨道方程与变轨</h3><div id="orbit2"></div></div>
 <div class="topic" id="elements"><h3 class="topic-title">空间轨道与轨道根数</h3><div id="orbitbook"></div></div>
 </section>
-<section class="chapter" id="recovery" data-short="姿态" data-title="航天器姿态与返回控制" data-guide="三维姿态、飞轮、星测、曝光与着陆"><div class="chapter-head"><b>08　航天器姿态与返回控制</b><h2>望远镜如何转向恒星，一级如何转身着陆？</h2><p>用同一套刚体力学区分两种任务。望远镜在真空中靠飞轮交换角动量，曝光要等残振衰减。返回的一级还要利用气动力和发动机，在有限高度内制动。</p></div>
-<div class="topic" id="attitude-book"><h3 class="topic-title">从视轴到星像的四步核算</h3><p>先在三维图里区分机体姿态和镜筒指向。再取<a href="#mission-point">任务页的转角与曝光时长</a>，分别核对能否按时转到、能否测准、成像能否稳定。前三者各有独立的误差来源，不能只用一个角度概括。</p></div>
+<section class="chapter" id="recovery" data-short="姿态" data-title="航天器姿态与返回控制" data-guide="三维姿态、飞轮、星测、曝光与着陆"><div class="chapter-head"><b>08　航天器姿态与返回控制</b><h2>望远镜如何转向恒星，一级如何转身着陆？</h2><p>用同一套刚体力学分析两种任务。望远镜在真空中靠飞轮交换角动量，曝光要等残振衰减。返回的一级还要利用气动力和发动机，在有限高度内制动。</p></div>
+<div class="topic" id="attitude-book"><h3 class="topic-title">从视轴到星像的四步核算</h3><p>先在三维图里区分机体姿态和镜筒指向。再取<a href="#mission-point">任务页的转角与曝光时长</a>，分别核对能否按时转到、能否测准、成像能否稳定。转向时间以秒计，测量误差看估计姿态与真实姿态之差，曝光模糊取决于曝光期间视轴怎样移动。三项可能相互影响。</p></div>
 <div class="topic" id="s3"><h3 class="topic-title">返回与姿态控制</h3><div class="trio">
-<article><h3>① 分离后往哪飞？</h3><p>一级仍有向前的速度。沿航向布置回收船，可以让一级继续向前飞一段。若要回到发射场附近，就得先消掉这部分水平速度，再向回加速。</p></article>
-<article><h3>② 高空如何转身？</h3><p>用扳手拧螺母时，力臂越长越省力。姿控喷口也利用这个原理。推力的作用线偏离质心，就产生力矩。绕主轴近似有 α = M / I，惯量越大，同样力矩带来的角加速度越小。</p></article>
-<article><h3>③ 栅格舵何时有用？</h3><p>空气渐密，舵面能借气流修正姿态。动压 q = ρv²/2，ρ 是密度，v 是相对空气的速度。密度不变时，速度翻倍，动压变为四倍。舵效增强的同时，结构载荷也值得关注。</p></article></div>
+<article><h3>① 分离后往哪飞？</h3><p>一级仍有向前的速度。沿航向布置回收船，可以让一级继续向前飞一段。若要返回发射场附近，通常要用返场点火改变相对地面的水平速度，使落点向发射场移动。</p></article>
+<article><h3>② 高空如何转身？</h3><p>用扳手拧螺母时，力臂越长越省力。姿控喷口也利用这个原理。力臂是质心到推力作用线的垂直距离 d。单个喷口的力矩大小为 Fd。忽略轴间耦合和惯量变化，绕主轴有 α = M / I，M 为该轴合力矩。转到目标方向前还要施加反向力矩，才能停住转动。</p></article>
+<article><h3>③ 栅格舵何时有用？</h3><p>空气渐密，舵面能借气流修正姿态。动压 q = ρv²/2，ρ 是密度，v 是相对空气的速度。密度不变时，速度翻倍，动压变为四倍。舵面力矩还取决于马赫数、攻角、舵偏角和力臂。仅凭高度或动压，无法判断剩余的控制能力。</p></article></div>
 <details><summary>进阶　制导、导航和控制分别做什么？</summary><p>以落船为例，导航估计箭体相对甲板的位置、速度和姿态。制导根据偏差和可用推力更新期望轨迹。控制器再用发动机摆角等手段跟踪指令。传感器和执行机构都有延迟，修正过猛可能让箭体来回摆动。</p></details></div>
 <div class="topic" id="feedback"><h3 class="topic-title">闭环控制与动态响应</h3><div id="controlbook"></div></div>
 <div class="topic" id="s4"><h3 class="topic-title">垂直制动与着陆窗口</h3><div id="landing"></div></div>
@@ -202,7 +203,7 @@
 <section class="chapter" id="reuse" data-short="复用" data-title="热防护、复飞与可靠性" data-guide="热浸、疲劳、故障树与寿命验证"><div class="chapter-head"><b>09　热防护、复飞与可靠性</b><h2>发动机熄火后，哪些载荷还在继续？</h2><p>外表面冷却时，结构内部可能仍在升温。把温度、应力循环与检修记录放在一起，再讨论回收一次能给下一次任务留下什么。</p></div>
 <div class="topic" id="s6"><h3 class="topic-title">回收检查与单次成本</h3>
 <div class="pair"><article><h3>检查一枚回来的一级</h3><p>从落地视频里能看到姿态，却看不到发动机经历了几次热循环、焊缝有没有裂纹。工程师还要回看温度、压力和振动记录，检查结构和发动机，再判断哪些部件可以继续用。</p><p>读任务公告时，找出助推器编号，再在下一次任务中找同一个编号。这样才能把两次发射连成一条复飞记录。</p></article>
-<article><h3>算例　复飞次数与单次成本</h3><p>用相对成本做一笔简账。一次性一级造价为 100，可复用一级造价为 150，每次回收和整修花 25。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>假设每次都回收，忽略运力差异、损失和固定费用。这些数字只用于演算。</small></article></div></div>
+<article><h3>算例　一级成本如何按总飞行次数分摊</h3><p>取一次性一级造价为 100 个成本单位，可复用一级造价为 150。每次回收和整修合计花 25 个成本单位，末次也计入。总飞行 N 次，包含首飞 1 次和复飞 N − 1 次。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>仅比较一级的平均成本，假设每次成功回收且整修费用不变。未计上面级、发射场、损失风险和运力差异。若比较每千克入轨成本，还要除以实际交付的载荷质量。</small></article></div></div>
 </section>
 <section class="chapter" id="vehicles" data-short="型号" data-title="火箭型号与技术演化" data-guide="猎鹰 9 号、星舰与中美型号对照"><div class="chapter-head"><b>10　火箭型号与技术演化</b><h2>不同回收架构的工程取舍</h2><p>支腿把冲击传给尾段，塔臂把力传给上部捕获点。对照猎鹰 9 号与星舰的结构变更，区分型号设计目标、单次任务结果和同一硬件复飞记录。</p></div>
 <div class="topic" id="f9"><h3 class="topic-title">猎鹰 9 号演化</h3><div id="falcon2"></div><p class="see-also"><a href="#spectrum">用猎鹰用户手册复算载荷接口振动谱 →</a></p></div>
@@ -210,7 +211,7 @@
 <div class="topic" id="s5"><h3 class="topic-title">五种火箭对照</h3><p>选一个型号，沿着受力路径看它怎样停下来。每张卡片选取有公开记录的任务，区分设计目标、回收和复飞。</p><div class="buttons" id="models"></div><div id="case"></div></div>
 </section>
 <section class="chapter" id="appendix" data-short="" data-title="附录"><div class="chapter-head"><b>附录</b><h2>公式、文献与工程判据</h2><p>按符号和物理量定位推导。论文结果应连同工况引用，专利公开的结构还需要实物或飞行记录佐证。</p></div>
-<div class="topic" id="reference"><h3 class="topic-title">公式速查与适用范围</h3><div id="formulaIndex"></div></div>
+<div class="topic" id="reference"><h3 class="topic-title">公式速查与适用范围</h3><div class="formula-tools"><label for="formula-find">查公式</label><input type="search" id="formula-find" placeholder="输入物理量、符号或小节号" autocomplete="off"><output id="formula-count" for="formula-find"></output><button type="button" id="formula-reset">显示全部</button></div><div id="formulaIndex"></div></div>
 <div class="topic" id="s7"><h3 class="topic-title">论文与专利导读</h3><p>读论文先看工况，读专利先看权利要求。点击标题打开原始资料或出版机构的收录页。</p><div id="papers"></div><h3>基础公式 · NASA Glenn</h3><div class="buttons" id="refs"></div></div>
 <div class="topic" id="s8"><h3 class="topic-title">工程判断与常见误区</h3><div id="quiz"></div></div>
 </section>
@@ -219,56 +220,56 @@
 <p>图片经等比缩小并转换为 WebP，预览按版面裁切。影像用于说明文中工程现象，权利归各原始来源。另见 <a target="_blank" rel="noopener" href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 影像说明</a> 与 <a target="_blank" rel="noopener" href="https://www.spacex.com/trademark">SpaceX 影像说明</a>。<a href="#photos">回到影像集 ↑</a></p></div>
 <footer><a href="https://github.com/UndoneM/rocket-lab-cn">手册源码 ↗</a> <a href="#home">回到开头 ↑</a></footer>
 </main>
-<script src="assets/js/data/usa.js?v=hb01"></script>
-<script src="assets/js/data/china.js?v=hb01"></script>
-<script src="assets/js/data/reading.js?v=hb01"></script>
-<script src="assets/js/recovery/landing.js?v=hb01"></script>
-<script src="assets/js/structure/structure2.js?v=hb01"></script>
-<script src="assets/js/structure/design.js?v=hb01"></script>
-<script src="assets/js/propulsion/engine2.js?v=studies01"></script>
-<script src="assets/js/propulsion/catalog2.js?v=hb01"></script>
-<script src="assets/js/trajectory/flight.js?v=hb01"></script>
-<script src="assets/js/trajectory/orbit2.js?v=studies01"></script>
-<script src="assets/js/vehicles/falcon2.js?v=hb01"></script>
-<script src="assets/js/vehicles/ship2.js?v=hb01"></script>
-<script src="assets/js/structure/gallery.js?v=cut01"></script>
-<script src="assets/js/structure/mechbook.js?v=hb01"></script>
-<script src="assets/js/propulsion/propbook.js?v=hb01"></script>
-<script src="assets/js/trajectory/orbitbook.js?v=hb01"></script>
-<script src="assets/js/recovery/controlbook.js?v=hb01"></script>
-<script src="assets/js/core/handbook.js?v=eng01"></script>
-<script src="assets/js/core/studies.js?v=studies01"></script>
-<script src="assets/js/structure/strain.js?v=studies01"></script>
-<script src="assets/js/trajectory/weighted.js?v=studies01"></script>
-<script src="assets/js/trajectory/kepler.js?v=studies01"></script>
-<script src="assets/js/mission/burn.js?v=ab01"></script>
-<script src="assets/js/trajectory/pass-model.js?v=ops01"></script>
-<script src="assets/js/mission/ground.js?v=ops01"></script>
-<script src="assets/js/trajectory/propagate.js?v=ops01"></script>
-<script src="assets/js/trajectory/visibility.js?v=ops01"></script>
-<script src="assets/js/trajectory/ranging.js?v=ops01"></script>
-<script src="assets/js/mission/recorder.js?v=ops01"></script>
-<script src="assets/js/core/engineering.js?v=eng01"></script>
-<script src="assets/js/mission/spherex.js?v=eng01"></script>
-<script src="assets/js/propulsion/feed.js?v=ab01"></script>
-<script src="assets/js/propulsion/expansion.js?v=studies01"></script>
-<script src="assets/js/propulsion/enthalpy.js?v=ab01"></script>
-<script src="assets/js/structure/shell.js?v=ab01"></script>
-<script src="assets/js/structure/fem.js?v=ab01"></script>
-<script src="assets/js/structure/ringdown.js?v=ab01"></script>
-<script src="assets/js/vehicles/spectrum.js?v=ten01"></script>
-<script src="assets/js/vehicles/thermal.js?v=ten01"></script>
-<script src="assets/js/recovery/fatigue.js?v=studies01"></script>
-<script src="assets/js/recovery/attitude.js?v=eng01"></script>
-<script src="assets/js/recovery/wheels.js?v=eng01"></script>
-<script src="assets/js/recovery/determination.js?v=eng01"></script>
-<script src="assets/js/recovery/settling.js?v=eng01"></script>
-<script src="assets/js/propulsion/cooling.js?v=eng01"></script>
-<script src="assets/js/structure/modes.js?v=eng01"></script>
-<script src="assets/js/recovery/reliability.js?v=eng01"></script>
-<script src="assets/js/recovery/life.js?v=eng01"></script>
-<script src="assets/js/core/launch.js?v=flight02"></script>
-<script src="assets/js/data/photos.js?v=pic01"></script>
-<script src="assets/js/core/photos.js?v=pic01"></script>
-<script src="assets/js/core/app.js?v=pic01"></script>
+<script src="assets/js/data/usa.js?v=review01"></script>
+<script src="assets/js/data/china.js?v=review01"></script>
+<script src="assets/js/data/reading.js?v=review01"></script>
+<script src="assets/js/recovery/landing.js?v=review01"></script>
+<script src="assets/js/structure/structure2.js?v=review01"></script>
+<script src="assets/js/structure/design.js?v=review01"></script>
+<script src="assets/js/propulsion/engine2.js?v=review01"></script>
+<script src="assets/js/propulsion/catalog2.js?v=review01"></script>
+<script src="assets/js/trajectory/flight.js?v=review01"></script>
+<script src="assets/js/trajectory/orbit2.js?v=review01"></script>
+<script src="assets/js/vehicles/falcon2.js?v=review01"></script>
+<script src="assets/js/vehicles/ship2.js?v=review01"></script>
+<script src="assets/js/structure/gallery.js?v=review01"></script>
+<script src="assets/js/structure/mechbook.js?v=review01"></script>
+<script src="assets/js/propulsion/propbook.js?v=review01"></script>
+<script src="assets/js/trajectory/orbitbook.js?v=review01"></script>
+<script src="assets/js/recovery/controlbook.js?v=review01"></script>
+<script src="assets/js/core/handbook.js?v=review01"></script>
+<script src="assets/js/core/studies.js?v=review01"></script>
+<script src="assets/js/structure/strain.js?v=review01"></script>
+<script src="assets/js/trajectory/weighted.js?v=review01"></script>
+<script src="assets/js/trajectory/kepler.js?v=review01"></script>
+<script src="assets/js/mission/burn.js?v=review01"></script>
+<script src="assets/js/trajectory/pass-model.js?v=review01"></script>
+<script src="assets/js/mission/ground.js?v=review01"></script>
+<script src="assets/js/trajectory/propagate.js?v=review01"></script>
+<script src="assets/js/trajectory/visibility.js?v=review01"></script>
+<script src="assets/js/trajectory/ranging.js?v=review01"></script>
+<script src="assets/js/mission/recorder.js?v=review01"></script>
+<script src="assets/js/core/engineering.js?v=review01"></script>
+<script src="assets/js/mission/spherex.js?v=review01"></script>
+<script src="assets/js/propulsion/feed.js?v=review01"></script>
+<script src="assets/js/propulsion/expansion.js?v=review01"></script>
+<script src="assets/js/propulsion/enthalpy.js?v=review01"></script>
+<script src="assets/js/structure/shell.js?v=review01"></script>
+<script src="assets/js/structure/fem.js?v=review01"></script>
+<script src="assets/js/structure/ringdown.js?v=review01"></script>
+<script src="assets/js/vehicles/spectrum.js?v=review01"></script>
+<script src="assets/js/vehicles/thermal.js?v=review01"></script>
+<script src="assets/js/recovery/fatigue.js?v=review01"></script>
+<script src="assets/js/recovery/attitude.js?v=review01"></script>
+<script src="assets/js/recovery/wheels.js?v=review01"></script>
+<script src="assets/js/recovery/determination.js?v=review01"></script>
+<script src="assets/js/recovery/settling.js?v=review01"></script>
+<script src="assets/js/propulsion/cooling.js?v=review01"></script>
+<script src="assets/js/structure/modes.js?v=review01"></script>
+<script src="assets/js/recovery/reliability.js?v=review01"></script>
+<script src="assets/js/recovery/life.js?v=review01"></script>
+<script src="assets/js/core/launch.js?v=review01"></script>
+<script src="assets/js/data/photos.js?v=review01"></script>
+<script src="assets/js/core/photos.js?v=review01"></script>
+<script src="assets/js/core/app.js?v=review01"></script>
 </body></html>

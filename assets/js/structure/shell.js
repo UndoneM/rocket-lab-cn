@@ -7,18 +7,18 @@
  <figcaption>虚线在筒身和轴力图上处于相同高度。青色部分随切口上移而缩小。右图横向宽度表示轴向压力的大小。切到顶端仍要支承望远镜。</figcaption></figure>
  <div>${range('从筒底向上的截面位置',0,100,25,5,' %')+range('壁厚 h',.5,3,1.5,.1,' mm',1)+range('假设的临界载荷保留比例 κ',20,100,50,5,' %')}
  ${presets([['基准截面','25,1.5,50'],['切到顶部','100,1.5,50'],['底部薄壁','0,0.6,35'],['理想筒底','0,1.5,100']])}
- <small>无内压、无加筋、均匀轴压。取中面半径 R = 1,200 mm，弹性模量 E = 70,000 MPa，泊松比 ν = 0.33，屈服强度取 250 MPa。改变壁厚时暂时固定总质量。</small></div></div>
+ <small>无内压、无加筋，假定每个截面沿圆周均匀受压，轴力沿筒长变化。取中面半径 R = 1,200 mm，弹性模量 E = 70,000 MPa，泊松比 ν = 0.33，屈服强度取 250 MPa。改变壁厚时暂时固定总质量。</small></div></div>
  <div class="study-metrics"></div>
  <h5>一　先求截面合力，后求局部应力</h5>
  <div class="eq">ξ = z/L　　m上 = m镜 + (m − m镜)(1 − ξ)<br>N = m上 F/m　　A ≈ 2πRh　　σ压 = N/A</div>
  <p class="shell-cut"></p>
- <p>全部取压缩为正。忽略相对运动与重力梯度时，箭体与载荷同受重力，支承力只需提供额外的比力。若把发动机全部推力压在每一圈筒壁上，顶端截面的错误结果会是实际需求的 <strong class="shell-factor"></strong>。反过来，利用实际测点辨认轴压和弯曲，可看<a href="#strain">四片应变片的反算</a>。</p>
- <h5>二　材料还弹着，筒壁已经能起皱</h5>
+ <p>这里的 N 和 σ压 均以压缩为正。m 是当前总质量，F 是轴向推力。忽略阻力、相对运动和重力梯度，沿推力方向取正。设重力加速度在此方向的分量为 g轴，整箭加速度 a = F/m + g轴。切口上方满足 N + m上 g轴 = m上 a，消去 g轴，得到 N = m上 F/m。若把发动机全部推力压在每一圈筒壁上，顶端截面的错误结果会是实际需求的 <strong class="shell-factor"></strong>。反过来，利用实际测点辨认轴压和弯曲，可看<a href="#strain">四片应变片的反算</a>。</p>
+ <h5>二　材料仍在弹性范围内，筒壁为何会失稳？</h5>
  <div class="study-grid"><figure>${plot('轴压应力与理想、折减后屈曲应力随壁厚的变化')}
- <figcaption>橙线是当前截面压应力，蓝虚线是理想临界应力，青线是乘 κ 后的示例值。两条实线交叉处表示在本假设下需求与临界值相等。图只画出给定厚度范围。</figcaption></figure>
+ <figcaption>橙线是当前截面压应力，蓝虚线是理想临界应力，青线是乘 κ 后的示例值。若两条实线相交，交点处的压应力恰好达到折减后的临界值。图中只画出 0.5 至 3 mm。</figcaption></figure>
  <div><p>壳壁向外鼓起要弯曲，也要拉长圆周。轴向压力却可以在鼓起时做功。当微小起皱不再需要额外能量，原来的直筒形状就失去稳定性。</p>
  <div class="eq">σ经典 = Eh / [R√(3(1−ν²))]<br>σ示例 = κσ经典<br>利用比 = σ压 / σ示例</div>
- <p class="shell-critical"></p></div></div>
+ <p class="shell-critical"></p><p class="shell-threshold"></p></div></div>
  <p class="study-note"><b>反例　把厚度减半。</b>　截面积减半，应力翻倍。与此同时，理想临界应力降到原来的一半。保持截面载荷、半径和 κ 不变，屈曲利用比将变为四倍。<span class="shell-half"></span></p>
  <details><summary>推导经典解　为何既不能起很密的皱，也不能只鼓一个大包？</summary>
  <div class="study-grid"><figure>${plot('轴对称波数与屈曲线载荷，显示弯曲与环向拉伸的竞争')}
@@ -64,6 +64,9 @@
   const b=chart([.5,1,1.5,2,2.5,3],[0,30,60,90,120],'壁厚 / mm','压应力 / MPa')
   stress.innerHTML=b.axes+b.curve(x=>N/(2*PI*R*x),rust)+b.curve(x=>C*x,blue,2,'6 4')+b.curve(x=>C*x*k,teal)+line(b.X(h),40,b.X(h),228,ink,1.5,'3 4')+dot(b.X(h),b.Y(s),rust)+dot(b.X(h),b.Y(limit),teal)
   q('.shell-critical').textContent=`经典值 ${f(C*h)} MPa，乘 ${f(k)} 得 ${f(limit)} MPa。当前压应力是该值的 ${f(util*100,1)}%，${util>=1?'已达到或超过':'尚未达到'}假设的屈曲界限。对照 250 MPa 的材料屈服强度，两种判据相差很大。`
+  const hCrit=sqrt(N/(2*PI*R*C*k))
+  q('.shell-threshold').textContent=`令利用比等于 1，解得临界厚度 h* = √[N / (2πRκC)] ≈ ${f(hCrit,3)} mm，其中 C = σ经典/h ≈ ${f(C,2)} MPa/mm。${hCrit<.5?'交点在图左侧，所示范围内利用比均小于 1。':hCrit>3?'交点在图右侧，所示范围内利用比均大于 1。':'图中的空心圆标出交点，厚度越小，利用比越大。'}实际设计还要考虑安全系数等要求。`
+  if(hCrit>=.5&&hCrit<=3)stress.innerHTML+=dot(b.X(hCrit),b.Y(C*hCrit*k),'none',7,ink)
   q('.shell-half').textContent=`当前值由 ${f(util,3)} 变到 ${f(4*util,3)}。`
   const D=E*h**3/(12*(1-nu**2)),w=(E*h/(D*R**2))**.25
   q('.shell-wave').textContent=`当前 D = ${f(D,1)} N·mm，k* = ${f(w,5)} mm⁻¹，对应波长 2π/k* ≈ ${f(2*PI/w,1)} mm。最小线载荷为 ${f(C*h*h,2)} N/mm。`

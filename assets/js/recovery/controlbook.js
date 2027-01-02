@@ -35,7 +35,7 @@
       <div class="cb-dyn"></div>
     </div>
   </div>
-  <p>图中角度按指令幅值归一化。金色虚线是目标值 1，青色曲线是转台响应，浅色带表示目标值的 ±5% 范围。在默认欠阻尼曲线上，把游标拖到第一次越过金线的位置，再移到金色圆点标出的波峰。前者位置误差为零，后者角速度为零，两者之间的时间差正是惯性作用的直观表现。</p>
+  <p>图中角度按指令幅值归一化。金色虚线在 t = 0 跳到目标值 1，左侧橙色带标出指令传输延迟 τ。转台从 t = τ 起才开始响应，青色曲线表示转台角度，浅色带表示目标值的 ±5% 范围。在默认欠阻尼曲线上，把游标拖到第一次越过金线的位置，再移到金色圆点标出的波峰。前者位置误差为零，后者角速度为零，两者之间的时间差正是惯性作用的直观表现。</p>
   <details><summary>推导一　从转动定律到闭环极点</summary>
     <p>假设转动惯量 J 不变，绕一根主轴作小角度运动。等效回复力矩正比于角度误差，阻尼力矩反向抵抗角速度。将力矩代入欧拉方程，得到与扭转弹簧和阻尼器相同的数学模型。</p>
     <div class="cb-form">J θ̈ = k [θᵣ(t − τ) − θ] − c θ̇<br>ωₙ = √(k/J)，ζ = c / (2√(kJ))</div>
@@ -45,7 +45,7 @@
     <div class="cb-poles cb-read"></div>
   </details>
   <details><summary>推导二　从误差曲线得到峰值时间和超调量</summary>
-    <p>取 u = t − τ。延迟尚未结束时输出为零。对 u ≥ 0，以单位阶跃为输入，归一化误差 e = 1 − y 满足齐次二阶方程，初值为 e(0) = 1、ė(0) = 0。欠阻尼时令 σ = ζωₙ，ω<sub>d</sub> = ωₙ√(1 − ζ²)，由两个初值确定正弦与余弦项的系数。</p>
+    <p>取 u = t − τ。延迟尚未结束时输出为零。对 u ≥ 0，以单位阶跃为输入，取归一化误差 e = 1 − y，即目标减实际值，符号与前文曝光残振的定义相反。它满足齐次二阶方程，初值为 e(0) = 1、ė(0) = 0。欠阻尼时令 σ = ζωₙ，ω<sub>d</sub> = ωₙ√(1 − ζ²)，由两个初值确定正弦与余弦项的系数。</p>
     <div class="cb-form">e(u) = e<sup>−σu</sup> [cos(ω<sub>d</sub>u) + (σ/ω<sub>d</sub>) sin(ω<sub>d</sub>u)]<br>ẏ(u) = (ωₙ²/ω<sub>d</sub>) e<sup>−σu</sup> sin(ω<sub>d</sub>u)</div>
     <p>对 y 求导后，余弦项相消。速度第一次由正转负时，ω<sub>d</sub>u = π。代回误差表达式，正弦为零、余弦为 −1，峰值超过指令的部分只剩指数项。</p>
     <div class="cb-form">tₚ = τ + π / ω<sub>d</sub><br>Mₚ = exp[−πζ / √(1 − ζ²)]</div>
@@ -61,7 +61,7 @@
   const preset=host.querySelectorAll('button')
   const out=host.querySelectorAll('output')
   const chart=host.querySelector('svg')
-  const f=n=>n.toFixed(2)
+  const f=(n,digits=2)=>n.toFixed(digits).replace(/^-0\.0+$/,s=>s.slice(1))
   function draw(){
     const Z=+z.value, W=+w.value, D=+d.value, T=+t.value
     const a=Z*W, b=W*Math.sqrt(Math.abs(1-Z*Z)), r=-a+b, s=-a-b
@@ -95,7 +95,7 @@
     const regime=Z<1?'欠阻尼':Z===1?'临界阻尼':'过阻尼'
     preset.forEach(btn=>btn.setAttribute('aria-pressed',btn.textContent===regime))
     ;[f(Z),f(W)+' rad/s',f(D)+' s',f(T)+' s'].forEach((x,i)=>out[i].value=x)
-    host.querySelector('.cb-dyn').textContent='y = '+y.toFixed(3)+'，误差 '+(1-y).toFixed(3)+'，归一化角速度 '+v.toFixed(3)+' s⁻¹。'+(T<D?'指令尚未到达。':v<-.005?'转台正在回摆。':v>.005?'转台正沿指令方向运动。':'当前转速接近零。')
+    host.querySelector('.cb-dyn').textContent='y = '+f(y,3)+'，误差 '+f(1-y,3)+'，归一化角速度 '+f(v,3)+' s⁻¹。'+(T<D?'指令尚未到达。':v<-.005?'转台正在回摆。':v>.005?'转台正沿指令方向运动。':'当前转速接近零。')
     host.querySelector('.cb-read').innerHTML='<b>'+regime+'</b><br>超调量 '+(over>0&&over<.01?'小于 0.01':f(over))+'%<br>'+(Z<1?'首次峰值 '+f(peak)+' s'+(peak>10?'（超出图窗）':''):'单调收敛，无超调峰值')
     host.querySelector('.cb-poles').textContent='当前极点　'+(Z<1?f(-a)+' ± '+f(b)+'i':Z===1?f(-a)+'（二重根）':f(r)+' 与 '+f(s))+'　单位 s⁻¹'
   }

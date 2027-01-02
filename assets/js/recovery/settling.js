@@ -10,16 +10,16 @@
  ${presets([['基准工况','19.7,116.9,8,0.18,12'],['过零就曝光','1.4,116.9,14,0.18,2'],['弱阻尼','19.7,116.9,18,0.1,2'],['只有底噪','19.7,116.9,0,0.18,12']])}</div></div>
  <div class="study-metrics"></div>
  <h5>一　从闭环力矩到衰减包络</h5>
- <p>将指令固定，误差 e 定义为实际角减目标角。若恢复力矩与角差成正比，阻尼力矩与角速率成正比，则 Jë = −Kₚe − K𝒹ė。把飞轮机动结束时刻作为小误差模型的起点，取 e(0) = A、ė(0) = 0。特征方程的两根是 −λ ± iωd。</p>
- <div class="eq">ωₙ = √(Kₚ/J) = 2πfₙ　　λ = K𝒹/(2J) = ζωₙ<br>ωd = √(ωₙ² − λ²)<br>e(t) = A exp(−λt) [cos ωdt + (λ/ωd) sin ωdt]</div>
+ <p>将指令固定，误差 e 定义为实际角减目标角。若恢复力矩与角差成正比，阻尼力矩与角速率成正比，则 Jë = −K<sub>p</sub>e − K<sub>d</sub>ė。把飞轮机动结束时刻作为小误差模型的起点，取 e(0) = A、ė(0) = 0。特征方程的两根是 −λ ± iω<sub>d</sub>。</p>
+ <div class="eq">ωₙ = √(K<sub>p</sub>/J) = 2πfₙ　　λ = K<sub>d</sub>/(2J) = ζωₙ<br>ω<sub>d</sub> = √(ωₙ² − λ²)<br>e(t) = A exp(−λt) [cos ω<sub>d</sub>t + (λ/ω<sub>d</sub>) sin ω<sub>d</sub>t]</div>
  <p class="st-first"></p>
  <div class="study-grid">${figure('改变等待时间时整段曝光的标准差、包络上界与要求','青线为窗口标准差，蓝色虚线为保守上界，橙色横线为 1.27″。圆点为当前等待值。计算窗口长度固定，沿时间移动起点。')}
  <div><h5>二　先求质心，再求展宽</h5>
  <div class="eq">μ = ∫ e(t) dt / T<br>σ² = ∫ e²(t) dt / T − μ² + σ₀²</div>
- <p>两次积分上下限都是 s 与 s+T。先从每个采样减去均值，再平方平均，展开就得到第二式。这里 σ₀ 为独立底噪。如果光轴一直偏 2″，两项正好抵消，质心移动 2″，额外展宽为零。</p>
+ <p>两次积分上下限都是 s 与 s+T。先从每个采样减去均值，再平方平均，展开就得到第二式。σ₀ 为独立、零均值底噪的标准差。σ 衡量围绕质心的抖动。若要计算相对目标的均方根误差，需用 √(σ² + μ²)。如果光轴一直偏 2″，两项正好抵消，质心移动 2″，额外展宽为零。</p>
  <p class="st-calc"></p><p class="st-bound eng-line"></p></div></div>
  <details><summary>解析积分、数值复核与等待时间反算</summary>
- <p>令 B = λ/ωd。将括号平方，利用二倍角公式得到 (1+B²)/2 + (1−B²)cos(2ωdt)/2 + B sin(2ωdt)。每一项都能用同一个原函数积分。取 a = λ 或 2λ，b = 0、ωd 或 2ωd。</p>
+ <p>令 B = λ/ω<sub>d</sub>。将括号平方，利用二倍角公式得到 (1+B²)/2 + (1−B²)cos(2ω<sub>d</sub>t)/2 + B sin(2ω<sub>d</sub>t)。求均值时取 a = λ、b = ω<sub>d</sub>，求均方值时取 a = 2λ、b = 0 或 2ω<sub>d</sub>，分别代入下方两个原函数。</p>
  <div class="eq">∫ e<sup>−at</sup> cos(bt) dt = e<sup>−at</sup>(b sin bt − a cos bt)/(a²+b²)<br>∫ e<sup>−at</sup> sin(bt) dt = −e<sup>−at</sup>(a sin bt + b cos bt)/(a²+b²)</div>
  <p class="st-check"></p><p>用 |e(t)| ≤ A√(1+B²) exp(−λt)，对包络平方积分并舍去 −μ²，得到 σ² ≤ σ₀² + C exp(−2λs)，其中 C = A²(1+B²)[1−exp(−2λT)]/(2λT)。若阈值 L 高于底噪且 C &gt; 0，取 s ≥ max(0, ln[C/(L²−σ₀²)]/(2λ)) 即足够。这个时间只给保证条件，实际曲线可能更早满足。</p></details>
  <div class="study-note"><b>反例</b>　点“过零就曝光”，开窗瞬间误差很小，整个窗口却仍会超限。反过来，若只用理论最早达标时刻排程，还漏掉了多次机动之间的波动。任务团队在图 16 讨论了保留稳定时间的原因。</div>
@@ -48,7 +48,7 @@
   wave.innerHTML=`<rect x="${W.X(s)}" y="40" width="${W.X(s+T)-W.X(s)}" height="188" fill="#d8eee6"/>`+W.axes+W.curve(env,blue,1.3,'4 4')+W.curve(t=>-env(t),blue,1.3,'4 4')+W.curve(e,teal,1.7,'',0,total,1600)+dot(W.X(s),W.Y(e(s)),rust)
   const D=axes([0,10,20,30,40,45],ticks(0,max(1.6,upper(0)*1.04)),'等待时间 / s','曝光内标准差 / ″')
   scan.innerHTML=D.axes+line(D.X(0),D.Y(L),D.X(45),D.Y(L),rust,2)+D.curve(upper,blue,2,'5 4')+D.curve(x=>moments(x).std)+dot(D.X(s),D.Y(sigma),teal)
-  readouts([['开窗瞬间',f(e(s),3)+'″'],['窗口均值',f(m.mean,4)+'″'],['总抖动 RMS',f(sigma,4)+'″'],['折算像元',f(sigma/6.2,4)+' 格']])
+  readouts([['开窗瞬间',f(e(s),3)+'″'],['窗口均值',f(m.mean,4)+'″'],['去均值后 RMS',f(sigma,4)+'″'],['折算像元',f(sigma/6.2,4)+' 格']])
   say('st-first','本次 λ = '+f(a,4)+' s⁻¹，ωd = '+f(w,4)+' rad/s。包络每 '+f(1/a)+' s 缩小到原来的 1/e。等 '+f(s,1)+' s 时包络为 '+f(env(s),3)+'″。')
   say('st-calc','本次 σ = √['+f(m.square,6)+' − ('+f(m.mean,5)+')² + 0.12²] = '+f(sigma,4)+'″。')
   const safe=C>0?max(0,Math.log(C/(L*L-noise**2))/(2*a)):0

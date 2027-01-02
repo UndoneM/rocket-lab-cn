@@ -5,9 +5,9 @@
  const {sin,cos,PI,acos,abs,max,min}=Math
  const reference={a:7037.4,i:97.951,latitude:65,meridian:0,cutoff:10,arc:1,sample:50}
  const {set,charts:[globe,profile,ribbon],q,update,readouts}=study('elements','visibility','地面站与可见弧段','卫星一天绕地球十几圈，地面站能见到几次？',`
- <p>假设你站在北纬 65° 的一副天线旁。即使卫星正在经过北半球，地球的弧面也可能把它挡住。先从太空看天线与卫星的夹角，再到天线旁看卫星高出地平线多少。这两个角决定了通信窗口的起止。</p>
+ <p>假设你站在北纬 65° 的一副天线旁。即使卫星正在经过北半球，地球的弧面也可能把它挡住。先从地心看测站与卫星的夹角，再到天线旁看卫星高出地平线多少。仰角达到门限，才有几何上的通信机会。</p>
  <div class="study-grid"><figure class="op-night">${plot('地心、测站和卫星所在截面及测站局部水平线、仰角与视线',312)}
- <figcaption>截面随视线转动，地面站固定在上方。青线指向卫星，金虚线表示最低仰角。左下小图把地心角放回完整的地球。图上距离按比例缩放。</figcaption></figure>
+ <figcaption>上图是测站处的局部截面，水平正方向始终朝向卫星的地面投影。青线指向卫星，金虚线表示最低仰角。左下小图把地心角放回完整的地球。两幅图各自按比例绘制。</figcaption></figure>
  <div>${fields('latitude','meridian','cutoff')}
  ${choices([['北纬 65° 基准',reference],['近极区',{latitude:78,meridian:0,cutoff:10}],['短窗口',{...reference,meridian:-15,arc:7}],['全天看不到',{latitude:80,meridian:12,cutoff:60,a:6800,i:103,arc:1}]])}
  <details><summary>调整轨道参数，读懂起始经度差</summary>
@@ -16,10 +16,10 @@
  <p class="op-baseline"></p></div></div>
  <div class="study-metrics"></div>
  <h5>一　把测站和卫星放进同一个坐标系</h5>
- <p>令地心为原点，x 轴沿初始升交点，z 轴指向北极。卫星先在赤道面上转过 u，再绕 x 轴抬起轨道面。测站随地球向东转过 ω地 t。两条单位向量的点积就是地心夹角 ψ 的余弦。</p>
+ <p>取地心惯性系，x 轴指向初始升交点，z 轴指向北极。φ 为测站地心纬度，i 为轨道倾角，n = √(μ/a³) 为圆轨道角速度。卫星先在赤道面上转过 u，再绕 x 轴抬起轨道面。测站随地球向东转过 ω地 t。两条单位向量的点积就是地心夹角 ψ 的余弦。</p>
  <div class="eq">u = nt，θ = θ₀ + ω地 t<br>卫星方向 r̂ = (cos u, cos i sin u, sin i sin u)<br>天顶方向 ŝ = (cos φ cos θ, cos φ sin θ, sin φ)<br>cos ψ = r̂ · ŝ</div>
  <p class="op-spin"></p>
- <div class="study-grid">${fig('一次过站的仰角历史、最低仰角以及入窗和出窗位置','青线给出该次过境的仰角。橙虚线是门限，两根竖线截出可以使用的时间，圆点随滑块移动。横轴只取本日内的局部时段。')}
+ <div class="study-grid">${fig('一次过站的仰角历史、最低仰角以及入窗和出窗位置','青线给出该次过境的仰角。橙虚线是门限，两根竖线截出满足仰角门限的时间，圆点随滑块移动。横轴只取本日内的局部时段。')}
  <div>${fields('arc','sample')}
  <div class="eq">U = a cos ψ − R　　H = a sin ψ<br>斜距 ρ = √(U² + H²)<br>仰角 E = atan2(U, H)</div>
  <p class="op-look"></p>
@@ -27,7 +27,7 @@
  <details><summary>从仰角反推允许的地心角</summary>
  <p>把视线放在天顶方向和局部水平方向上分解，得到 U 和 H。由 U cos E = H sin E 整理得 a cos(ψ + E) = R cos E。在可见半球内，最低允许仰角 Eₘᵢₙ 对应最大地心角。</p>
  <div class="eq">ψₘₐₓ = arccos[(R/a) cos Eₘᵢₙ] − Eₘᵢₙ</div>
- <p class="op-cone"></p><p>公式假定地球为球体，R = 6,378.137 km，测站海拔为零。近似地球自转角速率为 7.292115 × 10⁻⁵ rad/s。计算只考虑二体圆轨道与地球自转。真实过境还需把定轨历元、地球姿态、椭球法线、摄动与测站遮挡纳入同一计算。</p></details>
+ <p class="op-cone"></p><p>公式假定地球为球体，球半径取赤道半径 R = 6,378.137 km，测站海拔为零。近似地球自转角速率为 7.292115 × 10⁻⁵ rad/s。计算只考虑二体圆轨道与地球自转。真实过境还需把定轨历元、地球姿态、椭球法线、摄动与测站遮挡纳入同一计算。</p></details>
  <h5>二　找出每次越过门限的时刻</h5>
  <figure>${plot('一天中各次可见弧段及其时长，橙色表示当前选中的窗口',212)}<figcaption>每根竖条的位置代表过境时间，高度代表窗口长度。横向宽度仅为方便辨认。点下表的序号，可以把那次过境送入下一节做测距反算。</figcaption></figure>
  <p class="op-refine"></p>
@@ -79,7 +79,7 @@
   const pos=x=>b.X((x-l)/60)
   profile.innerHTML=b.axes+b.curve(v=>max(-20,O.look(l+v*60).el),teal)+line(53,b.Y(cutoff),407,b.Y(cutoff),rust,2,'4 4')+
    [pass.start,pass.end].map(v=>line(pos(v),40,pos(v),228,blue,1.6,'4 3')).join('')+dot(pos(t),b.Y(P.el),rust)
-  set('spin',`φ = ${latitude}°，θ₀ = ${meridian}°。t = ${f(t,1)} s 时，卫星相位取余后为 ${f(P.u/rad%360,2)}°，测站转过 ${f(omega*t/rad,2)}°。方向余弦为 ${f(P.z,7)}，地心角为 ${f(psi/rad,3)}°。`)
+  set('spin',`φ = ${latitude}°，θ₀ = ${meridian}°。t = ${f(t,1)} s 时，卫星相位取余后为 ${f(P.u/rad%360,2)}°，测站转过 ${f(omega*t/rad,2)}°。两方向的点积为 ${f(P.z,7)}，地心角为 ${f(psi/rad,3)}°。`)
   set('look',`第 ${arc} 次过境，U = ${f(a,1)} × ${f(P.z,6)} − ${R} ≈ ${f(P.up,2)} km，H ≈ ${f(P.ground,2)} km。由直角三角形得斜距 ${f(P.rho,2)} km，仰角 ${f(P.el,2)}°。`)
   set('window',`图从 ${time(l)} 起算。窗口 ${time(pass.start)} 至 ${time(pass.end)}，按未舍入边界共 ${f(pass.width,2)} s。`)
  })

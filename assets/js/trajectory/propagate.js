@@ -4,18 +4,18 @@
  const {integrate,mu}=PassModel
  const {sin,cos,PI,sqrt,abs,log10,log2}=Math
  const {set,charts:[plane,errors,order],q,update,readouts}=study('elements','propagate','数值轨道力学','轨道画成了圆，卫星就一定在正确的位置吗？',`
- <p>把 SPHEREx 的近圆轨道放平，在轨道面内跟踪卫星。先给出一条有精确解的参考轨道，再让计算机只凭初始位置、初始速度和引力向前走。沿同一圆周走慢一点，半径仍然正确，过站时间却会错。</p>
+ <p>用 SPHEREx 的轨道半长轴构造一条理想圆轨道，在轨道面内跟踪卫星。先给出一条有精确解的参考轨道，再让计算机只凭初始位置、初始速度和引力向前走。沿同一圆周落后一点，半径仍然正确，过站时间却会错。</p>
  <div class="study-grid"><figure class="op-night">${HandbookStudy.plot('圆轨道精确解与逐步积分的轨道，以及当前时刻径向和切向误差',324)}
  <figcaption>虚线为精确圆，金色是二阶中点法，青色是四阶龙格–库塔法。三个标记取同一时刻，按真实比例画。曲线重合时看下面的误差图。</figcaption></figure>
  <div>${fields('a','level','turns','position')}
  ${choices([['一圈 24 步',{level:0,turns:1,position:100}],['一圈 96 步',{level:2,turns:1,position:100}],['连续五圈',{turns:5,position:100}],['恢复参考轨道',{a:7037.4,turns:1,level:2,position:100}]])}
- <small>半长轴与<a href="#mission-orbit">任务轨道</a>双向联动。其余三项只影响数值试验。取 e = 0，忽略扁率、阻力和其他天体引力。</small></div></div>
+ <small>半长轴与<a href="#mission-orbit">任务轨道</a>双向联动。其余三项只影响数值试验。取 e = 0，忽略扁率、阻力和其他天体引力。此处与后续过境图统一用赤道半径 6,378.137 km 画地球。前面的霍曼图采用平均半径 6,371 km。同一地心距离下，前者显示的离地高度会低 7.137 km。</small></div></div>
  <div class="study-metrics"></div>
  <h5>一　把一条二阶运动方程改写成四个斜率</h5>
- <p>在轨道平面中令 q = (x, y, vₓ, vᵧ)，长度用 km，时间用 s。引力大小是 μ/r²，乘指向地心的单位向量得到两个加速度分量。给定 x = a、y = 0、vₓ = 0，要让向心加速度刚好由引力提供，便有 vᵧ = √(μ/a)。</p>
+ <p>在轨道平面中令 q = (x, y, vₓ, vᵧ)，长度用 km，时间用 s。引力加速度的大小是 μ/r²，乘指向地心的单位向量得到两个加速度分量。给定 x = a、y = 0、vₓ = 0，要让向心加速度刚好由引力提供，便有 vᵧ = √(μ/a)。这里每圈分成 N 步，h 专指积分时间步长，单位为秒。</p>
  <div class="eq">q′ = F(q) = (vₓ, vᵧ, −μx/r³, −μy/r³)<br>r² = x² + y²，n² = μ/a³，h = 2π/(nN)<br>精确位置 = a(cos nt, sin nt)</div>
  <p class="op-initial"></p>
- <div class="study-grid">${fig('两种积分方法在相同时刻的位置误差','横轴按圈数显示，纵轴取十进对数。零误差放在图底，低于 1 微米的部分不再分辨。点落在当前时间步。')}
+ <div class="study-grid">${fig('两种积分方法在相同时刻的位置误差','横轴按圈数显示，纵轴取十进对数。橙色为中点法，青色为四阶法。低于 1 微米的误差和零误差都放在图底。圆点标记离所选时刻最近的时间步。')}
  <div><h5>二　同样一步，两种走法</h5>
  <p>中点法先用起点斜率试走半步，再用半程斜率走完全程。四阶法在中间再估一次，最后还看一下步末的斜率。每次试走都要把位置和速度一起更新。</p>
  <div class="eq">k₁ = F(q)，k₂ = F(q + hk₁/2)<br>中点法　q⁺ = q + hk₂<br>k₃ = F(q + hk₂/2)，k₄ = F(q + hk₃)<br>四阶法　q⁺ = q + h(k₁+2k₂+2k₃+k₄)/6</div>
@@ -26,7 +26,7 @@
  <p class="op-hand"></p>
  <p>为何中点法叫二阶？精确一步展开为 q + hF + h²F′F/2 + O(h³)，其中 F′ 是状态雅可比矩阵。把 F(q + hF/2) 展开到一阶再乘 h，前面三项正好相同。单步遗漏 O(h³)，在光滑且稳定的有限时段内累计约 1/h 步，整体误差为 O(h²)。经典四阶法匹配到四次项，整体为 O(h⁴)。</p></details>
  <h5>三　用步长减半检验阶数，再用能量做另一项核对</h5>
- <div class="study-grid">${fig('步数加倍，末端位置误差按对数坐标缩小','横轴每格把每圈步数翻倍。蓝色虚线从当前四阶误差出发，按每次缩小 16 倍作参考。金色和青色分别为中点法与四阶法实际结果。')}
+ <div class="study-grid">${fig('步数加倍，末端位置误差按对数坐标缩小','横轴每格把每圈步数翻倍。蓝色虚线从当前四阶误差出发，按每次缩小 16 倍作参考。橙色和青色分别为中点法与四阶法的实际结果。')}
  <div><div class="eq">E(h) = ‖r数值 − r精确‖<br>p ≈ log₂[E(h) / E(h/2)]<br>ε = ‖v‖²/2 − μ/r，ε₀ = −μ/(2a)</div>
  <p class="op-order"></p><p class="op-energy"></p></div></div>
  <div class="op-table"><table><caption>同一终点的误差，用未舍入坐标求差</caption><thead><tr><th>步/圈</th><th>h / s</th><th>中点 / m</th><th>四阶 / m</th></tr></thead><tbody class="op-levels"></tbody></table></div>

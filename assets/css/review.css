@@ -1,0 +1,118 @@
+/* Shared reading styles, including the older interactive diagrams. */
+main {font-variant-numeric:tabular-nums}
+main :is(a,button,input,select,summary,[tabindex]):focus-visible {
+ outline:3px solid #bd6a10;outline-offset:3px
+}
+main :is(a,button,summary,input,select){scroll-margin-block-end:24px}
+main :is(p,figcaption,li){text-wrap:pretty}
+main :is(.topic-title,.chapter-head h2,.study h4){text-wrap:balance}
+.chapter-head{
+ background:linear-gradient(115deg,#103347 45%,#0c414d);
+ border:0;box-shadow:inset 0 1px #ffffff12
+}
+.chapter-head h2{letter-spacing:.015em;line-height:1.4}
+.chapter-head p{color:#e1edf0;max-width:49em}
+.chapter .chapter-links{
+ padding-top:13px;margin-top:16px;border-top:1px solid #ffffff35;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:4px 18px
+}
+.chapter .chapter-links a{color:#ffe1a3;display:flex;align-items:baseline;justify-content:space-between;
+ padding:5px 7px;line-height:1.55;border-radius:5px;gap:4px}
+.chapter .chapter-links a:after{content:"↓";color:#9edcd7;font-weight:500}
+.chapter .chapter-links a:hover,.chapter .chapter-links a:focus-visible{background:#ffffff15;text-decoration:none}
+.topic .eq{color:#113c50;font-size:clamp(17px,1.3vw,20px);line-height:1.72}
+.topic .eq :is(sub,sup){line-height:0}
+.topic>p,.chapter .topic>div>p{max-width:58em}
+.topic>article>h3,.topic .pair h3,.topic .trio h3{line-height:1.55;margin-block:4px 10px}
+.chapter .topic>article:not(.study)>p{max-width:58em}
+.chapter :is(details>summary:hover,.see-also a:hover){text-decoration:underline;text-underline-offset:4px}
+.chapter details[open]>summary{color:#0e5157}
+main .study-metrics strong,.chapter output{font-variant-numeric:tabular-nums}
+#drawer header{background:#103347;color:#f6fbff;margin-bottom:13px;padding-block:11px}
+#drawer header #close{color:#c4eceb}
+#drawer header #close:hover{background:#215467}
+#toc .current>summary{box-shadow:inset 3px 0 #0a7870}
+#toc .sub span{white-space:nowrap}
+#drawer #toc .photo-hit{display:block;width:100%;padding:8px 10px;white-space:normal;text-align:left;font-size:16px;color:#125b64}
+#drawer #toc .photo-hit:hover{background:#e2efec}
+#toc .sub:focus-visible{outline-offset:-2px}
+#toc>p{padding-inline:9px;color:#485c66}
+#drawer #search{font-size:16px}
+#s2 #calc{background:#f2f8f7;padding:10px 14px;border-radius:5px}
+#s2 .bar{margin-block:14px}
+#s2 .pair strong,#s6 #count,#s2 #fuelOut{color:#006960}
+#s2 #dv{font-size:1.2em}
+#s2 :is(#loss,.budget small),#s6 article small{font-size:15px;line-height:1.65;color:#435d6b}
+#s2 article.pair{align-items:center}
+#s2 .pair label,#s6 label{display:flow-root;font-weight:600}
+#s2 :is(#fuelOut,output),#s6 #count{float:right}
+#s6 #cost{margin-block:12px}
+#reference{container-type:inline-size}
+.formula-tools{
+ display:flex;gap:12px;align-items:center;padding:14px 18px;
+ background:#e1efed;border:1px solid #c4dcd8;border-radius:10px
+}
+.formula-tools label{font-weight:bold;color:#12494e}
+#formula-find{flex:1;min-width:0;padding:8px 12px;font:inherit;font-size:16px;
+ color:var(--ink);border:1px solid #9abdb7;border-radius:7px;background:white}
+#formula-count{font-weight:600;font-size:15px;color:#2c545f}
+#formula-reset{padding:6px 12px}
+#formula-reset:disabled{color:#4d656b;background:transparent;border-color:#b3cfcc;cursor:default}
+#formulaIndex{gap:12px 16px}
+#formulaIndex h4{grid-column:1/-1;margin:12px 0 0;color:#123f49;font-size:18px;padding:4px 0;border-bottom:1px solid #b9d4d2}
+@container(min-width:691px){
+ #formulaIndex a.one-formula{grid-column:1/-1}
+ #formulaIndex a.one-formula{grid-template-columns:minmax(10em,1fr) minmax(0,1.5fr);align-items:center}
+ #formulaIndex a.one-formula small{grid-column:1/-1}
+}
+#formulaIndex a{grid-template-columns:minmax(0,1fr);padding:16px 18px;gap:8px}
+#formulaIndex b{display:flex;align-items:baseline;gap:10px;line-height:1.5;font-size:17px}
+#formulaIndex b strong{font:700 16px Cambria,serif;color:#fff;background:#146561;padding:3px 7px;border-radius:4px}
+#formulaIndex span{font-size:clamp(18px,2.2cqw,23px);line-height:1.4;overflow-wrap:anywhere}
+#formulaIndex small{line-height:1.65;font-size:15px;color:#36546a}
+#formulaIndex a:hover{box-shadow:0 3px 10px #123d4710;background:#fbffff}
+#quiz summary{display:flex;align-items:baseline;gap:12px;list-style:none}
+#quiz summary::-webkit-details-marker{display:none}
+#quiz summary span{color:#325967;min-width:8em;font-size:15px}
+#quiz summary:after{margin-left:auto;content:'＋';color:var(--teal)}
+#quiz details[open] summary:after{content:'−'}
+#quiz details[open]{border-color:#8fbfbb}
+#quiz details p{max-width:56em}
+#quiz .check-example{background:#fff6e5;padding:10px 14px;border-left:3px solid #da9742;color:#503a1e}
+#quiz .check-example b{color:#88430c}
+#quiz a{font-weight:600}
+#papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25em),1fr));gap:14px;margin-bottom:24px}
+#papers article{margin:0;min-width:0;line-height:1.7;overflow-wrap:anywhere}
+#papers article h3{font-size:18px;line-height:1.55}
+#papers small{font-size:14px}
+@container(max-width:690px){
+ #formulaIndex{grid-template-columns:1fr}
+ .formula-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px}
+ #formula-find{grid-row:1;grid-column:1/-1;width:100%}
+ .formula-tools label{position:absolute;clip-path:inset(50%);white-space:nowrap}
+ #formulaIndex a{padding:14px}
+}
+@container(max-width:435px){
+ .eng .study-plot{width:100%;margin-inline:0}
+ .eng .study-grid{margin-inline:-6px}
+ .eng .study-grid>div:not(:has(svg)){padding-inline:6px}
+ .eng .study-grid figure{min-width:0}
+}
+@media(max-width:760px){
+ .chapter .chapter-links{gap:3px;margin-top:12px;padding-top:9px}
+ .chapter .chapter-links a{padding:4px 0}
+ .chapter .chapter-head p{margin-bottom:6px}
+ .chapter .topic{margin-bottom:36px}
+ .topic .eq{font-size:17px;padding:9px 11px}
+ .chapter .topic-title{line-height:1.4}
+ #quiz summary{display:block;position:relative;padding-right:22px}
+ #quiz summary span{display:block;margin-bottom:3px;font-size:14px}
+ #quiz summary:after{position:absolute;top:0;right:0}
+ #quiz details{padding:12px 15px}
+ #papers article{font-size:15px}
+}
+@media print{
+ .formula-tools{display:none}
+ .chapter-head,.chapter-head :is(h2,b,p),.chapter .chapter-links a,#formulaIndex b strong{color:var(--ink);background:white}
+ #formulaIndex a,#quiz details,#papers article{break-inside:avoid}
+}

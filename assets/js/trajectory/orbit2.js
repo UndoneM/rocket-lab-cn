@@ -24,10 +24,10 @@
  #orbit2 .orb-dash{color:#4d6779;font-size:14px}
  #orbit2 .orb-sources{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:14px}
  @media(max-width:1140px){#orbit2 .orb-layout{grid-template-columns:1fr}#orbit2 svg{max-height:420px}}
- @media(max-width:500px){#orbit2 article{padding:12px}#orbit2 .orb-read{font-size:11px}#orbit2 .orb-math{font-size:1.02em;padding:8px}#orbit2 details{padding:11px 13px}}
+ @media(max-width:500px){#orbit2 article{padding:12px}#orbit2 .orb-read{font-size:13px}#orbit2 .orb-math{font-size:1.02em;padding:8px}#orbit2 details{padding:11px 13px}}
  </style>
  <p>假设上面级已把卫星送入低圆轨道。想去更高的圆轨道，为什么两次都要沿飞行方向加速，最后的环绕速度反而更低？先拖动时间，再沿着下方的推导找答案。</p>
- <p class="orb-note">接着看 SPHEREx 任务。<a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">NASA 在宣布猎鹰 9 号一级落地时 ↗</a>，同时报告了二级发动机关机，预计约半小时后才释放望远镜。这段时间里，两者仍携手绕地球飞行。下面换一组示例轨道，把一次自由滑行拆开观察。</p>
+ <p class="orb-note">接着看 SPHEREx 任务。<a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">NASA 的同一篇通报 ↗</a>记录了一级落地和二级首次关机。按<a href="#mission-flight">任务计划</a>，两者相隔 22 秒，二级随后滑行 31 分 12 秒才再次点火。仅凭这段时长不能确定轨道形状。下图另设两条圆轨道，演示理想的霍曼升轨。</p>
  <article>
  <h3>霍曼转移　·　从一个圆到另一个圆</h3>
  <div class="orb-layout">
@@ -55,8 +55,8 @@
  <path id="orb-vt" stroke="#58ffe0" stroke-width="3"/>
  <circle id="orb-a" r="5" fill="#ffcb69"/>
  <circle cx="-168" r="5" fill="#ffcb69"/>
- <g font-size="15" fill="#ffdb98" text-anchor="middle">
- <text x="-168" y="26">B</text><text id="orb-a-label" y="26">A</text>
+ <g font-size="16" fill="#ffdb98" text-anchor="middle" stroke="#102c40" stroke-width="3" paint-order="stroke">
+ <text x="-185" y="6">B</text><text id="orb-a-label" y="6">A</text>
  </g>
  <path id="orb-v" stroke="white" stroke-width="2.2" marker-end="url(#orb-arrow)"/>
  <circle id="orb-dot" r="5.5" fill="white" stroke="#123a50" stroke-width="1.5"/>
@@ -82,12 +82,12 @@
  <div class="orb-btns"><button type="button" data-high="1200">升至 1,200 km</button><button type="button" data-high="20200">升至 20,200 km</button></div>
  <div id="orb-result"></div>
  <p class="orb-note" id="orb-why"></p>
- <div class="orb-dash">采用共面圆轨道、瞬时切向加速与球形地球。比例随目标高度变化。忽略阻力、地球扁率、第三体摄动和有限推力损失。</div>
+ <div class="orb-dash">两条圆轨道共面、同向，且目标轨道更高。取球形地球，假设两次加速都沿切向瞬时完成。距离比例随目标高度变化，速度箭头单独定标。忽略阻力、地球扁率、第三体摄动和有限推力损失。</div>
  </div></div>
  <details open><summary>用当前参数手算两次速度增量</summary><div id="orb-manual"></div></details>
  </article>
  <h3 style="margin-top:24px">从牛顿第二定律推到屏幕上的运动</h3>
- <p>把地心作为近似惯性系的原点。设地球平均半径 R ≈ 6,371 km，地球引力参数 μ ≈ 398,600 km³/s²。下式中的 r 是<strong>地心距离</strong>，量纲为 km。时间单位是秒。点号表示对时间求导。</p>
+ <p>把地心作为近似惯性系的原点。设地球平均半径 R ≈ 6,371 km，地球引力参数 μ ≈ 398,600 km³/s²。下式中的 r 是<strong>地心距离</strong>，单位为 km。时间单位是秒。点号表示对时间求导。</p>
  <details open><summary>01　引力指向地心，为什么能把三维问题化为二维？</summary>
  <p>在发动机关机的滑行段，只保留地球引力。把牛顿第二定律两边除以航天器质量，得到加速度。再对单位质量的角动量求导。</p>
  <div class="orb-math"><strong>a</strong> = −μ <strong>r</strong> / r³<br><strong>h</strong> = <strong>r</strong> × <strong>v</strong><br>d<strong>h</strong> / dt = <strong>v</strong> × <strong>v</strong> + <strong>r</strong> × (−μ <strong>r</strong> / r³) = 0</div>
@@ -109,12 +109,12 @@
  <div class="orb-math">d(v²/2)/dt = −μṙ/r²<br>ε = v²/2 − μ/r = 常量</div>
  <p>在椭圆近地点，径向速度为零，因此 vₚ = h/rₚ。用 h² = μa(1 − e²) 和 rₚ = a(1 − e) 消去 h 与 rₚ。</p>
  <div class="orb-math">ε = μ(1 + e) / [2a(1 − e)] − μ / [a(1 − e)]<br>　= −μ/(2a)<br><strong>v² = μ(2/r − 1/a)</strong></div>
- <p>这就是活力公式。圆轨道取 a = r，得到 v = √(μ/r)。当 ε = 0 时刚好达到逃逸条件，v = √(2μ/r)。同一高度上，逃逸速率是圆轨道速率的 √2 倍。速率给出了大小，但速度方向仍要结合轨道几何求解。</p>
+ <p>这就是活力公式。圆轨道取 a = r，得到 v = √(μ/r)。当 ε = 0 时达到二体模型的逃逸能量门槛，v = √(2μ/r)。轨迹还须避开地球表面。同一高度上，逃逸速率是圆轨道速率的 √2 倍。速率给出了大小，但速度方向仍要结合轨道几何求解。</p>
  </details>
  <details><summary>04　周期与转移时间怎样从扫过的面积得到？</summary>
  <p>椭圆的半短轴 b = a√(1 − e²)，总面积为 πab。除以恒定的面积速度 h/2，再将 h² = μa(1 − e²) 代入。</p>
  <div class="orb-math">T = 2πab / h = 2π√(a³/μ)<br>T² / a³ = 4π²/μ</div>
- <p>半长轴相同的椭圆有相同周期。两条共面的圆轨道若用一条同时相切的椭圆连接，近地点就是 A，远地点就是 B。对称轴平分面积，所以这段霍曼转移用时 T/2 = π√(a³/μ)。</p>
+ <p>半长轴相同的椭圆有相同周期。本例从低圆轨道升到高圆轨道。转移椭圆与两圆相切，近地点为 A，远地点为 B。对称轴平分面积，所以这段霍曼转移用时 T/2 = π√(a³/μ)。</p>
  </details>
  <details><summary>05　动画为什么不按匀角速度画？</summary>
  <p>从椭圆中心量起，先在半径 a 的辅助圆上取角度 E，称为偏近点角。把圆的纵坐标按 b/a 压缩，再将坐标原点移到焦点，位置变为 x = a(cos E − e)、y = b sin E。</p>
@@ -142,24 +142,26 @@
    data={a,e,b,k,t}
    $('start-alt').value=low+' km'
    $('end-alt').value=high+' km'
+   $('low').setAttribute('aria-valuetext',$('start-alt').value)
+   $('high').setAttribute('aria-valuetext',$('end-alt').value)
    attr('inner',{r:r1*k})
    attr('globe',{r:R*k})
    attr('ref',{rx:a*k,ry:b*k,cx:-a*e*k})
    attr('arc',{d:`M${r1*k} 0 A${a*k} ${b*k} 0 0 0 -168 0`})
    attr('a',{cx:r1*k})
-   attr('a-label',{x:r1*k})
+   attr('a-label',{x:r1*k+17})
    $('result').innerHTML=[
     ['A 点 · 抬高远地点','+'+fmt(d1)+' km/s'],
     ['自由滑行',(t/60).toFixed(1)+' 分钟'],
     ['B 点 · 抬高近地点','+'+fmt(d2)+' km/s'],
     ['合计 Δv',fmt(d1+d2)+' km/s']
    ].map(([key,val])=>`<div class="orb-row"><span>${key}</span><b>${val}</b></div>`).join('')
-   $('why').textContent=`初始圆轨道速率为 ${fmt(v1)} km/s。第一次加速后，卫星爬高，动能转为势能。到 B 点时速率只剩 ${fmt(vb)} km/s，仍比当地圆轨道所需的 ${fmt(v2)} km/s 慢，所以还要再加速。`
+   $('why').textContent=`初始圆轨道速率为 ${fmt(v1)} km/s。第一次加速后，卫星爬高，部分动能转为势能。到 B 点时速率只剩 ${fmt(vb)} km/s，仍比当地圆轨道所需的 ${fmt(v2)} km/s 慢，所以还要再加速。`
    $('manual').innerHTML=`<p>先把离地高度换成地心距离，取两端半径的平均值作为转移椭圆的半长轴。</p>
    <div class="orb-math">r₁ = 6371 + ${low} = ${r1} km<br>r₂ = 6371 + ${high} = ${r2} km<br>a = (r₁ + r₂)/2 = ${a} km<br>e = (r₂ − r₁)/(r₂ + r₁) ≈ ${e.toFixed(4)}</div>
    <p>在 A 点比较椭圆与内圆的速率，在 B 点比较外圆与椭圆的速率。每处两条轨道相切，可直接对同向速度作差。</p>
    <div class="orb-math">Δv₁ = √[μ(2/r₁ − 1/a)] − √(μ/r₁)<br>≈ ${va.toFixed(5)} − ${v1.toFixed(5)} ≈ ${fmt(d1)} km/s<br>Δv₂ = √(μ/r₂) − √[μ(2/r₂ − 1/a)]<br>≈ ${v2.toFixed(5)} − ${vb.toFixed(5)} ≈ ${fmt(d2)} km/s</div>
-   <p>这里只计算两个轨道之间的增速预算，不包含从地面入轨所需的速度增量。读数分别四舍五入。</p>`
+   <p>两次点火都使速度增加，合计 Δv 是推进系统要提供的速度增量。末圆轨道速率减去初圆轨道速率却得到 ${fmt(v2-v1)} km/s。差别来自滑行时引力做负功，卫星用动能换取了高度。这里未计入从地面入轨的消耗，读数分别四舍五入。</p>`
    draw()
  }
  function draw(){
@@ -183,6 +185,7 @@
    $('alt').textContent=Math.round(r-R)
    $('speed').textContent=fmt(Math.hypot(vx,vy))
    $('percent').value=(100*f).toFixed(1)+'%'
+   $('t').setAttribute('aria-valuetext',$('percent').value+'，已滑行 '+$('clock').textContent+' 分钟')
    root.dispatchEvent(new Event('orbitread'))
  }
  function stop(){

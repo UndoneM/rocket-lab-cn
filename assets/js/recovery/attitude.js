@@ -19,8 +19,9 @@
  <p class="att-check"></p>
  <div class="study-grid"><figure>${HandbookStudy.plot('固定星场在初始和当前探测器上的位置对比',244)}
  <figcaption>左图为起始帧，右图随上方转动进度变化。星场固定，黄色是初始视轴上的星。图中取宽视场便于观察，未模拟真实焦距、畸变或镜像。</figcaption></figure>
- <div><h5>把旋转矩阵用到探测器上</h5><p>令星光来向的反向单位向量为 dᴵ，即从望远镜指向星。在机体系中 dᴮ = Rᵀdᴵ。前方为 X，探测器横向为 Y、纵向为 Z。把光线投到距投影中心 f 的前置投影平面，由相似三角形得到</p>
+ <div><h5>把旋转矩阵用到探测器上</h5><p>用 dᴵ 表示从望远镜指向恒星的方向。取当前进度对应的矩阵 R，机体系中的方向为 dᴮ = Rᵀdᴵ。前方为 X，探测器横向为 Y、纵向为 Z。把光线投到距投影中心 f 的前置投影平面，由相似三角形得到</p>
  <div class="eq">u/f = dᵧ/dₓ　　v/f = d𝓏/dₓ　　dₓ &gt; 0</div>
+ <p>只有 |u/f| 和 |v/f| 都小于 0.625 时，才把星点画进视场。方向向量的长度在比值中抵消。</p>
  <p class="att-sky"></p><button class="att-roll" type="button">播放纯滚转对照</button></div></div>
  <div class="study-note"><b>反例　转序和奇异性</b>　点“顺序对照”，再交换乘法顺序。先绕 Y 再绕 Z，视轴落在 −Z。先绕 Z 再绕 Y，它停在 +Y。恢复默认乘法后，比较“奇异 A”和“奇异 B”。俯仰达 90° 时只剩 ψ−φ 有效，两套角度给出同一矩阵。此时欧拉角速率映射的行列式 cos θ 为零，机械结构仍能自由转动。</div>
  <h5>二　把三次旋转压成一根轴，再算还差多少</h5>
@@ -47,16 +48,18 @@
   const len=hypot(...target.slice(1)),a=2*atan2(len,target[0]),n=len<1e-10?basis[0]:scale(target.slice(1),1/len)
   const now=axis(n,a*p/100),err=mul(conj(now),target),cols=basis.map(v=>rot(target,v))
   const sight=rot(err,basis[0]),delta=2*atan2(hypot(...err.slice(1)),abs(err[0]))
-  readouts([['目标等效转角',f(a/r,1)+'°'],['剩余姿态误差',f(delta/r,1)+'°'],['剩余视轴夹角',f(atan2(hypot(sight[1],sight[2]),sight[0])/r,1)+'°'],['速率映射 |cos θ|',f(abs(cos(y*r)),3)]])
-  say('att-status',(reverse?'当前按 Rx Ry Rz 相乘，先绕固定 Z 轴。':'当前按 Rz Ry Rx 相乘，先绕固定 X 轴。')+(abs(y)===90?'已到欧拉角奇异位置。':'')+'矩阵列出最终方向，图中机体显示当前进度。任务演示取绕机体 Y 轴的等角速度示意，播放时长不代表真实运动时间。')
+  readouts([['目标等效转角',f(a/r,1)+'°'],['剩余姿态误差',f(delta/r,1)+'°'],['剩余视轴夹角',f(atan2(hypot(sight[1],sight[2]),sight[0])/r,1)+'°'],['目标 |cos θ|',f(abs(cos(y*r)),3)]])
+  say('att-status',(reverse?'目标按 Rx Ry Rz 相乘，先绕固定 Z 轴。':'目标按 Rz Ry Rx 相乘，先绕固定 X 轴。')+(abs(y)===90?'目标姿态的欧拉角表示有奇异性。':'')+'表中列出最终方向。动画沿等效轴一次转到目标。任务演示取绕机体 Y 轴匀速转动，播放时长不代表真实运动时间。')
   q('tbody').innerHTML=seq(3,i=>'<tr><td>'+'XYZ'[i]+'</td>'+cols.map(v=>'<td>'+f(v[i],4)+'</td>').join('')+'</tr>').join('')
   say('att-check','验算　第一列长度 '+f(hypot(...cols[0]),6)+'，前两列内积 '+f(cols[0].reduce((s,v,j)=>s+v*cols[1][j],0),6)+'。')
   say('att-quat','目标 q = '+vals(target)+'。'+(len<1e-10?'零转角，轴任意。':'等效轴 n = '+vals(n)+'。')+'当前 qₑ = '+vals(err)+'。绕同一根轴还要转 '+f(delta/r,2)+'°。')
   const stars=[[0,0],[.28,0],[.41,.26],[-.19,.32],[-.42,-.22],[-.1,-.44],[.08,.19]]
   const look=v=>rot(conj(now),[1,...v])
+  const forward=x=>x>1e-8
+  const visible=([x,y,z])=>forward(x)&&Math.max(abs(y),abs(z))<.625*x
   const paint=(cx,initial)=>{
    const pt=([x,y,z])=>[cx+139*y/x,122-139*z/x]
-   const seen=stars.map(v=>initial?[1,...v]:look(v)).map(v=>v[0]>0&&Math.max(Math.abs(v[1]),Math.abs(v[2]))<.625*v[0]?pt(v):null)
+   const seen=stars.map(v=>initial?[1,...v]:look(v)).map(v=>visible(v)?pt(v):null)
    return `<rect x="${cx-94}" y="28" width="188" height="188" rx="8" fill="#0d2e40"/>`+
     L(cx,20,initial?'初始星场':'当前视场 '+p+'%')+line(cx-90,122,cx+90,122,'#446072')+line(cx,32,cx,212,'#446072')+
     (seen[0]&&seen[1]?line(...seen[0],...seen[1],'#d6a644',1.4):'')+
@@ -64,8 +67,8 @@
     L(cx,237,'画面内 '+seen.filter(Boolean).length+' / 7 颗')
   }
   sky.innerHTML=paint(112,true)+paint(328,false)
-  const [dx,dy,dz]=look(stars[0])
-  say('att-sky',(dx>1e-8?'黄色星投影 ('+f(dy/dx,3)+', '+f(dz/dx,3)+')。':'黄色星不在前半球。')+'纯滚转 90° 后，青色星从 (0.28, 0) 变到 (0, −0.28)，中心星留在原位。')
+  const yellow=look(stars[0]),[dx,dy,dz]=yellow
+  say('att-sky',(forward(dx)?'黄色星投影 ('+f(dy/dx,3)+', '+f(dz/dx,3)+')，'+(visible(yellow)?'在视场内。':'已超出视场。'):'黄色星无法投到前方平面。')+'纯滚转 90° 后，青色星从 (0.28, 0) 变到 (0, −0.28)，中心星留在原位。')
   const A=view*r,B=-.68
   const proj=([X,Y,Z])=>[220+X*cos(A)+Y*sin(A),182+sin(B)*(Y*cos(A)-X*sin(A))-Z*cos(B),cos(B)*(Y*cos(A)-X*sin(A))+Z*sin(B)]
   const point=v=>proj(rot(now,v)),xy=v=>v.slice(0,2)

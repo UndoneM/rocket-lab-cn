@@ -5,8 +5,8 @@ const items=[
  ['ship','星舰细节','Starship Block 3','为什么两面颜色不同？','转动箭体，找出深色的隔热瓦和露出金属外观的一面。飞船再入时以较大的迎角飞行，迎风一面要承受更强的气动加热。','仰视看到的是超重型助推器底部。放大整箭上半段，观察前后襟翼与热防护表面的交界。此模型体现作者对构型的理解。','ss','看星舰演化'],
  ['falcon9-launch','猎鹰 9 号','Falcon 9','为什么整流罩比箭身粗？','卫星展开后可以很宽，发射时却要折起来。整流罩像一个比箭体宽的行李箱，箱内除了装得下卫星，还要留出振动和分离所需的间隙。','从整流罩往下找级间段，再和一级单独展示的模型对照，看看哪些东西会一起回来。','f9','看箭体分解'],
  ['falcon9-stage1','猎鹰一级','Falcon 9 · Stage 1','九个喷管怎么排？','切到仰视，找中心的一台和外围的一圈。把九支手电筒绑成一束，每支都沿轴向照射。若外围一支突然熄灭，总亮度会降低，光束中心也会移开。推力同样有大小和作用线。','回到侧面，看看栅格舵和着陆腿相距多远。前者借助气流转动箭体，后者在接地时把力传回结构。','design','看支腿受力'],
- ['falcon9-stage2','猎鹰二级','Falcon 9 · Stage 2','为什么这里只有一台发动机？','一级已经带走了大部分空结构。二级要推动的质量更小，主要在稀薄大气和真空里工作，可以把尾部空间留给一只更大的真空喷管。','和一级切换对照。模型会自动适应窗口大小，屏幕上的直径不能直接当成实际尺寸。','atlas','对照两种梅林'],
- ['falcon-heavy-launch','重型猎鹰','Falcon Heavy','三根并排，推力怎么传？','看两侧助推器与中间芯级相邻的位置。侧边的推力必须经连接结构传给中间的箭体，分离时还要让两枚助推器安全离开。','从底部看三组发动机。想象把两侧拿走，连接点受力、箭体振动和质量分布都会改变。','design','看载荷路径'],
+ ['falcon9-stage2','猎鹰二级','Falcon 9 · Stage 2','为什么这里只有一台发动机？','分级后，二级无需再加速一级的结构和剩余推进剂。猎鹰 9 号用一台真空梅林满足二级推力需求，尾部空间可容纳大膨胀比喷管。其他上面级也可能选用多台发动机。','和一级切换对照。模型会自动适应窗口大小，屏幕上的直径不能直接当成实际尺寸。','atlas','对照两种梅林'],
+ ['falcon-heavy-launch','重型猎鹰','Falcon Heavy','三根并排，推力怎么传？','看两侧助推器与中间芯级相邻的位置。竖直上升时，侧助推器的推力先要克服自身重力、阻力并加速自身。连接结构把余下的推力传给芯级。分离时还要让两枚助推器安全离开。','从底部看三组发动机。想象把两侧拿走，连接点受力、箭体振动和质量分布都会改变。','design','看载荷路径'],
  ['dragon-crew','载人龙飞船','Crew Dragon','返回时带走哪一半？','上部是乘员舱，下面的筒段是非加压货舱。两者在轨时一起飞行。返回前丢弃下部，乘员舱底部的隔热盾才会直接面向来流。','找找筒段表面的太阳能电池。分离后飞船还需要电，这就要求乘员舱能够独立供电。','systems','看系统接口'],
  ['lc-39a-starship','发射场','LC-39A · Starship','地面系统也要随箭升级','先从上方观察塔和发射台的相对位置，再转到侧面。塔架靠近箭体，方便连接管线和设备，也意味着两者的相对摆动必须留有余量。','把模型当作空间关系示意。场区会随施工变化，画面不代表某一天的实景。','systems','认识地面级'],
  ['starlink-v2mini','星链卫星','Starlink V2 Mini','太阳翼为什么要折叠？','发射时，一摞扁平的卫星能共用整流罩空间。入轨后太阳翼展开，受光面积增加，转动惯量也随之变化。','从正面再转到侧面，同一块板看起来忽宽忽窄。太阳光方向与板面法线的夹角会改变有效受光面积。','orbits','看卫星轨道']
@@ -30,7 +30,7 @@ host.innerHTML=`<h3 class="topic-title">SpaceX 三维展厅</h3>
  <p>金线是剖切面与模型表面的交线。轮廓图按截面范围自动缩放，百分比按模型整体包围盒计算。</p>
  <small>此处只显示原模型已有的几何。空白或断线可能来自简化外壳，不代表实物中空，也不能据此测量壁厚。</small>
  </div><h3></h3><p></p><div class="g-try"></div><a id="g-more"></a></article></div>
-<div class="g-foot"><span>选择旋转或平移后，用左键或单指拖动。Shift + 左键可临时平移，滚轮或双指缩放。</span><span id="g-credit"></span></div>
+<div class="g-foot"><span>左键或单指按所选方式拖动。按住 Shift 再用左键拖动可平移，滚轮或双指可缩放。</span><span id="g-credit"></span></div>
 <details><summary>模型来源、许可与显示说明</summary><p>这是第三方创作者依据公开外观制作的模型。每件展品独立缩放，不能跨图量尺寸。外壳下的管线走向、材料、版本细节以公开技术资料为准。</p><p>猛禽 3 由 VoitAa 创作，使用 <a href="https://github.com/AI-Mercenary/Raptor-3_SpaceX">AI-Mercenary 的压缩几何数据</a>，本站重新配色。星舰 Block 3 由 Clarence365 创作，文件来自 <a href="https://github.com/haskaomni/blueprint">Blueprint</a>。其余八件来自 <a href="https://www.spaceradar.ai/assets/">Space Radar</a>。全部模型按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名展示，做了离线封装、取景、布光和实时剖切处理。<a href="models/CREDITS.md">完整署名与原始链接</a></p></details>`
 const q=s=>host.querySelector(s),stage=q('#g-stage'),note=q('.g-notice'),tools=[...host.querySelectorAll('.g-tools button')],tabs=[...host.querySelectorAll('.g-tabs button')]
 const modes=[...host.querySelectorAll('.g-modes button')]
@@ -60,6 +60,8 @@ function setup(){
  ctrl=new R3.OrbitControls(camera,renderer.domElement)
  mode(panMode)
  const canvas=renderer.domElement
+ canvas.setAttribute('role','img')
+ canvas.setAttribute('aria-labelledby','g-no')
  // OrbitControls inverts the chosen mouse action when a modifier is held.
  canvas.addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch')return

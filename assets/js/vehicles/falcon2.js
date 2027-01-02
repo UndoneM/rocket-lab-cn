@@ -4,19 +4,20 @@
   const versions = [
     ['2010','v1.0','最初的九宫格','一级用九台 Merlin 1C，排成三行三列。切换到下一代，看左下角的尾视图。发动机数量相同，外围八台的位置却变了。早期任务常搭载货运龙飞船，图中画出飞船与后方的非加压舱。'],
     ['2013','v1.1','九台发动机换了一副骨架','2013 年 9 月的 CASSIOPE 任务使用升级版。Merlin 1D 装进新的 Octaweb 推力结构，八台环绕中心一台。每台发动机都有相对独立的安装空间，结构更短、更轻。图示为早期卫星任务，后来的 v1.1 还试验了着陆腿。'],
-    ['2015','Full Thrust','分级后，一级也有了目的地','全推力型在 2015 年 12 月实现一级陆地着陆。留意一级两端的变化：上端的栅格舵调整姿态，下端的支腿承担触地载荷。这些回收装置经过多次任务逐步验证，不能仅凭有无支腿判断版本。'],
+    ['2015','Full Thrust','分级后，一级也有了目的地','全推力型在 2015 年 12 月实现一级陆地着陆。留意一级两端的变化。上端的栅格舵调整姿态，下端的支腿承担触地载荷。这些回收装置经过多次任务逐步验证，不能仅凭有无支腿判断版本。'],
     ['2018','Block 5','从回收一枚到反复使用','Block 5 属于全推力系列。两级发动机性能提升，航电和推力结构也有改动。热防护的改进直接关系到一级回收后的检查与整修。箭体上最醒目的是黑色级间段，许多与寿命有关的变化从外面看不到。']
   ]
   const parts = [
-    ['载荷端','标准整流罩包住卫星，保护它穿越稠密大气。卫星的惯性载荷经适配器传给二级。两半罩壳分离后，卫星仍连接着二级，要到目标轨道才能释放。','注意罩壳和卫星的连接位置。抛罩与释放卫星是两件事。'],
+    ['载荷端','标准整流罩包住卫星，保护它穿越稠密大气。卫星的惯性载荷经适配器传给二级。两半罩壳分离后，卫星仍连接着二级，要到任务规定的分离条件满足时才释放。有些卫星还要靠自身推进系统从分离轨道转入工作轨道。','注意罩壳和卫星的连接位置。抛罩与释放卫星是两件事。'],
     ['二级','较短的二级贮箱沿用了一级的许多材料和制造工艺。单台真空梅林配大膨胀比喷管，在背压很低的高空继续做功。飞行中段可关机滑行，随后再次点火。','发动机不工作时，二级可用冷氮气喷口调姿。留意分解图中露出的钟形喷管。'],
-    ['级间段','二级的大喷管藏在一级顶部的筒壳里。按现行用户手册，这个筒壳由碳纤维面板夹着铝蜂窝芯。面板相隔越远，同样曲率下两面的拉压应变差越大，这正是夹层结构提高抗弯刚度的关键。','真正分级时，上缘的锁扣释放，推杆把两级推开。级间段仍留在一级上。'],
-    ['一级贮箱','液氧与煤油分开贮存。蓝色表示液氧，金色表示 RP-1 煤油。现行构型的液氧箱主要靠壳体承载，煤油箱还有纵向加强件。箱壁同时承受内压、轴向载荷和弯曲。','把一只薄壁罐竖着压和侧着捏，感受它对载荷方向和局部凹陷有多敏感。'],
-    ['推力结构','发动机把反作用力传给安装点，推力结构再把九处集中力传入筒体。尾视图中，中心机对称轴穿过箭体中心，外围机的推力线有横向偏距。','若一台外围发动机的推力发生变化，除了总推力变化，还会产生绕质心的力矩。'],
+    ['级间段','二级的大喷管藏在一级顶部的筒壳里。按 2025 年版用户手册，这个筒壳由碳纤维复合材料面板夹着铝蜂窝芯。弯曲时，两侧面板分别受拉和受压，蜂窝芯在两者之间传递剪力。面板间距加大后，同样的拉压力能形成更大的抗弯力矩。','一级发动机关机后，高压氦气驱动机构释放三处锁扣，四个气动推杆把两级推开。级间段仍留在一级上。'],
+    ['一级贮箱','蓝色为液氧，金色为 RP-1 煤油。一级两箱共用中间封头，液氧沿双壁输送管穿过煤油箱送到发动机。液氧箱主要靠壳体承载，煤油箱还有纵向加强件。箱壁同时承受内压、轴向载荷和弯曲。','把一只薄壁罐竖着压和侧着捏，感受它对载荷方向和局部凹陷有多敏感。'],
+    ['推力结构','发动机把反作用力传给安装点，推力结构再把九处集中力传入筒体。尾视图中，发动机不摆动时，中心机的推力线沿箭体轴线，外围机的推力线则与轴线相隔一定距离。','若一台外围发动机的推力发生变化，除了总推力变化，还会产生绕质心的力矩。'],
     ['回收机构','栅格舵位于一级上端，距离质心较远。气流经过偏转的舵面产生横向力，通过力臂改变箭体姿态。接地前发动机减速，四条腿展开形成支撑面。','假设接地质量相同，剩余竖直速度减半，支腿要吸收的竖直动能就只剩四分之一。']
   ]
   root.innerHTML = `
   <style>
+  #falcon2{container-type:inline-size}
   #falcon2 .f9row{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
   #falcon2 button{font-size:14px;padding:7px 11px}
   #falcon2 [aria-pressed=true]{background:#006e68;color:white}
@@ -37,12 +38,13 @@
   #falcon2 .f9clock{margin-top:22px}
   #falcon2 .f9clock svg{display:block;width:100%;border-radius:10px;background:#0b2539}
   #falcon2 .f9clock .f9clockRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  #falcon2 .f9clock .f9demo p{margin:8px 0 12px}
   #falcon2 .f9clock .f9dial{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   #falcon2 .f9clock output{color:#006e68;font:bold 20px monospace}
-  @media(max-width:620px){#falcon2 .f9clock .f9clockRow{grid-template-columns:minmax(0,1fr);gap:4px}}
+  @container(max-width:620px){#falcon2 .f9clock .f9clockRow{grid-template-columns:minmax(0,1fr);gap:4px}}
   #falcon2 .f9note{padding:12px 14px;background:#ebf7f5;border-left:3px solid #007c75}
   #falcon2 article{padding:16px}
-  @media(max-width:780px){#falcon2 .f9grid{grid-template-columns:minmax(0,1fr);gap:10px}#falcon2 .f9versions button{flex-basis:40%}#falcon2 .f9board svg{max-height:420px}}
+  @container(max-width:730px){#falcon2 .f9grid{grid-template-columns:minmax(0,1fr);gap:10px}#falcon2 .f9versions button{flex-basis:40%}#falcon2 .f9board svg{max-height:470px}}
   @media(prefers-reduced-motion:reduce){#falcon2 .f9slide{transition:none}}
   </style>
   <p>先从尾部看九台发动机怎么排，再把整箭拆开，看二级喷管藏在哪里。切换年代，比较同一个部件在不同任务中的作用。</p>
@@ -66,12 +68,12 @@
   <div class="f9row"><a href="https://www.spacex.com/launches/twilight" target="_blank" rel="noopener">SpaceX · Twilight 时间表 ↗</a><a href="https://www.spacex.com/launches/starship-flight-16/" target="_blank" rel="noopener">SpaceX · 第 16 飞时间表 ↗</a></div>
   </article>
   <details><summary>资料核对 · 版本与图示的边界</summary>
-  <p>四个年份代表四个演进节点。为便于比较，图中各版本选取代表性载荷和回收配置，剖面统一采用功能分区。分解图将推力结构移开以展示安装关系，实际飞行时它随一级返回。部件说明中的材料与分离机构以 2025 年版手册为准。</p>
+  <p>四个年份代表四个演进节点。为便于比较，图中各版本选取代表性载荷和回收配置，剖面统一采用功能分区。分解图将推力结构移开以展示安装关系。飞行分级时，它留在一级上。贮箱颜色只表示介质分区，未画出共底和输送管的真实几何。部件说明中的材料与分离机构以 2025 年版手册为准。</p>
   <div class="f9row">
   <a href="https://www.nasa.gov/blogs/spacex/2014/04/18/meet-the-octaweb/">NASA · 九机布局 ↗</a>
   <a href="https://www.nasa.gov/wp-content/uploads/2018/07/spacexcrs-3_presskit_042014.pdf#page=15">CRS-3 · 1C 与 1D ↗</a>
   <a href="https://science.nasa.gov/image-article/apod-2015-december-28-falcon-9-first-stage-landing/">NASA · 首次陆地着陆 ↗</a>
-  <a href="https://www.spacex.com/media/falcon-users-guide-2025-03-14.pdf#page=17">SpaceX · 用户手册 §2 ↗</a>
+  <a href="https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19">SpaceX · 用户手册 §2 ↗</a>
   </div></details>`
   const all = s=>[...root.querySelectorAll(s)], el=s=>root.querySelector(s)
   let version=3, current=2, open=true
@@ -123,7 +125,7 @@
     <text x="57" y="454" text-anchor="middle" font-size="13" fill="#b4dfdf">${v?'八围一':'九宫格'} · 尾视</text>
     ${shown.map(([t],i)=>{
       const y=[114+h,170+h,215+h,276+h,414,377][i],dx=i===5?176:169
-      return `<g class="f9label f9slide ${['f9nose','f9upper','','','f9base',''][i]}"><path d="M${dx} ${y}h34" stroke="#6da9ba"/><circle cx="${dx}" cy="${y}" r="3"/><rect x="204" y="${y-17}" width="106" height="34" fill="transparent"/><text x="211" y="${y+5}">${t}</text></g>`
+      return `<g aria-label="${t}" class="f9label f9slide ${['f9nose','f9upper','','','f9base',''][i]}"><path d="M${dx} ${y}h34" stroke="#6da9ba"/><circle cx="${dx}" cy="${y}" r="3"/><rect x="204" y="${y-17}" width="106" height="34" fill="transparent"/><text x="211" y="${y+5}">${t}</text></g>`
     }).join('')}
     <g font-size="13" fill="#adc9d7"><text x="10" y="24">F9 / ${versions[v][0]}</text><text x="10" y="48" fill="#79d9fe">● 液氧</text><text x="10" y="69" fill="#ffca77">● 煤油</text></g>`
     all('.f9label').forEach((g,i)=>{

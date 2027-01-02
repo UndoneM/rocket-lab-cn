@@ -12,7 +12,7 @@ window.HandbookStudy=(()=>{
  function chart(xs,ys,xName,yName,xf=String,yf=String){
   const X=x=>53+354*(x-xs[0])/(xs.at(-1)-xs[0]),Y=y=>228-188*(y-ys[0])/(ys.at(-1)-ys[0])
   const axes=label(16,23,yName,'start')+label(230,278,xName)
-   +xs.map(x=>line(X(x),40,X(x),228)+label(X(x),250,xf(x))).join('')
+   +xs.map(x=>line(X(x),40,X(x),228)+label(X(x),254,xf(x))).join('')
    +ys.map(y=>line(53,Y(y),407,Y(y),y===0?'#92a8b3':grid)+label(45,Y(y)+5,yf(y),'end')).join('')
   const curve=(fn,c,w,d,a=xs[0],b=xs.at(-1),n=240)=>path(seq(n+1,i=>{const x=a+(b-a)*i/n;return [X(x),Y(fn(x))]}),c,w,d)
   return {X,Y,axes,curve}

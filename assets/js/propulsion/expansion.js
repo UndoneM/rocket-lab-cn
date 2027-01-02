@@ -12,7 +12,7 @@
  <div class="scroll-table flow-states"><table><caption>当前截面的等熵候选状态</caption><thead><tr><th>分支</th><th>M</th><th>密度<br>kg/m³</th><th>温度<br>K</th><th>静压<br>kPa</th><th>流速<br>m/s</th></tr></thead><tbody></tbody></table></div>
  <p class="study-note"></p>
  <details open><summary>从总焓守恒推到质量通量的峰值</summary>
- <p>考虑稳态、绝热、无轴功、无激波的准一维流动。取总状态为气体等熵减速至静止时的状态。由 cₚT₀ = cₚT + v²/2、v = M√(γRT) 和 cₚ = γR/(γ−1)，定义 D = 1 + (γ−1)M²/2，便有</p>
+ <p>考虑稳态、绝热、无黏、无轴功、无激波的准一维流动。取总状态为气体等熵减速至静止时的状态。由 cₚT₀ = cₚT + v²/2、v = M√(γRT) 和 cₚ = γR/(γ−1)，定义 D = 1 + (γ−1)M²/2，便有</p>
  <div class="eq">T/T₀ = 1/D，p/p₀ = D<sup>−γ/(γ−1)</sup><br>G = ṁ/A = ρv = p₀ √[γ/(RT₀)] · M D<sup>−(γ+1)/[2(γ−1)]</sup></div>
  <p>把 p/(RT) 代入密度便可得到第二行。压强除以速度的量纲是 kg/(m²·s)。固定总压、总温和气体性质，对 G 取对数再求导，常数消去。</p>
  <div class="eq"><math aria-label="质量通量的对数导数"><mfrac><mrow><mi>d</mi><mi>ln</mi><mi>G</mi></mrow><mrow><mi>d</mi><mi>M</mi></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>M</mi></mfrac><mo>−</mo><mfrac><mrow><mo>(</mo><mi>γ</mi><mo>+</mo><mn>1</mn><mo>)</mo><mi>M</mi></mrow><mrow><mn>2</mn><mi>D</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>M</mi><mn>2</mn></msup></mrow><mrow><mi>M</mi><mi>D</mi></mrow></mfrac></math></div>
@@ -22,9 +22,9 @@
  <p>对于 A/A* &gt; 1，图上两支各自单调。本页在 [0,1] 和 [1,5] 上分别二分求交。两个解是同一面积比的两种可能，实际流场还要满足上下游边界和沿程连续性。喉前常沿亚声速支加速，若能平滑跨声速，喉后便沿超声速支继续加速。未壅塞时，A* 是由质量流量定义的参考面积，可以小于实际最窄截面。</p>
  <p>在 M = 1 处，ln G 的一阶导数为零，二阶导数为 −4/(γ+1)。做二阶展开并取倒数，得到下面的局部关系。</p>
  <div class="eq">A/A* − 1 ≈ 2(M − 1)²/(γ + 1)<br>M ≈ 1 ± √[(γ + 1)(A/A* − 1)/2]</div>
- <p>例如 γ = 1.4、面积比 1.01，近似得 0.890 和 1.110。面积只偏离 1%，马赫数却能偏离约 11%。此时若直接把面积误差按同一百分比传给速度，会漏掉峰顶附近的非线性。</p></details>
+ <p>例如 γ = 1.4、面积比 1.01，近似得 0.890 和 1.110。面积只偏离 1%，马赫数却能偏离约 11%。此时若直接把面积误差按同一百分比传给马赫数，会漏掉峰顶附近的非线性。</p></details>
  <details><summary>从截面压力回到发动机总推力</summary>
- <p>取该截面为出口，沿轴线做一维动量平衡。用单位出口面积表示，F/Aₑ = Gₑvₑ + (pₑ − pₐ)。前一项可改写为 ρₑvₑ² = γpₑMₑ²，二者都是压力单位。页面固定超声速候选解，只改变外界对出口平面的压力，能单独看清压力项的贡献。</p>
+ <p>取该截面为出口，沿轴线做一维动量平衡。用单位出口面积表示，F/Aₑ = Gₑvₑ + (pₑ − pₐ)。前一项可改写为 ρₑvₑ² = γpₑMₑ²，二者都是压力单位。选定面积比与比热比后，取超声速支的解（临界面积处取声速解）。拖动环境压强滑块，只改变外界对出口平面的压力，能单独看清压力项的贡献。</p>
  <p>若真实背压使喷管内出现激波，总压就会下降，激波后应当用新的总状态。若发生分离，出口速度也不再均匀。此时仅靠面积比和上述两支等熵解无法预测实际流动，更不能直接把冷空气算例换算为猛禽或梅林的性能。</p></details>`,
  [['NASA Glenn · 等熵关系式 6–9','https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html'],['NASA Glenn · 壅塞的微分证明','https://www.grc.nasa.gov/www/k-12/airplane/mflchk.html'],['NASA Glenn · 火箭推力','https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/rocket-thrust-equation/']])
  q('.nozzle-model').onclick=e=>{

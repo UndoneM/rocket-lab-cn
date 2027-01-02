@@ -30,7 +30,7 @@
     @media(max-width:1090px){#orbitbook .ob-layout{grid-template-columns:1fr}}
     @media(max-width:500px){#orbitbook .ob-figure{padding:9px}#orbitbook .ob-nums{font-size:13px}}
   </style>
-  <p>已知卫星此刻距地心多远、飞得多快，还不能唯一画出轨道。把速度方向稍微抬起，速率与机械能可以保持不变，最近点和最远点却会移动。确定空间轨道需要同一时刻、同一惯性坐标系下的三维位置和速度。</p>
+  <p>只知道卫星此刻距地心多远、飞得多快，还不能唯一画出轨道。在圆轨道上把水平速度方向稍微抬起，若速率不变，比机械能就不变，但切向速度变小，比角动量也随之减小。新轨道的偏心率会从零增大。确定空间轨道需要同一时刻、同一惯性坐标系下的三维位置和速度。</p>
   <div class="ob-actions"><button>倾斜椭圆</button><button>倾斜圆轨道</button><button>赤道椭圆</button><button>赤道圆轨道</button></div>
   <div class="ob-layout">
     <div class="ob-figure">
@@ -45,7 +45,7 @@
     </div>
   </div>
   <div class="ob-note" aria-live="polite"></div>
-  <p>图中 x 指向惯性参考方向，z 指向北极。地球以半透明球表示，让视线穿过地球也能读到轨迹。位置按比例绘制，速度 v 和单位法向量 ĥ 另取箭长。采用球形地球二体模型，μ = 398 600 km³/s²，地球半径 6 371 km。改变视角只转动相机，改变根数才改变状态。</p>
+  <p>图中 x 指向惯性参考方向，z 指向北极。半透明地球后方的轨迹也画出来了。位置按比例绘制，速度 v 和单位法向量 ĥ 另取箭长。若沿箭头方向观察，投影过短的箭头会隐藏。采用球形地球二体模型，μ = 398 600 km³/s²，地球半径 6 371 km。改变视角只转动相机，改变根数才改变状态。</p>
   <div class="ob-cards">
     <article><b>① 轨道面由谁决定</b><p>把位置矢量当作力臂，每单位质量的角动量为 <strong>h</strong>。引力沿半径，关于地心的力矩为零，故 <strong>h</strong> 的方向不变。右手四指从位置转向速度，拇指指向轨道面法线。</p>
     <div class="ob-math"><strong>h</strong> = <strong>r</strong> × <strong>v</strong><br>i = arccos(h<sub>z</sub>/|<strong>h</strong>|)<br><strong>n</strong> = ẑ × <strong>h</strong></div>
@@ -61,7 +61,7 @@
   <p>在轨道面内取近地点方向为 P 轴，沿飞行方向再转 90° 为 Q 轴。令 p = a(1 − e²)，r = p/(1 + e cos ν)。用角动量 h = r²ν̇ = √(μp)，对 r 关于时间求导可得 ṙ = √(μ/p) e sin ν。将径向和切向速度投到 P、Q 两轴并合并同类项。</p>
   <div class="ob-math"><strong>r</strong>′ = r [cos ν, sin ν, 0]ᵀ<br><strong>v</strong>′ = √(μ/p) [−sin ν, e + cos ν, 0]ᵀ<br>R = R<sub>z</sub>(Ω) R<sub>x</sub>(i) R<sub>z</sub>(ω)<br><strong>r</strong> = R<strong>r</strong>′，<strong>v</strong> = R<strong>v</strong>′</div>
   <p>采用右手系主动旋转，列向量从右向左乘。三个转角分别控制面内方位、轨道面倾斜和节点在赤道上的方位。下面从图中的未舍入状态矢量重新求根数。</p><div class="ob-math ob-check"></div>
-  <p>忽略摄动时根数中只有位置角随时间改变。真实受扰运动可用瞬时密切轨道表示，轨道面也可能漂移。近圆或近赤道时，计算两个几乎为零的分量之比会放大输入误差，应改看组合角或直接使用状态矢量。</p>
+  <p>忽略摄动时根数中只有位置角随时间改变。真实受扰运动可用瞬时密切轨道表示，轨道面也可能漂移。近圆或近赤道时，用接近零的偏心率矢量或节点矢量确定方向会放大输入误差，应改看组合角或直接使用状态矢量。</p>
   </details>
   <div class="ob-actions"><a href="https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/oscelt_c.html" target="_blank" rel="noopener">JPL · 状态矢量反算与退化情形 ↗</a><a href="https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/C/cspice/conics_c.html" target="_blank" rel="noopener">JPL · 二体状态计算 ↗</a></div>
   <small>与 JPL 接口对照时留意字段差异。这里用 a 和真近点角 ν，SPICE 的圆锥曲线接口使用近心距和历元平近点角，角度用弧度。</small>`
@@ -108,7 +108,11 @@
     labels[4].textContent=flat?'近地点经度 ϖ':'近地点幅角 ω'
     labels[5].textContent=zero?(flat?'真经度 λ':'纬度幅角 u'):'真近点角 ν'
     inputs[3].disabled=flat;inputs[4].disabled=zero
-    inputs.forEach((inp,k)=>outs[k].value=inp.disabled?'未定义':vals[k]+params[k][5])
+    inputs.forEach((inp,k)=>{
+      outs[k].value=inp.disabled?'未定义':vals[k]+params[k][5]
+      inp.setAttribute('aria-label',labels[k].textContent)
+      inp.setAttribute('aria-valuetext',outs[k].value)
+    })
     q('.ob-nums').innerHTML='r = ['+R.map(v=>v.toFixed(0)).join(', ')+'] km<br>v = ['+V.map(v=>v.toFixed(2)).join(', ')+'] km/s'
     q('.ob-result').innerHTML='离地高度 <b>'+Math.round(norm(R)-6371)+' km</b><br>瞬时速率 <b>'+norm(V).toFixed(3)+' km/s</b><br>轨道周期 <b>'+(2*Math.PI*Math.sqrt(a**3/mu)/60).toFixed(1)+' min</b>'
     q('.ob-note').textContent=flat?(zero?'赤道圆轨道既无唯一升交点，也无唯一近地点。用从 x 轴量起的真经度 λ 表示卫星位置。':'赤道椭圆没有唯一的升交点。把近地点方向直接从 x 轴量起，得到近地点经度 ϖ。'):zero?'圆轨道上每一点离地心一样远，近地点方向消失。用从升交点量到卫星的纬度幅角 u 表示位置。':'转动 Ω，轨道面会绕地轴旋转。改变 ω，椭圆只在原来的轨道面内转动。这两种操作都不改变半长轴，所以周期保持不变。'
@@ -131,8 +135,9 @@
     update()
   })
   let drag
-  svg.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY,az,el];svg.setPointerCapture(ev.pointerId)}
-  svg.onpointermove=ev=>{if(!drag)return;az=drag[2]+(ev.clientX-drag[0])*.012;el=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag[3]+(ev.clientY-drag[1])*.012));draw()}
-  svg.onlostpointercapture=()=>{drag=null}
+  svg.oncontextmenu=ev=>ev.preventDefault()
+  svg.onpointerdown=ev=>{if(drag)return;drag=[ev.clientX,ev.clientY,az,el,ev.pointerId];svg.setPointerCapture(ev.pointerId)}
+  svg.onpointermove=ev=>{if(!drag||ev.pointerId!==drag[4])return;az=drag[2]+(ev.clientX-drag[0])*.012;el=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag[3]+(ev.clientY-drag[1])*.012));draw()}
+  svg.onlostpointercapture=ev=>{if(drag&&ev.pointerId===drag[4])drag=null}
   update()
 })()

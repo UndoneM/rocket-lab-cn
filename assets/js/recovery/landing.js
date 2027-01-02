@@ -3,6 +3,7 @@
   if (!root) return;
   root.innerHTML = `
   <style>
+  #landing{container-type:inline-size}
   #landing .ld-box{background:white;color:#102b43;border:1px solid #cedde2;border-radius:16px;padding:clamp(15px,2vw,28px);font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}
   #landing .ld-flex{display:grid;grid-template-columns:minmax(220px, 2fr) minmax(0,3fr);gap:24px;align-items:center}
   #landing .ld-box label{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;font-weight:600}
@@ -17,7 +18,7 @@
   #landing .ld-report strong{display:block;margin-bottom:4px;font-size:18px}
   #landing .ld-report.ld-warn{background:#fff5ec;border-color:#dc7428}
   #landing .ld-note{color:#486176;font-size:14px}
-  @media(max-width:740px){#landing .ld-flex{grid-template-columns:1fr;gap:16px}}
+  @container(max-width:740px){#landing .ld-flex{grid-template-columns:minmax(0,1fr);gap:16px}}
   </style>
   <div class="ld-box">
     <p><a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">猎鹰 9 号把 SPHEREx 送上太空那天 ↗</a>，一级回到范登堡 4 号着陆区。快着地时，火箭看起来像在空中停了一下。想象一台下行的电梯，乘客开始觉得脚底变重时，轿厢往往还在下降。速度向下，净加速度却可以向上。</p>
@@ -38,15 +39,16 @@
     <details><summary>读懂曲线　为什么触地时曲线要变平？</summary>
      <p>从喷气开始计时，高度是 y(t) = h − vt + at²/2。这里 v 是初始下落速度的大小，始终填正数。高度曲线的斜率 ẏ = −v + at 才是带方向的速度。斜率为零，表示这一瞬间竖直速度为零。</p>
      <div class="eq">a = T/m − g<br>t<sub>停</sub> = v/a<br>y(t<sub>停</sub>) = h − v²/(2a)</div>
+     <p>若 h 小于刹停距离，先触地。把 y(t) = 0 代入高度方程，得到 (v − at)² = v² − 2ah。取下落途中第一次触地的根，触地速率为 √(v² − 2ah)，单位为 m/s。用高度除以初末速率的平均值，就能求出触地时间。</p>
      <p id="ld-live"></p>
-     <p>停住和悬停有区别。若让火箭原地悬停，速度和净加速度要同时为零，推力恰好等于重量。本实验的推重比始终大于 1，所以就算速度减到零，继续保持推力也会向上加速。</p>
+     <p>停住和悬停有区别。若让火箭原地悬停，速度和净加速度要同时为零，推力恰好等于重量。本算例的推重比始终大于 1，所以就算速度减到零，继续保持推力也会向上加速。</p>
     </details>
     <div class="ld-note">试一试，匹配高度后把初始下落速度减半。要让速度恰好在地面降到零，点火高度应降到原来的四分之一。<br>取竖直向上为正，初速度为 −v。假定质量、推力恒定，忽略空气阻力，取 g = 9.81 m/s²。曲线在触地或首次停住时终止。实际着陆还需考虑发动机节流、点火延迟、姿态和地面运动。</div>
   </div>`;
 
   const get = selector => root.querySelector(selector);
   const height = get('#ld-h'), velocity = get('#ld-v'), ratio = get('#ld-r');
-  const fmt = n => n.toFixed(2);
+  const fmt = n => n>0 && n<0.005 ? n.toExponential(1) : n.toFixed(2);
   function draw(match = false) {
     const v = +velocity.value, r = +ratio.value;
     const a = 9.81 * (r - 1), distance = v * v / (2 * a);
@@ -54,7 +56,7 @@
     const h = +height.value;
     const gap = Math.abs(h - distance) < 1e-8 ? 0 : h - distance;
     const speed = Math.sqrt(Math.max(0, -2 * a * gap));
-    const t = (v - speed) / a;
+    const t = gap < 0 ? 2 * h / (v + speed) : v / a;
     const y = Math.max(0, gap);
     get('#ld-ho').value = fmt(h) + ' m';
     get('#ld-vo').value = v + ' m/s';
@@ -72,7 +74,8 @@
       + ' m/s²。完全刹停需要 d = v²/(2a) = ' + fmt(distance) + ' m。'
       + (gap > 0 ? '若继续保持推力，火箭将开始上升。' : gap < 0 ? '当前高度还差 ' + fmt(-gap) + ' m。' : '这是理想模型中的临界状态。');
     const x = z => 48 + 310 * z / Math.max(t, 0.1);
-    const p = z => 195 - 150 * z / Math.max(h, 1);
+    const top = Math.max(1,Math.ceil(h));
+    const p = z => 195 - 150 * z / top;
     const path = 'M48 ' + p(h) + ' Q' + x(t/2) + ' ' + p(h-v*t/2) + ' ' + x(t) + ' ' + p(y);
     const color = gap < 0 ? '#c35616' : '#007c75';
     get('svg').innerHTML = `
@@ -80,7 +83,7 @@
       <text x="15" y="23">高度 / m</text><text x="360" y="23" text-anchor="end">点火后 ${fmt(t)} s · ${gap>0?'停住':'触地'}</text>
       <path d="M48 45H358 M48 120H358" stroke="#c8d9e2" stroke-dasharray="4 4"/>
       <path d="M48 36V195H365" fill="none" stroke="#728c99"/>
-      <text x="40" y="50" text-anchor="end">${+Math.max(h,1).toFixed(0)}</text>
+      <text x="40" y="50" text-anchor="end">${top}</text>
       <text x="40" y="199" text-anchor="end">0</text>
       <text x="48" y="220" text-anchor="middle">0</text>
       <text x="203" y="220" text-anchor="middle">时间 / s</text>
