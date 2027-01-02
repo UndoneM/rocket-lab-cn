@@ -30,7 +30,7 @@
  <p>若第 1、2、3 轮都失效，{1,2}、{1,3}、{2,3} 三对会同时出现。加 6p² 会重复计数。改按恰好坏两只、三只和四只互斥分组，得到 6p²(1−p)² + 4p³(1−p) + p⁴ = 6p² − 8p³ + 3p⁴。加共因后为 c + (1−c)Q独立。</p>
  <p>若隔离与重构的条件成功率为 γ，且只在一轮失效时需要，三轮成功项还应乘 γ。若一只轮在运动中途才停，初始动量和剩余时间随故障时刻改变，要另建分阶段事件树。</p></details>
  <p>所有输入概率只用于比较假设架构，不能代表 SPHEREx 失效率或整次发射成功率。<a href="#life">怎样把试验记录变成统计证据？</a></p>`,
- [['NASA · 航天故障树手册','https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Fault%20Tree%20Handbook_NASA.pdf'],['NASA · 产品验证与证据','https://www.nasa.gov/reference/5-3-product-verification/']])
+ [['Fault Tree Handbook with Aerospace Applications','https://s3vi.ndc.nasa.gov/ssri-kb/static/resources/Fault%20Tree%20Handbook_NASA.pdf'],['NASA · 产品验证与证据','https://www.nasa.gov/reference/5-3-product-verification/']])
  let current
  const render=bind((pct,common,extra)=>{
   if(!current)return

@@ -357,7 +357,7 @@ function route(){
  const key=new URL(location.href).searchParams.get('model')
  select(Math.max(0,items.findIndex(m=>m[0]===key)))
 }
-for(const [id,key,label] of [['power','raptor','旋转观察猛禽 3'],['f9','falcon9-stage1','仰视猎鹰一级九机布局'],['ss','ship','查看星舰三维细节'],['systems','lc-39a-starship','查看地面塔架'],['atlas','falcon9-stage2','观察二级真空喷管'],['design','falcon-heavy-launch','查看三芯并联结构']]){
+for(const [id,key,label] of [['power','raptor','旋转观察猛禽 3'],['f9','falcon9-stage1','仰视猎鹰一级九机布局'],['ss','ship','查看星舰三维细节'],['separation','starship-launch','旋转观察星舰全箭'],['systems','lc-39a-starship','查看地面塔架'],['atlas','falcon9-stage2','观察二级真空喷管'],['design','falcon-heavy-launch','查看三芯并联结构']]){
  const a=document.createElement('a')
  a.href='?model='+key+'#gallery'
  a.className='g-jump'
@@ -369,7 +369,8 @@ for(const [id,key,label] of [['power','raptor','旋转观察猛禽 3'],['f9','fa
  document.getElementById('gallery').scrollIntoView()
  select(items.findIndex(m=>m[0]===key)).then(()=>{if(id==='f9')view(1)})
  }
- document.querySelector('#'+id+' > .topic-title').after(a)
+ if(id==='separation')document.querySelector('#separation .sep-links').append(a)
+ else document.querySelector('#'+id+' > .topic-title').after(a)
 }
 route()
 })()

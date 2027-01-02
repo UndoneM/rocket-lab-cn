@@ -214,7 +214,7 @@
  </div>${figure('radiate','相同面积和发射率下，灰体辐射出射度相对于 290 K 的比例','曲线为总辐射出射度的比值。圆点对应选中温度，虚线是把辐射错当成与温度成正比的结果。')}</div>
  ${work('radCalc','手算三　温度降低一半，总出射度降到几分之几？','M = εσT⁴，M(T)/M(290 K) = (T/290)⁴')}
  <p>辐射出射度 M 是每平方米表面向外发出的总辐射功率，单位 W/m²。发射率 ε 相同时，比值与面积无关。若比较总功率，还要乘各自的发射面积。实际层间净换热还取决于视角系数、反射、传导和两侧温度。特定红外波段内的功率需要按波长积分。不能把三个比例再相乘当成遮光罩的透过率。</p>
- ${cites(paper('表 1、冷却系统与在轨温度','#S5.SS2'),link('NASA · 被动热控手册','https://ntrs.nasa.gov/citations/20230013900'),reach('thermal','比较非稳态导热'))}`
+ ${cites(paper('表 1、冷却系统与在轨温度','#S5.SS2'),link('NASA Passive Thermal Control Engineering Guidebook','https://ntrs.nasa.gov/citations/20230013900'),reach('thermal','比较非稳态导热'))}`
  function drawPower(O,E){
   const {a,decl,warm,power}=state,{beta,half,critical,dark,lit,need,gen}=E
   const r=132,re=r*R/a,cx=220,cy=151,white='#d9f2ff',gold='#ffca67',green='#71e4cd',sm=r*sin(beta)

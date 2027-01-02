@@ -171,7 +171,7 @@
     });
     const [example,description,chapter,src=guide] = spacex[current];
     host.querySelector('.st-text').innerHTML = `<b>${names[stage]}　/　${label}</b><h3>${title}</h3><p>${body}</p><div class="st-question"><b>接口复核</b><br>${review}</div>
-      <div class="st-example"><strong>${example}</strong><p>${description}</p><a href="${src}" target="_blank" rel="noopener">SpaceX · ${src===guide?'《猎鹰用户指南》':''}${chapter} ↗</a></div>`;
+      <div class="st-example"><strong>${example}</strong><p>${description}</p><a href="${src}" target="_blank" rel="noopener">SpaceX · ${src===guide?'《Falcon User’s Guide》':''}${chapter} ↗</a></div>`;
     host.querySelector('.st-step small').textContent = `${current+1} / ${parts.length}`;
   }
   host.addEventListener('click',e=>{

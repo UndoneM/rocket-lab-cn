@@ -94,7 +94,7 @@ function addNav(el,id,title,keywords='',sub=false,model){
  a.onclick=()=>{if(model!==undefined)showModel(model);if(mobile.matches)fold(true)}
  $(el).append(a)
 }
-addNav('toc','home','手册首页')
+addNav('toc','home','首页')
 addNav('toc','photos','航天影像',' 近地轨道 发射与回收 月球与地球 照片')
 const photoLinks=window.FlightPhotos.map(([key,title,mission,date,credit,url,alt,note],i)=>{
  const link=document.createElement('button')
@@ -187,6 +187,12 @@ const groups=chapters.map((chapter,i)=>{
   const name=topic.querySelector('.topic-title').textContent
   const key=topic.id==='s5'?'':[...topic.children].filter(node=>!node.classList.contains('study')&&node.tagName!=='STYLE').map(node=>[node.innerText,...[...node.querySelectorAll('details,option')].map(x=>x.textContent)].join(' ')).join(' ')+' '+(keywords[topic.id]||'')
   addSection(topic,name,key)
+  if(topic.id==='systems'){
+   addNav('toc','separation','冷热分离与级间设计','冷分离 热分离 冷分级 热分级 气动推杆 间隙 喷流 hot staging cold staging 星舰 猎鹰 9 号',true)
+   const entry=$('toc').lastChild
+   entry.classList.add('sep-toc')
+   group.append(entry)
+  }
   for(const study of topic.querySelectorAll(':scope > .study')){
    const terms={attitude:'quaternion 欧拉角 万向节锁 旋转矩阵 轴角 姿态运动学',wheels:'reaction wheel Euler 刚体动力学 角动量卸载 姿控',determination:'Kalman 姿态确定 陀螺 零偏 协方差 星敏感器',settling:'模糊 闭环 指向稳定度 抖动 PSF',cooling:'换热 热阻 再生冷却 热管理 燃烧室 推力室',modes:'MAC FRF 模态 反共振 刚度 频响',reliability:'FTA FMEA 可靠性 冗余 共因失效 最小割集',life:'Weibull 威布尔 可靠性 置信区间 删失',propagate:'RK4 Runge Kutta 轨道传播 积分误差',visibility:'地面站 卫星过境 斜距 可见性',ranging:'最小二乘 定轨 误差传播 协方差 雅可比 Gauss Newton',recorder:'系统工程 需求验证 缓存 记录器 漏传 覆盖率',spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导',shell:'屈曲 buckling NASA SP-8007',fem:'有限元 FEM FEA',ringdown:'自由衰减 阻尼 振动',enthalpy:'熵增 焓熵 喷管效率',feed:'涡轮泵 pressure drop'}
    const text=[...study.children].filter(n=>!n.matches('.study-next,.bc-strip,.eng-nav')).map(n=>n.textContent).join(' ')
@@ -204,7 +210,7 @@ const groups=chapters.map((chapter,i)=>{
  turn.className='book-turn'
  turn.setAttribute('aria-label',title+'翻章')
  const prev=chapters[i-1],next=chapters[i+1]
- turn.innerHTML=`<a href="#${prev?.id||'mission'}">← ${prev?.dataset.title||'任务剖析'}</a><a href="#chapters">全书十章 ↑</a><a href="#${next?.id||'home'}">${next?.dataset.title||'手册首页'} →</a>`
+ turn.innerHTML=`<a href="#${prev?.id||'mission'}">← ${prev?.dataset.title||'任务剖析'}</a><a href="#chapters">全书十章 ↑</a><a href="#${next?.id||'home'}">${next?.dataset.title||'首页'} →</a>`
  chapter.append(turn)
  return group
 })
@@ -307,7 +313,7 @@ function setExpansion(mode){
 $('toc-here').onclick=()=>setExpansion('here')
 $('toc-all').onclick=()=>setExpansion('all')
 $('toc-none').onclick=()=>setExpansion('none')
-const markers=[...document.querySelectorAll('#photos,#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
+const markers=[...document.querySelectorAll('#photos,#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study,#separation')]
 function highlight(){
  let low=0,high=markers.length
  while(low<high){

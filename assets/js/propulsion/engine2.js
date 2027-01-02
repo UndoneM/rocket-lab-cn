@@ -184,7 +184,7 @@
     q('.e2bar strong').textContent=type
     q('.e2body').innerHTML=`<h3>${title}</h3><b>01　追踪动力来源</b><p>${first}</p><b>02　看排气去向</b><p>${last}</p><b>03　比较工程取舍</b><p>${trade}</p><small>${ref}</small>`
     if(i===0||i===3)q('.e2body').insertAdjacentHTML('beforeend','<div class="e2caption">'+(i===0?
-      '<b>猎鹰 9 号 · Merlin 1D</b><p>在图中选「机械轴」。同一根轴带动液氧泵和煤油泵，转速相同。就像把大小不同的风扇装在同一根轴上，转速一样，送出的流量仍可以不同。</p><a href="https://www.spacex.com/media/falcon-users-guide-2021-09.pdf#page=7" target="_blank" rel="noopener">读 SpaceX 2021 年用户指南第 3 页 ↗</a>':
+      '<b>猎鹰 9 号 · Merlin 1D</b><p>在图中选「机械轴」。同一根轴带动液氧泵和煤油泵，转速相同。就像把大小不同的风扇装在同一根轴上，转速一样，送出的流量仍可以不同。</p><a href="https://www.spacex.com/media/falcon-users-guide-2021-09.pdf#page=7" target="_blank" rel="noopener">读 《Falcon User’s Guide》2021 年版第 3 页 ↗</a>':
       '<b>星舰 · Raptor 猛禽</b><p>选「涡轮工质」再切回 Merlin，留意橙线的终点。猛禽让两股气体都去主室。SpaceX 在 SN6 试飞记录里明确写出了这种循环。</p><a href="https://www.spacex.com/launches/starship-sn6" target="_blank" rel="noopener">读 SpaceX 的 SN6 记录 ↗</a>')+'</div>')
     root.querySelectorAll('.e2switch button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
   }

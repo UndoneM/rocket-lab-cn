@@ -2,23 +2,24 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>现代航天工程手册 · 可复用运载器</title>
-<link rel="stylesheet" href="assets/css/base.css?v=review01">
-<link rel="stylesheet" href="assets/css/gallery.css?v=review01">
-<link rel="stylesheet" href="assets/css/handbook.css?v=review01">
-<link rel="stylesheet" href="assets/css/gallery-controls.css?v=review01">
-<link rel="stylesheet" href="assets/css/studies.css?v=review01">
-<link rel="stylesheet" href="assets/css/mission.css?v=review01">
-<link rel="stylesheet" href="assets/css/burn.css?v=review01">
-<link rel="stylesheet" href="assets/css/reading.css?v=review01">
-<link rel="stylesheet" href="assets/css/ground.css?v=review01">
-<link rel="stylesheet" href="assets/css/engineering.css?v=review01">
-<link rel="stylesheet" href="assets/css/photos.css?v=review01">
-<link rel="stylesheet" href="assets/css/review.css?v=review01">
+<title>现代航天工程 · 可复用运载器</title>
+<link rel="stylesheet" href="assets/css/base.css?v=stage01">
+<link rel="stylesheet" href="assets/css/gallery.css?v=stage01">
+<link rel="stylesheet" href="assets/css/handbook.css?v=stage01">
+<link rel="stylesheet" href="assets/css/gallery-controls.css?v=stage01">
+<link rel="stylesheet" href="assets/css/studies.css?v=stage01">
+<link rel="stylesheet" href="assets/css/mission.css?v=stage01">
+<link rel="stylesheet" href="assets/css/burn.css?v=stage01">
+<link rel="stylesheet" href="assets/css/reading.css?v=stage01">
+<link rel="stylesheet" href="assets/css/ground.css?v=stage01">
+<link rel="stylesheet" href="assets/css/engineering.css?v=stage01">
+<link rel="stylesheet" href="assets/css/photos.css?v=stage01">
+<link rel="stylesheet" href="assets/css/review.css?v=stage01">
+<link rel="stylesheet" href="assets/css/staging.css?v=stage01">
 <body>
-<aside id="drawer" aria-label="手册目录">
-<header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
-<input id="search" type="search" placeholder="检索概念、型号、公式" aria-label="检索手册">
+<aside id="drawer" aria-label="目录">
+<header><strong>目录</strong><button id="close" aria-label="关闭目录">×</button></header>
+<input id="search" type="search" placeholder="检索概念、型号、公式" aria-label="检索全文">
 <div class="toc-tools">
 <button id="toc-here" type="button">当前位置</button><button id="toc-all" type="button">全部展开</button><button id="toc-none" type="button">全部收起</button>
 </div>
@@ -28,14 +29,18 @@
 <header class="top"><button id="menu" aria-controls="drawer">☰　目录</button><nav id="short" aria-label="十章速览"></nav><a class="repo" href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a></header>
 <div id="home" class="hero">
 <div class="intro">
-<div class="kicker">现代航天工程手册　 /　 运载器篇</div>
+<div class="kicker">现代航天工程　 /　 运载器篇</div>
 <h1>可复用运载器<br><em>系统与力学</em></h1>
 <button type="button" id="cover-view" data-picture="wing" aria-label="放大查看奋进号与地球弧线"></button>
 <p>起飞时，发动机通过推力架把整箭推上天空。返回时，猎鹰 9 号用支腿接触甲板，超重型由塔臂接住。沿着这两条受力路径，读懂推进、结构、轨道与控制如何配合。</p>
 <div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#photos">航天影像</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
-<div class="flight" id="launch">
-<svg viewBox="0 0 620 344" role="img" aria-labelledby="scene-title scene-description">
+<div class="flight" id="launch" data-flight="cold">
+<div class="flight-switch" role="group" aria-label="选择分离方式与飞行任务">
+<button type="button" data-flight-mode="cold" aria-pressed="true">猎鹰 9 号 · 冷分离</button>
+<button type="button" data-flight-mode="hot" aria-pressed="false">星舰 · 热分离</button>
+</div>
+<svg id="cold-scene" viewBox="0 0 620 344" role="img" aria-labelledby="scene-title scene-description">
 <title id="scene-title">两级运载器的发射、海上回收与载荷入轨</title><desc id="scene-description"></desc>
 <defs>
  <clipPath id="upper-window"><rect x="132" y="174" width="243" height="111" rx="10"/></clipPath>
@@ -114,8 +119,9 @@
  <path id="legs" d="M-9 11L-24 50H-30M-9 36L-24 50M9 11L24 50H30M9 36L24 50" stroke="#12263b" stroke-width="3.5" fill="none"/>
 </g>
 </svg>
+<svg id="hot-scene" style="display:none" viewBox="0 0 620 344" role="img" aria-labelledby="hot-title hot-desc"></svg>
 <div class="panel">
-<header><b id="phase"></b><small>海上回收示意 · 非等时</small></header>
+<header><b id="phase"></b><small id="phase-clock">海上回收示意 · 非等时</small></header>
 <div class="burn-rows">
  <div><span>一级</span><strong id="first-state"></strong></div>
  <div><span>二级</span><strong id="second-state"></strong></div>
@@ -129,7 +135,10 @@
  <button id="flight-prev" type="button" aria-label="上一个飞行节点" title="上一节点">‹</button><button id="flight-next" type="button" aria-label="下一个飞行节点" title="下一节点">›</button>
 </div>
 <div id="caption"></div>
-<small class="flight-key">色带仅标点火段，上排为一级，下排为二级。轨迹和时间均为示意。</small>
+<div class="flight-jumps" aria-label="定位关键动作" role="group">
+<button type="button" id="jump-separation">看分离</button><button type="button" id="jump-booster">一级回收</button><button type="button" id="jump-ship">二级入轨</button><a href="#separation">对照原理 ↗</a>
+</div>
+<small class="flight-key" id="flight-note">青色为一级点火，橙色为二级点火。海上回收示意，时间非等比。</small>
 </div>
 </div></div>
 <div id="photos" role="region" aria-label="航天影像"></div>
@@ -152,13 +161,14 @@
 <a href="#weighted"><b>03</b><strong>两段比冲能直接取平均吗？</strong><span>压强与推力 · 验算一级速度增量</span></a>
 <a href="#kepler"><b>04</b><strong>滑行时间过半，卫星到了哪里？</strong><span>开普勒方程 · 逐步核对位置偏差</span></a>
 <a href="#fatigue"><b>05</b><strong>飞一次，结构经历几次循环？</strong><span>应力寿命曲线 · 比较载荷谱与损伤</span></a>
-<a href="#spectrum"><b>06</b><strong>复算猎鹰手册中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
+<a href="#spectrum"><b>06</b><strong>复算《Falcon User’s Guide》中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
 <a href="#thermal"><b>07</b><strong>表面冷却后，内层还在升温吗？</strong><span>从星舰热防护看瞬态导热 · 峰值滞后</span></a>
 <a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>34 条常用关系式 · 返回对应推导</span></a>
 </div></div>
 <section class="chapter" id="architecture" data-short="构型" data-title="总体构型与分级" data-guide="三维剖面、分级接口与星地数据系统"><div class="chapter-head"><b>01　总体构型与分级</b><h2>从发射台到载荷适配器</h2><p>先看整箭如何组装，再沿接口逐级拆开。地面设备负责加注、供电与支承，分级后，两个飞行器各自需要哪些独立能力？</p></div>
 <div class="topic" id="gallery"></div>
-<div class="topic" id="systems"><h3 class="topic-title">地面级、一级与二级</h3><div id="structure2"></div></div>
+<div class="topic" id="systems"><h3 class="topic-title">地面级、一级与二级</h3><div id="structure2"></div>
+<article id="separation" aria-labelledby="sep-title"><div class="sep-links"></div></article></div>
 </section>
 <section class="chapter" id="propulsion" data-short="发动机" data-title="发动机原理与循环" data-guide="推力方程、五种循环与发动机图鉴"><div class="chapter-head"><b>02　发动机原理与循环</b><h2>从喷流动量到整机循环</h2><p>推力怎样产生？顺着燃料、氧化剂和涡轮排气的去向，辨认不同循环，再对照梅林、猛禽和其他发动机的工况与用途。</p></div>
 <div class="topic" id="s1"><h3 class="topic-title">推力方程与圆轨道速度</h3><div class="pair">
@@ -206,8 +216,8 @@
 <article><h3>算例　一级成本如何按总飞行次数分摊</h3><p>取一次性一级造价为 100 个成本单位，可复用一级造价为 150。每次回收和整修合计花 25 个成本单位，末次也计入。总飞行 N 次，包含首飞 1 次和复飞 N − 1 次。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>仅比较一级的平均成本，假设每次成功回收且整修费用不变。未计上面级、发射场、损失风险和运力差异。若比较每千克入轨成本，还要除以实际交付的载荷质量。</small></article></div></div>
 </section>
 <section class="chapter" id="vehicles" data-short="型号" data-title="火箭型号与技术演化" data-guide="猎鹰 9 号、星舰与中美型号对照"><div class="chapter-head"><b>10　火箭型号与技术演化</b><h2>不同回收架构的工程取舍</h2><p>支腿把冲击传给尾段，塔臂把力传给上部捕获点。对照猎鹰 9 号与星舰的结构变更，区分型号设计目标、单次任务结果和同一硬件复飞记录。</p></div>
-<div class="topic" id="f9"><h3 class="topic-title">猎鹰 9 号演化</h3><div id="falcon2"></div><p class="see-also"><a href="#spectrum">用猎鹰用户手册复算载荷接口振动谱 →</a></p></div>
-<div class="topic" id="ss"><h3 class="topic-title">星舰与超重型</h3><div id="ship2"></div><p class="see-also"><a href="#thermal">沿星舰防热层看温度峰值如何滞后 →</a></p></div>
+<div class="topic" id="f9"><h3 class="topic-title">猎鹰 9 号演化</h3><div id="falcon2"></div><p class="see-also"><a href="#separation">对照气动推杆与星舰热分离 →</a></p><p class="see-also"><a href="#spectrum">用《Falcon User’s Guide》复算载荷接口振动谱 →</a></p></div>
+<div class="topic" id="ss"><h3 class="topic-title">星舰与超重型</h3><div id="ship2"></div><p class="see-also"><a href="#launch" data-replay="hot" data-at="0">看第 16 飞两级返回动画 ↑</a>　<a href="#separation">看星舰热分离的级间近景 ↑</a></p><p class="see-also"><a href="#thermal">沿星舰防热层看温度峰值如何滞后 →</a></p></div>
 <div class="topic" id="s5"><h3 class="topic-title">五种火箭对照</h3><p>选一个型号，沿着受力路径看它怎样停下来。每张卡片选取有公开记录的任务，区分设计目标、回收和复飞。</p><div class="buttons" id="models"></div><div id="case"></div></div>
 </section>
 <section class="chapter" id="appendix" data-short="" data-title="附录"><div class="chapter-head"><b>附录</b><h2>公式、文献与工程判据</h2><p>按符号和物理量定位推导。论文结果应连同工况引用，专利公开的结构还需要实物或飞行记录佐证。</p></div>
@@ -218,58 +228,60 @@
 <div id="photo-sources"><h3>航天影像与来源</h3>
 <p>照片按拍摄或任务所在地日期标注。点击图像可查看完整画幅、署名和原始资料。星舰第 16 飞的离台画面取自 <a target="_blank" rel="noopener" href="https://content.spacex.com/cms-assets/assets/F16_Launch_Website_1920x1080_fa9d1e3364.mp4">SpaceX 官方影像</a>。猎鹰 9 号海上回收画面来自 2016 年 CRS-8 任务，与 2026 年星链发射分开标注。</p>
 <p>图片经等比缩小并转换为 WebP，预览按版面裁切。影像用于说明文中工程现象，权利归各原始来源。另见 <a target="_blank" rel="noopener" href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA 影像说明</a> 与 <a target="_blank" rel="noopener" href="https://www.spacex.com/trademark">SpaceX 影像说明</a>。<a href="#photos">回到影像集 ↑</a></p></div>
-<footer><a href="https://github.com/UndoneM/rocket-lab-cn">手册源码 ↗</a> <a href="#home">回到开头 ↑</a></footer>
+<footer><a href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a> <a href="#home">回到开头 ↑</a></footer>
 </main>
-<script src="assets/js/data/usa.js?v=review01"></script>
-<script src="assets/js/data/china.js?v=review01"></script>
-<script src="assets/js/data/reading.js?v=review01"></script>
-<script src="assets/js/recovery/landing.js?v=review01"></script>
-<script src="assets/js/structure/structure2.js?v=review01"></script>
-<script src="assets/js/structure/design.js?v=review01"></script>
-<script src="assets/js/propulsion/engine2.js?v=review01"></script>
-<script src="assets/js/propulsion/catalog2.js?v=review01"></script>
-<script src="assets/js/trajectory/flight.js?v=review01"></script>
-<script src="assets/js/trajectory/orbit2.js?v=review01"></script>
-<script src="assets/js/vehicles/falcon2.js?v=review01"></script>
-<script src="assets/js/vehicles/ship2.js?v=review01"></script>
-<script src="assets/js/structure/gallery.js?v=review01"></script>
-<script src="assets/js/structure/mechbook.js?v=review01"></script>
-<script src="assets/js/propulsion/propbook.js?v=review01"></script>
-<script src="assets/js/trajectory/orbitbook.js?v=review01"></script>
-<script src="assets/js/recovery/controlbook.js?v=review01"></script>
-<script src="assets/js/core/handbook.js?v=review01"></script>
-<script src="assets/js/core/studies.js?v=review01"></script>
-<script src="assets/js/structure/strain.js?v=review01"></script>
-<script src="assets/js/trajectory/weighted.js?v=review01"></script>
-<script src="assets/js/trajectory/kepler.js?v=review01"></script>
-<script src="assets/js/mission/burn.js?v=review01"></script>
-<script src="assets/js/trajectory/pass-model.js?v=review01"></script>
-<script src="assets/js/mission/ground.js?v=review01"></script>
-<script src="assets/js/trajectory/propagate.js?v=review01"></script>
-<script src="assets/js/trajectory/visibility.js?v=review01"></script>
-<script src="assets/js/trajectory/ranging.js?v=review01"></script>
-<script src="assets/js/mission/recorder.js?v=review01"></script>
-<script src="assets/js/core/engineering.js?v=review01"></script>
-<script src="assets/js/mission/spherex.js?v=review01"></script>
-<script src="assets/js/propulsion/feed.js?v=review01"></script>
-<script src="assets/js/propulsion/expansion.js?v=review01"></script>
-<script src="assets/js/propulsion/enthalpy.js?v=review01"></script>
-<script src="assets/js/structure/shell.js?v=review01"></script>
-<script src="assets/js/structure/fem.js?v=review01"></script>
-<script src="assets/js/structure/ringdown.js?v=review01"></script>
-<script src="assets/js/vehicles/spectrum.js?v=review01"></script>
-<script src="assets/js/vehicles/thermal.js?v=review01"></script>
-<script src="assets/js/recovery/fatigue.js?v=review01"></script>
-<script src="assets/js/recovery/attitude.js?v=review01"></script>
-<script src="assets/js/recovery/wheels.js?v=review01"></script>
-<script src="assets/js/recovery/determination.js?v=review01"></script>
-<script src="assets/js/recovery/settling.js?v=review01"></script>
-<script src="assets/js/propulsion/cooling.js?v=review01"></script>
-<script src="assets/js/structure/modes.js?v=review01"></script>
-<script src="assets/js/recovery/reliability.js?v=review01"></script>
-<script src="assets/js/recovery/life.js?v=review01"></script>
-<script src="assets/js/core/launch.js?v=review01"></script>
-<script src="assets/js/data/photos.js?v=review01"></script>
-<script src="assets/js/core/photos.js?v=review01"></script>
-<script src="assets/js/core/app.js?v=review01"></script>
+<script src="assets/js/data/usa.js?v=stage01"></script>
+<script src="assets/js/data/china.js?v=stage01"></script>
+<script src="assets/js/data/reading.js?v=stage01"></script>
+<script src="assets/js/recovery/landing.js?v=stage01"></script>
+<script src="assets/js/structure/structure2.js?v=stage01"></script>
+<script src="assets/js/structure/design.js?v=stage01"></script>
+<script src="assets/js/propulsion/engine2.js?v=stage01"></script>
+<script src="assets/js/propulsion/catalog2.js?v=stage01"></script>
+<script src="assets/js/trajectory/flight.js?v=stage01"></script>
+<script src="assets/js/trajectory/orbit2.js?v=stage01"></script>
+<script src="assets/js/vehicles/falcon2.js?v=stage01"></script>
+<script src="assets/js/vehicles/ship2.js?v=stage01"></script>
+<script src="assets/js/structure/gallery.js?v=stage01"></script>
+<script src="assets/js/structure/mechbook.js?v=stage01"></script>
+<script src="assets/js/propulsion/propbook.js?v=stage01"></script>
+<script src="assets/js/trajectory/orbitbook.js?v=stage01"></script>
+<script src="assets/js/recovery/controlbook.js?v=stage01"></script>
+<script src="assets/js/core/handbook.js?v=stage01"></script>
+<script src="assets/js/core/studies.js?v=stage01"></script>
+<script src="assets/js/structure/strain.js?v=stage01"></script>
+<script src="assets/js/trajectory/weighted.js?v=stage01"></script>
+<script src="assets/js/trajectory/kepler.js?v=stage01"></script>
+<script src="assets/js/mission/burn.js?v=stage01"></script>
+<script src="assets/js/trajectory/pass-model.js?v=stage01"></script>
+<script src="assets/js/mission/ground.js?v=stage01"></script>
+<script src="assets/js/trajectory/propagate.js?v=stage01"></script>
+<script src="assets/js/trajectory/visibility.js?v=stage01"></script>
+<script src="assets/js/trajectory/ranging.js?v=stage01"></script>
+<script src="assets/js/mission/recorder.js?v=stage01"></script>
+<script src="assets/js/core/engineering.js?v=stage01"></script>
+<script src="assets/js/mission/spherex.js?v=stage01"></script>
+<script src="assets/js/propulsion/feed.js?v=stage01"></script>
+<script src="assets/js/propulsion/expansion.js?v=stage01"></script>
+<script src="assets/js/propulsion/enthalpy.js?v=stage01"></script>
+<script src="assets/js/structure/shell.js?v=stage01"></script>
+<script src="assets/js/structure/fem.js?v=stage01"></script>
+<script src="assets/js/structure/ringdown.js?v=stage01"></script>
+<script src="assets/js/vehicles/spectrum.js?v=stage01"></script>
+<script src="assets/js/vehicles/thermal.js?v=stage01"></script>
+<script src="assets/js/recovery/fatigue.js?v=stage01"></script>
+<script src="assets/js/recovery/attitude.js?v=stage01"></script>
+<script src="assets/js/recovery/wheels.js?v=stage01"></script>
+<script src="assets/js/recovery/determination.js?v=stage01"></script>
+<script src="assets/js/recovery/settling.js?v=stage01"></script>
+<script src="assets/js/propulsion/cooling.js?v=stage01"></script>
+<script src="assets/js/structure/modes.js?v=stage01"></script>
+<script src="assets/js/recovery/reliability.js?v=stage01"></script>
+<script src="assets/js/recovery/life.js?v=stage01"></script>
+<script src="assets/js/structure/separation.js?v=stage01"></script>
+<script src="assets/js/core/starflight.js?v=stage01"></script>
+<script src="assets/js/core/launch.js?v=stage01"></script>
+<script src="assets/js/data/photos.js?v=stage01"></script>
+<script src="assets/js/core/photos.js?v=stage01"></script>
+<script src="assets/js/core/app.js?v=stage01"></script>
 </body></html>

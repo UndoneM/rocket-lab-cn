@@ -1,7 +1,7 @@
 (()=>{
  const {mount,plot,range,presets,teal,ink,rust,fix,label,line,dot,seq,chart}=HandbookStudy
- const {q,el,bind,readouts}=mount('flex','spectrum','06　公开数据复算　/　猎鹰 9 号与重型猎鹰','用户手册里的 5.13 g，装在支架上的仪器也会读到吗？',`
- <p>设想把加速度计分别装在载荷适配器和相机底座。两者只隔着一副支架，读数却可能差几倍。先从 SpaceX《Falcon 用户手册》表 5-10 的七个频谱点复算<b>接口的均方根加速度</b>，再用一个虚拟支架推算第二只加速度计的读数。</p>
+ const {q,el,bind,readouts}=mount('flex','spectrum','06　公开数据复算　/　猎鹰 9 号与重型猎鹰','《Falcon User’s Guide》里的 5.13 g，装在支架上的仪器也会读到吗？',`
+ <p>设想把加速度计分别装在载荷适配器和相机底座。两者只隔着一副支架，读数却可能差几倍。先从 SpaceX《Falcon User’s Guide》表 5-10 的七个频谱点复算<b>接口的均方根加速度</b>，再用一个虚拟支架推算第二只加速度计的读数。</p>
  <p><b>先找测点。</b> 原表给出载荷连接结构（PAF）顶部的最大预示随机振动环境，即基于飞行数据估计的振动输入包络。P95/50 指以 50% 的置信水平估计第 95 百分位。原表包络多个飞行事件，各轴采用同一谱。在 20–100 Hz，主要看整箭运动与模态。100–600 Hz 主要受气动声激励影响。600–2,000 Hz 还要看二级真空梅林发动机振动沿结构的传递。下图按单轴计算，尚未计入任务专用转接结构。这个包络不能当作某秒的实测加速度。</p>
  <div class="study-grid">
  <figure>${plot('双对数坐标下的接口加速度谱和单自由度设备响应谱')}
@@ -26,7 +26,7 @@
  <p>r 很小时设备跟随基座。r = 1 时 |H|² = 1 + 1/(4ζ²)，小阻尼会形成尖峰。用分母减去分子，得到 r²(r²−2)。两者相等时，传递率恰好为 1。因此 r &gt; √2 时传递率小于 1。增大阻尼能压低共振峰，却也会在高频段传递更多振动。</p>
  <p class="spec-convergence"></p>
  <p>输入包络由多个事件合成，响应计算把它当作平稳单轴输入。真实结构有多个振型、设备与基座耦合、声激励和不同安装方向。要评估相机支架焊缝，还需从加速度得到局部应力及持续时间，再做<a href="#fatigue">疲劳分析</a>。这张表不能直接给出试验合格结论或可复飞次数。</p></details>`,
- [['SpaceX · Falcon 用户手册表 5-10','https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=50']])
+ [['SpaceX · Falcon User’s Guide · 表 5-10','https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=50']])
  const data=[[20,.0044],[100,.0044],[300,.01],[700,.01],[800,.03],[925,.03],[2000,.00644]]
  const L=Math.log10
  const segments=data.slice(1).map(([b,w],i)=>{

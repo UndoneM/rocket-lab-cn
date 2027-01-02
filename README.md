@@ -1,4 +1,4 @@
-﻿# 现代航天工程手册 · 可复用运载器
+﻿# 现代航天工程 · 可复用运载器
 
 [在线阅读](https://undonem.github.io/rocket-lab-cn/)　·　[公式速查](https://undonem.github.io/rocket-lab-cn/#reference)
 
@@ -27,7 +27,9 @@
 
 点击目录中的章名可跳至章首，右侧箭头控制展开。输入概念、型号、公式或照片中的任务名即可检索，点击影像结果可直接看大图。使用「当前位置」可回到自动跟随。宽屏时目录与正文共同居中，窄屏时目录覆盖在正文上方。
 
-首页的海上回收示意可拖动、播放或按 20 个节点前后切换。一级和二级的动力段分别用青色和橙色标出。两级分离后，下方同步显示二级近景。轨迹、时长和动作顺序按一种需要二级再次点火的任务简化，时间轴经过非等比例压缩。下文 SPHEREx 案例是陆地回收，另有独立的任务时钟。
+首页可在猎鹰 9 号冷分离和星舰热分离之间切换。两条时间轴各自保留进度。星舰按第 16 飞的公开近似时刻选取节点，放慢级间排气、助推器翻转和飞船着陆过程，压缩绕地滑行时间。图中姿态、喷流、轨迹和比例用于示意。查看[两种级间剖面](https://undonem.github.io/rocket-lab-cn/#separation)可对照分离冲量、净空、压力和热流密度。
+
+猎鹰 9 号的海上回收示意可拖动、播放或按 20 个节点前后切换。一级和二级的动力段分别用青色和橙色标出。两级分离后，下方同步显示二级近景。轨迹、时长和动作顺序按一种需要二级再次点火的任务简化，时间轴经过非等比例压缩。下文 SPHEREx 案例是陆地回收，另有独立的任务时钟。
 
 ## 任务剖析
 
@@ -86,7 +88,7 @@
 | [分段比冲](https://undonem.github.io/rocket-lab-cn/#weighted) | 推进章前段环境压强和质量预算中的预留量联动。交换等耗量的两段，比较总冲量和速度增量。 |
 | [开普勒方程](https://undonem.github.io/rocket-lab-cn/#kepler) | 沿用霍曼转移的高度和时刻。改变牛顿迭代次数，用二分法复核位置偏差。 |
 | [疲劳损伤](https://undonem.github.io/rocket-lab-cn/#fatigue) | 从假设试件数据得到双对数斜率，对比次数和损伤各自占比。 |
-| [猎鹰接口振动谱](https://undonem.github.io/rocket-lab-cn/#spectrum) | 由 SpaceX 用户手册表 5-10 复算 5.13 g。另用假设的仪器支架讨论共振。 |
+| [猎鹰接口振动谱](https://undonem.github.io/rocket-lab-cn/#spectrum) | 由 SpaceX《Falcon User’s Guide》表 5-10 复算 5.13 g。另用假设的仪器支架讨论共振。 |
 | [瞬态导热](https://undonem.github.io/rocket-lab-cn/#thermal) | 用相反的两个温度阶跃解释测点峰值滞后。材料参数为算例假设。 |
 
 三维展厅的 10 个模型支持纵剖、横剖和侧剖。拖动剖切位置可同步查看三维切口和二维交线。选择「正对截面」后，镜头会随剖切面移动。「外观」恢复完整模型。截线只反映公开模型中已有的几何，无法推断未建模的内部结构。
@@ -128,14 +130,15 @@
 
 ```sh
 python tools/build.py
-python tools/verify.py "output/现代航天工程手册.html"
-python tools/test-studies.py "output/现代航天工程手册.html"
-python tools/test-mission.py "output/现代航天工程手册.html"
-python tools/test-chapters.py "output/现代航天工程手册.html"
-python tools/test-launch.py "output/现代航天工程手册.html"
-python tools/test-ground.py "output/现代航天工程手册.html"
-python tools/test-engineering.py "output/现代航天工程手册.html"
-python tools/test-photos.py "output/现代航天工程手册.html"
+python tools/verify.py "output/现代航天工程.html"
+python tools/test-studies.py "output/现代航天工程.html"
+python tools/test-mission.py "output/现代航天工程.html"
+python tools/test-chapters.py "output/现代航天工程.html"
+python tools/test-launch.py "output/现代航天工程.html"
+python tools/test-starflight.py "output/现代航天工程.html"
+python tools/test-ground.py "output/现代航天工程.html"
+python tools/test-engineering.py "output/现代航天工程.html"
+python tools/test-photos.py "output/现代航天工程.html"
 ```
 
 打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。单文件版也会内嵌任务案例的三张图像和航天影像集。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。

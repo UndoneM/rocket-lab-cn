@@ -2,8 +2,8 @@
 (()=>{
  const $=id=>document.getElementById(id)
  const slider=$('time'),play=$('play-flight')
- const windows=[[[5,29],[53,60],[67,74]],[[40,77],[85,90]]]
- const frames=[
+ const coldWindows=[[[5,29],[53,60],[67,74]],[[40,77],[85,90]]]
+ const coldFrames=[
   [0,'发射台待机','两级连接，发动机都未点火。整流罩内装着卫星，发射台支承整箭。'],
   [5,'一级点火','一级先建立推力，箭体暂时仍在台上。二级发动机保持关闭。'],
   [8,'起飞与转弯','一级推着二级和卫星一起上升。整流罩保护载荷，二级随整箭转弯。'],
@@ -31,15 +31,18 @@
  const between=(t,a,b)=>clamp((t-a)/(b-a))
  const smooth=x=>x*x*(3-2*x)
  const mix=(u,v,x)=>u+(v-u)*x
+ let windows=coldWindows,frames=coldFrames,hot=false
  const on=(t,i)=>windows[i].some(([a,b])=>a<=t&&t<b)
  const rad=Math.PI/180
  const scale=.54
  const scene=$('launch')
  $('stars').innerHTML=Array.from({length:107},(_,i)=>`<circle cx="${i*193%620}" cy="${(i*i*37+7*i)%189}" r="${.4+i%5*.16}" fill="#b6dbe8" opacity=".54"/>`).join('')
  $('ripples').innerHTML=Array.from({length:76},(_,i)=>`<path d="M${i*157%620} ${297+i*i%48}h${4+i%16}" stroke="#9ee9ee" opacity=".19"/>`).join('')
+ function setBars(){
  scene.querySelectorAll('.burn-bars i').forEach((row,i)=>{
   row.innerHTML=windows[i].map(([a,b])=>`<span style="left:${a}%;width:${b-a}%"></span>`).join('')
  })
+ }
  function track(id,trail){
   const route=$(id),length=route.getTotalLength(),trace=$(trail)
   trace.setAttribute('d',route.getAttribute('d'))
@@ -68,6 +71,22 @@
   const t=slider.valueAsNumber
   const i=frames.findLastIndex(([at])=>t>=at)
   const hot1=on(t,0),hot2=on(t,1)
+  scene.style.setProperty('--flight-pos',t+'%')
+  $('flight-prev').disabled=t===0
+  $('flight-next').disabled=t===100
+  if(hot){
+   const {phase,clock,caption,first,second}=StarFlight.draw(t,i)
+   if(i===previous)return
+   previous=i
+   status('first-state',first,hot1)
+   status('second-state',second,hot2)
+   $('phase').textContent=phase
+   $('phase-clock').textContent=clock
+   $('caption').textContent=caption
+   $('hot-desc').textContent=phase+'。'+caption
+   slider.setAttribute('aria-valuetext',`${clock}，${phase}，一级${first}，二级${second}`)
+   return
+  }
   const ascent=rise(between(t,8,33)**1.32)
   if(t<=8)ascent.angle=0
   const u=between(t,33,74)
@@ -99,9 +118,6 @@
   move('orbit-payload',`translate(${-4*drift} ${-53-42*drift})`)
   show('wings',t>97)
   move('wings',`scale(${smooth(between(t,97,100))} 1)`)
-  scene.style.setProperty('--flight-pos',t+'%')
-  $('flight-prev').disabled=t===0
-  $('flight-next').disabled=t===100
   if(i===previous)return
   previous=i
   const [,phase,caption]=frames[i]
@@ -114,14 +130,14 @@
   $('scene-description').textContent=phase+'。'+caption
   slider.setAttribute('aria-valuetext',`${phase}，一级${firstText}，二级${secondText}`)
  }
- let request=0,origin
+ let request=0,origin,rate=310
  function pause(){
   cancelAnimationFrame(request)
   request=0
   play.textContent=slider.valueAsNumber===100?'重播':'播放'
  }
  function animate(now){
-  slider.value=Math.min(100,(now-origin)/310)
+  slider.value=Math.min(100,(now-origin)/rate)
   draw()
   if(slider.valueAsNumber===100)pause()
   else request=requestAnimationFrame(animate)
@@ -129,10 +145,43 @@
  play.onclick=()=>{
   if(request){pause();return}
   if(slider.valueAsNumber===100)slider.value=0
-  origin=performance.now()-slider.valueAsNumber*310
+  origin=performance.now()-slider.valueAsNumber*rate
   play.textContent='暂停'
   request=requestAnimationFrame(animate)
  }
+ const positions={cold:0,hot:0}
+ function choose(mode,at){
+  positions[hot?'hot':'cold']=slider.valueAsNumber
+  hot=mode==='hot'
+  scene.dataset.flight=mode
+  frames=hot?StarFlight.frames:coldFrames
+  windows=hot?StarFlight.windows:coldWindows
+  rate=hot?460:310
+  previous=-1
+  slider.value=at??positions[mode]
+  for(const btn of scene.querySelectorAll('[data-flight-mode]')){
+   btn.setAttribute('aria-pressed',btn.dataset.flightMode===mode)
+  }
+  $('cold-scene').style.display=hot?'none':''
+  $('hot-scene').style.display=hot?'':'none'
+  $('phase-clock').textContent='海上回收示意 · 非等时'
+  $('flight-note').innerHTML=hot?'<a href="#ss">星舰第 16 飞 ↗</a>　时间为节点约时，动作慢放或压缩。青色记一级，橙色记二级。':'青色为一级点火，橙色为二级点火。海上回收示意，时间非等比。'
+  $('jump-ship').textContent=hot?'二级回收':'二级入轨'
+  setBars()
+  pause()
+  draw()
+ }
+ for(const btn of scene.querySelectorAll('[data-flight-mode]'))btn.onclick=()=>choose(btn.dataset.flightMode)
+ for(const link of document.querySelectorAll('[data-replay]'))link.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return
+  choose(link.dataset.replay,+link.dataset.at)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play.click()
+ })
+ function seek(at){slider.value=at;pause();draw()}
+ $('jump-separation').onclick=()=>seek(hot?22:33)
+ scene.querySelectorAll('a[href="#separation"]').forEach(a=>a.addEventListener('click',pause))
+ $('jump-booster').onclick=()=>seek(hot?41:67)
+ $('jump-ship').onclick=()=>seek(hot?77:85)
  slider.oninput=()=>{pause();draw()}
  slider.onpointerdown=pause
  function step(dir){
@@ -143,5 +192,5 @@
  $('flight-prev').onclick=()=>step(-1)
  $('flight-next').onclick=()=>step(1)
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
- draw()
+ choose('cold',0)
 })()

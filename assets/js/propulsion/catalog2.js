@@ -14,7 +14,7 @@
   ['ESA','https://www.esa.int/articles/about-us/directorates/space-transportation/ariane/the-engines-of-ariane-6'],
   ['国家航天局','https://www.cnsa.gov.cn/n6758968/n6758973/c10342660/content.html'],
   ['SpaceX · 星舰','https://www.spacex.com/vehicles/starship/'],
-  ['SpaceX · 猎鹰用户指南','https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19'],
+  ['SpaceX · Falcon User’s Guide','https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19'],
   ['NASA · 猛禽试验','https://www.nasa.gov/blogs/artemis/2023/09/14/spacex-completes-engine-tests-for-nasas-artemis-iii-moon-lander/']
  ]
  const rows=[
@@ -71,7 +71,7 @@
  sels.forEach((s,i)=>{rows.forEach(([n],k)=>s.add(new Option(n,k)));s.value=i;s.onchange=draw})
  const presets=[['同族换喷管',0,1],['甲烷循环',2,3],['氢氧上下级',12,13],['煤油双机',0,10],['欧日芯级',15,12],['梅林与猛禽',0,2]]
  const lessons=[
-  ['看喷管口径，别急着算推力差','一级要在海平面点火，还要给相邻的八台发动机留出空间。二级在高空点火，周围空气稀薄，燃气可以继续向外膨胀。两台发动机的喷管和工作环境都变了，不能把两栏相差的 136 kN 全算在喷管头上。按《猎鹰用户指南》正文，一级起飞推力约为 9 × 845 = 7,605 kN。该版汇总表另列 7,686 kN，两处的英制值却都是 1,710,000 磅力。换算约为 7,606 kN，故此处采用正文值。'],
+  ['看喷管口径，别急着算推力差','一级要在海平面点火，还要给相邻的八台发动机留出空间。二级在高空点火，周围空气稀薄，燃气可以继续向外膨胀。两台发动机的喷管和工作环境都变了，不能把两栏相差的 136 kN 全算在喷管头上。按《Falcon User’s Guide》正文，一级起飞推力约为 9 × 845 = 7,605 kN。该版汇总表另列 7,686 kN，两处的英制值却都是 1,710,000 磅力。换算约为 7,606 kN，故此处采用正文值。'],
   ['同样烧甲烷，热气还可以走两条不同的路','把燃料和氧化剂的名称先遮住，只问涡轮排气去哪里。猛禽的两路排气都通向主室，天鹊 12A 采用燃气发生器循环。推进剂相同，只说明它们带着相似的原料。'],
   ['氢氧发动机也能分担起飞任务','LE-9 在 H3 的一级，LE-5B-3 在二级。一级需要尽快把整箭推离发射台。到二级工作时，许多质量已经抛掉，可以花更长时间积累速度。表里两项均为真空推力，不能直接用来计算起飞推重比。'],
   ['数喷管，为什么会数错发动机？','在一台 RD-180 上能找到两个推力室，两者共用一套涡轮泵系统。猎鹰 9 号一级的九台梅林则各有自己的泵。图中喷口数量能帮助识别外形，判断有几台独立发动机还得看供给系统。'],

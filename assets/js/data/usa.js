@@ -12,7 +12,7 @@ window.usa = [
       ["SpaceX · 猎鹰 9 号结构", "https://www.spacex.com/vehicles/falcon-9/"],
       ["SpaceX · 第 5 飞 Twilight", "https://www.spacex.com/launches/twilight"],
       ["SpaceX · 第 11 飞 Transporter-17", "https://www.spacex.com/launches/transporter17"],
-      ["SpaceX · 用户手册一级结构（PDF）", "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19"],
+      ["SpaceX · Falcon User’s Guide · 一级结构（PDF）", "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf#page=19"],
       ["SES · 2017 年一季度报告（PDF）", "https://www.ses.com/sites/default/files/2017-04/Q1%202017_Press%20Release_EN.pdf#page=4"]
     ]
   },
