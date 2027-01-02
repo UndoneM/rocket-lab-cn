@@ -99,7 +99,8 @@ function addNav(el,id,title,keywords='',sub=false,model){
  a.onclick=()=>{if(model!==undefined)showModel(model);if(mobile.matches)fold(true)}
  $(el).append(a)
 }
-addNav('toc','home','概览与专题索引')
+addNav('toc','home','手册首页')
+addNav('toc','chapters','全书十章')
 addNav('toc','mission','SPHEREx 任务剖析')
 const missionLinks=[...document.querySelectorAll('.ms-tabs a')].map(tab=>{
  const content=$(tab.hash.slice(1))
@@ -116,7 +117,7 @@ const keywords={
  ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',
  design:'薄壁圆筒 屈曲 应力 模态'
 }
-const studyNames={weighted:'分段比冲与质量加权',strain:'应变与载荷反算',expansion:'喷管流动双解',kepler:'开普勒方程求解',fatigue:'载荷谱与疲劳',spectrum:'猎鹰振动谱复算',thermal:'星舰与热浸'}
+const studyNames={feed:'泵、管路与喷注压降',enthalpy:'喷管焓降与推力',shell:'筒段轴压与屈曲',fem:'支架有限元与收敛',ringdown:'关机振动与疲劳',weighted:'分段比冲与质量加权',strain:'应变与载荷反算',expansion:'喷管流动双解',kepler:'开普勒方程求解',fatigue:'载荷谱与疲劳',spectrum:'猎鹰振动谱复算',thermal:'星舰与热浸'}
 const groups=chapters.map((chapter,i)=>{
  const num=String(i+1).padStart(2,'0')
  const {title,short}=chapter.dataset
@@ -125,6 +126,11 @@ const groups=chapters.map((chapter,i)=>{
   const number=document.createElement('span')
   number.textContent=num+' '
   $('short').lastChild.prepend(number)
+  $('short').lastChild.title=title
+  const overview=document.createElement('a')
+  overview.href='#'+chapter.id
+  overview.innerHTML=`<span>${num}</span><strong>${title}</strong><small>${chapter.dataset.guide}</small>`
+  $('book-map').append(overview)
  }
  const group=document.createElement('details')
  const label=document.createElement('summary')
@@ -132,22 +138,36 @@ const groups=chapters.map((chapter,i)=>{
  group.append(label)
  $('toc').append(group)
  const topics=[...chapter.querySelectorAll(':scope > .topic')]
- const links=document.createElement('div')
+ const links=document.createElement('nav')
+ links.setAttribute('aria-label',title+'章内导航')
  links.className='chapter-links'
+ let section=0
+ function addSection(node,name,key,study=false){
+  const code=(short?num:'附')+'.'+(++section)
+  const heading=node.querySelector(study?'.study-kicker':'.topic-title')
+  if(study)heading.textContent=heading.textContent.replace(/^0[1-7]　/,'')
+  const badge=document.createElement('span')
+  badge.className='section-code'
+  badge.textContent=code
+  heading.prepend(badge)
+  const title=code+'　'+name
+  addNav('toc',node.id,title,key,true)
+  const entry=$('toc').lastChild
+  if(study)entry.classList.add('study-nav')
+  group.append(entry)
+  const link=document.createElement('a')
+  link.href='#'+node.id
+  link.textContent=code+' '+name
+  links.append(link)
+ }
  for(const topic of topics){
   const name=topic.querySelector('.topic-title').textContent
   const key=topic.id==='s5'?'':[...topic.children].filter(node=>!node.classList.contains('study')&&node.tagName!=='STYLE').map(node=>[node.innerText,...[...node.querySelectorAll('details,option')].map(x=>x.textContent)].join(' ')).join(' ')+' '+(keywords[topic.id]||'')
-  addNav('toc',topic.id,name,key,true)
-  group.append($('toc').lastChild)
-  const link=document.createElement('a')
-  link.href='#'+topic.id
-  link.textContent=name
-  links.append(link)
+  addSection(topic,name,key)
   for(const study of topic.querySelectorAll(':scope > .study')){
-   addNav('toc',study.id,studyNames[study.id],[...study.children].filter(n=>!n.classList.contains('study-next')).map(n=>n.textContent).join(' ')+' '+({spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导'}[study.id]||''),true)
-   const entry=$('toc').lastChild
-   entry.classList.add('study-nav')
-   group.append(entry)
+   const terms={spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导',shell:'屈曲 buckling NASA SP-8007',fem:'有限元 FEM FEA',ringdown:'自由衰减 阻尼 振动',enthalpy:'熵增 焓熵 喷管效率',feed:'涡轮泵 pressure drop'}
+   const text=[...study.children].filter(n=>!n.matches('.study-next,.bc-strip')).map(n=>n.textContent).join(' ')
+   addSection(study,studyNames[study.id],text+' '+(terms[study.id]||''),true)
   }
   if(topic.id==='s5')models.forEach((m,j)=>{
    addNav('toc',topic.id,m.name,JSON.stringify(m),true,j)
@@ -157,6 +177,12 @@ const groups=chapters.map((chapter,i)=>{
   })
  }
  chapter.firstElementChild.append(links)
+ const turn=document.createElement('nav')
+ turn.className='book-turn'
+ turn.setAttribute('aria-label',title+'翻章')
+ const prev=chapters[i-1],next=chapters[i+1]
+ turn.innerHTML=`<a href="#${prev?.id||'mission'}">← ${prev?.dataset.title||'任务剖析'}</a><a href="#chapters">全书十章 ↑</a><a href="#${next?.id||'home'}">${next?.dataset.title||'手册首页'} →</a>`
+ chapter.append(turn)
  return group
 })
 const clean=s=>s.toLowerCase().replace(/[–‑−]/g,'-').replace(/\s/g,'')
@@ -167,7 +193,7 @@ $('toc').append(empty)
 function search(){
  const query=clean($('search').value)
  groups.forEach((group,i)=>{
-  const match=clean(group.firstChild.textContent).includes(query)
+  const match=clean(group.firstChild.textContent).includes(query)||clean(chapters[i].querySelector('h2').textContent).includes(query)
   for(const a of group.querySelectorAll('a')){
    a.hidden=a.classList.contains('model-hit')?(!query||!clean(a.dataset.key).includes(query)):(!match&&!clean(a.dataset.key).includes(query))
   }
@@ -178,24 +204,38 @@ function search(){
  empty.hidden=groups.some(group=>!group.hidden)||missionLinks.some(a=>!a.hidden)
 }
 $('search').oninput=search
-const markers=[...document.querySelectorAll('#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
+const markers=[...document.querySelectorAll('#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
  const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
  const id=active?.id||'home'
  if(current===id)return
  current=id
  const chapter=active?.closest('.chapter')
- const idx=chapter?chapters.indexOf(chapter):0
+ const idx=chapters.indexOf(chapter)
  if(previousGroup!==idx){
   previousGroup=idx
   if(!clean($('search').value))search()
   groups.forEach((g,i)=>g.classList.toggle('current',i===idx&&!!chapter))
   const item=$('short').children[idx]
-  if(item)$('short').scrollLeft=item.offsetLeft-$('short').offsetLeft-30
+  if(item){
+   const rail=$('short'),prev=item.previousElementSibling
+   const start=prev&&rail.clientWidth>260?prev:item
+   rail.scrollLeft=start.offsetLeft-rail.offsetLeft
+  }
+  else if(idx<0)$('short').scrollLeft=0
  }
- for(const a of $('short').children)a.classList.toggle('on',a.hash==='#'+chapter?.id)
+ for(const a of $('short').children){
+  const on=a.hash==='#'+chapter?.id
+  a.classList.toggle('on',on)
+  if(on)a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
+ }
  for(const a of $('toc').querySelectorAll('a:not(.model-hit)'))a.classList.toggle('on',a.hash==='#'+id)
- groups[0].classList.toggle('current',chapter===chapters[0])
+ if(chapter&&!mobile.matches&&!clean($('search').value)){
+  const menu=$('drawer'),link=groups[idx].querySelector('.on')||groups[idx].firstChild
+  const {bottom,top}=link.getBoundingClientRect()
+  if(bottom>menu.clientHeight||top<0)menu.scrollTop+=top-menu.clientHeight/2
+ }
 }
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)

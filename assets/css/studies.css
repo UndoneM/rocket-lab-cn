@@ -45,8 +45,7 @@
 .study-directory span{grid-column:2;color:#466370;font-size:14px}
 .study-directory b{grid-row:1/3;font:600 16px/1.8 Cambria,serif}
 .study-directory a:hover strong{color:var(--teal)}
-#toc .study-nav{color:#006b65;padding-left:40px;border-left:2px solid #c4ddda}
-#toc .study-nav:before{content:'↳ ';color:#478886}
+#toc .study-nav{color:#006b65}
 @container(max-width:760px){.study-grid{grid-template-columns:1fr}.study .eq{font-size:16px;padding:9px 10px}.study-plot{max-height:440px}.study-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.study-metrics>div{padding:8px 10px}.study table{font-size:13px}.study th,.study td{padding:5px 3px}.study .buttons{gap:6px}}
 @media(max-width:760px){.study-directory{grid-template-columns:1fr}.study h4{font-size:20px}.study small{font-size:13px}.study figcaption{font-size:13px}}
 @media print{.study-grid,.study-metrics,figure{break-inside:avoid}.study{container-type:normal}}

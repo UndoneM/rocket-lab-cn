@@ -17,7 +17,7 @@
   ['map','光谱成图','六片探测器，怎样凑出 102 个颜色？']
  ]
  const names=pages.map(p=>'mission-'+p[0])
- const defaults={event:13,load:2,mass:20,flow:50,warm:90,passes:2,eff:70,a:7037.4,i:97.951,days:180,decl:0,power:400,margin:10,angle:35,exposure:116.9,jitter:.15,bias:0,band:1,step:8,spacing:11.8}
+ const defaults={event:13,load:2,...BurnCase.defaults,warm:90,passes:2,eff:70,a:7037.4,i:97.951,days:180,decl:0,power:400,margin:10,angle:35,exposure:116.9,jitter:.15,bias:0,band:1,step:8,spacing:11.8}
  let state={...defaults}
  const plot=(id,alt,h=290,dark=false)=>`<svg id="ms-${id}" class="ms-plot ${dark?'ms-dark':''}" viewBox="0 0 440 ${h}" role="img" aria-label="${alt}"></svg>`
  const figure=(id,alt,note,h,dark)=>`<figure>${plot(id,alt,h,dark)}<figcaption>${note}</figcaption></figure>`
@@ -74,14 +74,20 @@
  ${note('如果把加速度计的 3 g 读数当作向上的坐标加速度，再加一次重力，就会算出 4 mg 的接口力。按这里的模型，仪表读 3 g 时坐标加速度只有 2 g。自由落体时仪表接近零，重力仍然存在。')}
  <p>质量取论文表 1 的 499.9 kg。此处取近地 g ≈ g₀ = 9.80665 m/s²，忽略其他外力和转动。工程中的接口载荷还包括弯矩、分离冲击与振动。把合力均分给紧固件，需要另证刚度和受力对称。</p>
  <h4>同样点火 42 秒，能获得同样的速度增量吗？</h4>
- <p>二级从 39 分 28 秒工作到 40 分 10 秒，时间表给出了一个可核对的区间。下面只沿用这 42 秒。为隔离质量的影响，另设一台有效排气速度 c = 3,000 m/s 的假想发动机。滑块中的质量包含箭体、剩余推进剂和全部未分离载荷。这组数不代表梅林发动机或本次飞行遥测。</p>
+ <p>二级从 39 分 28 秒工作到 40 分 10 秒，时间表给出了一个可核对的区间。沿用这 42 秒，另设一台假想发动机。基准工况的有效排气速度为 3,000 m/s。它来自下方“焓降与推力”里的气体模型。滑块中的质量包含箭体、剩余推进剂和全部未分离载荷。这组数不代表梅林发动机或本次飞行遥测。</p>
  <div class="ms-duo">
  ${figure('burn','相同燃烧时长下的速度增量与初始加速度近似','青线按不断减小的质量积分。橙虚线把质量固定在点火前。蓝线始终保留 20 t、50 kg/s 的基准。切换为双倍质量时，推力和总冲量不变。')}
  <div>${control('mass','点火前组合体质量',12,40,1,' t')+control('flow','每秒消耗推进剂',20,80,1,' kg/s')}
- ${choices([['基准',{mass:20,flow:50}],['双倍质量',{mass:40,flow:50}],['只减流量',{flow:25}]])}
+ <details><summary>喷管与结构共用的工况</summary>
+ ${control('temp','气体总温',2600,4400,50,' K')+control('ratio','总压 / 出口静压',4,100,1)+control('eta','喷管效率',60,100,1,'%')+control('seconds','结构取样时刻',0,42,1,' s')}
+ <small>总温、压力比与效率决定有效排气速度。取样时刻只影响结构瞬时读数，速度增量始终对全段积分。</small></details>
+ ${choices([['基准',{...BurnCase.defaults}],['双倍质量',{mass:40,flow:50}],['只减流量',{flow:25}]])}
  ${work('burnCalc','手算三　时间先换成耗量，再换成速度','m(t) = m₀ − ṁt，F = cṁ<br>Δv = ∫₀ᵗ F/m(u) du = c ln[m₀/m(t)]')}
  </div></div>
- ${note('两次都烧 42 秒、每秒都消耗 50 kg，发动机也相同。起始质量由 20 t 增到 40 t，总冲量仍为 6,300 kN·s。由于相同的力要推动更大的质量，速度增量却下降。若要进一步还原实际飞行，还需推力方向和外力随时间的变化。')}
+ ${note('取基准发动机，两次都烧 42 秒、每秒都消耗 50 kg。起始质量由 20 t 增到 40 t，总冲量仍为 6,300 kN·s。由于相同的力要推动更大的质量，速度增量却下降。若要进一步还原实际飞行，还需推力方向和外力随时间的变化。')}
+ <h4>这股推力传到望远镜时，还剩多少？</h4>
+ <p id="ms-chain"></p>
+ <div class="ms-cites">${reach('feed','泵与管路')+reach('enthalpy','焓降与推力')+reach('shell','筒段内力')+reach('fem','接口有限元')+reach('ringdown','关机振动')}</div>
  ${cites(link('NASA Glenn · 变质量动量平衡','https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/ideal-rocket-equation/'),reach('weighted','对照分段比冲'),link('NASA · 计划节点',base+'key-milestones-for-tonights-launch-2/'),link('起飞记录与照片',base+'liftoff-of-spherex-punch-missions-2/'),link('一级陆地回收',base+'first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/'),link('JPL · 双任务结果','https://www.jpl.nasa.gov/news/nasa-launches-missions-to-study-sun-universes-beginning/'),reach('spectrum','核对接口随机振动'),reach('systems','查看地面与两级接口'))}`
  function drawFlight(){
   const {event:j,load}=state,[t,name,txt]=events[j]
@@ -103,12 +109,14 @@
   if(t<0)art+=L(414,28,'仍在倒数','end',gold)
   out('clock',art)
   out('delta',j===0?'这张表从起飞前 38 分钟的加注许可检查开始，这里从加注节点读起。':'从上一节点“'+events[j-1][1]+'”到当前节点，相隔 '+(t-events[j-1][0])+' s。'+(j===13?'再往后 22 s，才到二级首次关机。':'对照橙色工作段，两个事件的间隔未必是一次完整的燃烧时间。'))
-  const {mass,flow}=state
-  const dv=(t,m=mass,w=flow)=>-3000*Math.log1p(-w*t/(m*1000))
-  const approx=t=>3*flow*t/mass
-  const axis=chart([0,7,14,21,28,35,42],[0,250,500,750,1000],'点火后时间 / s','理想速度增量 / (m/s)')
-  out('burn',axis.axes+axis.curve(t=>dv(t,20,50),blue,5,'2 4')+axis.curve(approx,rust,2,'6 4')+axis.curve(t=>dv(t),teal,2.6)+dot(axis.X(42),axis.Y(dv(42)),teal,4))
-  out('burnCalc',`耗量 = ${flow} × 42 = ${flow*42} kg，末质量为 ${mass*1000-42*flow} kg。推力 ${3*flow} kN，冲量 ${3*flow*42} kN·s。代入质量比得 ${f(dv(42))} m/s。初始加速度乘以 42 秒得到 ${f(approx(42))} m/s，低估 ${f(dv(42)-approx(42))} m/s。`)
+  const {mass,flow,c,force,t:tt,kg,acc,N:contact}=BurnCase.model(state)
+  const dv=(t,m=mass,w=flow,speed=c)=>-speed*Math.log1p(-w*t/(m*1000))
+  const approx=t=>force*t/(mass*1000)
+  const tick=Math.max(100,Math.ceil(dv(42)/250)*50)
+  const axis=chart([0,7,14,21,28,35,42],seq(6,i=>i*tick),'点火后时间 / s','理想速度增量 / (m/s)')
+  out('burn',axis.axes+axis.curve(t=>dv(t,20,50,3000),blue,5,'2 4')+axis.curve(approx,rust,2,'6 4')+axis.curve(t=>dv(t),teal,2.6)+dot(axis.X(42),axis.Y(dv(42)),teal,4))
+  out('chain',`在点火后 ${tt} s，组合体剩余 ${kg} kg，沿推力方向的比力为 ${f(force/1000,2)} kN ÷ ${f(kg/1000,3)} t ≈ ${f(acc,3)} m/s²。只有其中 ${f(contact/1000,3)} kN 用来推着 499.9 kg 的望远镜加速。其余部分推着二级、其他载荷和余下的推进剂。这里忽略转动、气动与结构弹性，和上面近地面假设的加速度相互独立。`)
+  out('burnCalc',`当前 c = ${f(c,1)} m/s。耗量 = ${flow} × 42 = ${flow*42} kg，末质量为 ${mass*1000-42*flow} kg。推力 ${+f(force/1000,2)} kN，冲量 ${+f(force*42/1000,2)} kN·s。代入质量比得 ${f(dv(42))} m/s。初始加速度乘以 42 秒得到 ${f(approx(42))} m/s，低估 ${f(dv(42)-approx(42))} m/s。`)
   const G=499.9*9.80665/1000,N=G*(1+load)
   const arrow=(x,y,dy,c)=>abs(dy)<.1?'':line(x,y,x,y+dy,c,3)+`<path fill="${c}" d="M${x} ${y+dy}l-5 ${-Math.sign(dy)*9}h10Z"/>`
   const X=v=>207+40*v+40,Y=v=>217-v*7
@@ -359,8 +367,10 @@
  </details>`
  function snapshot(O,E,C){
   return {settings:{...state},rows:[
-   [0,'理想 Δv / (m/s)',-3000*Math.log1p(-state.flow*42/(state.mass*1000)),2],
-   [0,'接口力 / kN',499.9*9.80665*(1+state.load)/1000,2],
+   [0,'理想 Δv / (m/s)',BurnCase.model(state).dv,2],
+   [0,'取样推力 / kN',BurnCase.model(state).force/1000,2],
+   [0,'取样接口力 / kN',BurnCase.model(state).N/1000,3],
+   [0,'近地接口力 / kN',499.9*9.80665*(1+state.load)/1000,2],
    [1,'一圈 / 分',O.T/60,2],
    [1,'进动 / (°/天)',O.rate,4],
    [2,'地影 / 分',E.dark/60,1],
@@ -424,7 +434,8 @@
   }
   const O=orbitModel(state.a,state.i,state.days),E=lighting(O),C=cadence(O)
   const inputChanged=(...keys)=>!key||keys.includes(key)
-  if(inputChanged('event','load','mass','flow'))drawFlight()
+  if(inputChanged('event','load',...Object.keys(BurnCase.defaults)))drawFlight()
+  BurnCase.sync(state)
   if(inputChanged('i','a','days'))drawOrbit(O)
   if(inputChanged('i','a','days','warm','power','decl'))drawPower(O,E)
   if(inputChanged('a','angle','exposure','margin','jitter','bias'))drawPoint(O,C)
@@ -479,6 +490,7 @@
  q('.ms-hide').onclick=()=>close('mission')
  all('.ms-close').forEach(b=>b.onclick=()=>close('studies'))
  window.addEventListener('hashchange',navigate)
+ BurnCase.connect(patch=>{Object.assign(state,patch);update()})
  update()
  view(names.indexOf(location.hash.slice(1)))
  if(names.includes(location.hash.slice(1)))requestAnimationFrame(navigate)

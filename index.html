@@ -5,10 +5,11 @@
 <title>现代航天工程手册 · 可复用运载器</title>
 <link rel="stylesheet" href="assets/css/base.css?v=cut01">
 <link rel="stylesheet" href="assets/css/gallery.css?v=cut01">
-<link rel="stylesheet" href="assets/css/handbook.css?v=cut01">
+<link rel="stylesheet" href="assets/css/handbook.css?v=ten01">
 <link rel="stylesheet" href="assets/css/gallery-controls.css?v=cut01">
-<link rel="stylesheet" href="assets/css/studies.css?v=studies01">
+<link rel="stylesheet" href="assets/css/studies.css?v=ten01">
 <link rel="stylesheet" href="assets/css/mission.css?v=sp01">
+<link rel="stylesheet" href="assets/css/burn.css?v=ab01">
 <body>
 <aside id="drawer">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -16,13 +17,13 @@
 <nav id="toc"></nav>
 </aside>
 <main>
-<header class="top"><button id="menu" aria-controls="drawer">☰　目录</button><nav id="short"></nav><a class="repo" href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a></header>
+<header class="top"><button id="menu" aria-controls="drawer">☰　目录</button><nav id="short" aria-label="十章速览"></nav><a class="repo" href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a></header>
 <div id="home" class="hero">
 <div class="intro">
 <div class="kicker">现代航天工程手册　 /　 运载器篇</div>
 <h1>可复用运载器<br><em>系统与力学</em></h1>
 <p>同一枚一级，上升时由尾部推力架承载，返回时靠支腿或塔臂支承。沿着这条变化的载荷路径，可以把结构、推进、轨道与控制放进同一个工程问题里。</p>
-<div class="buttons"><a class="primary" href="#gallery">三维图册　↓</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
+<div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
 <div class="flight">
 <svg viewBox="0 0 520 312" role="img" aria-label="两级火箭分离与一级海上回收示意">
@@ -59,8 +60,13 @@
 <input aria-label="拖动查看飞行过程" id="time" type="range" min="0" max="100" value="74">
 <div id="caption"></div></div>
 </div></div>
+<div id="chapters"><div class="book-heading"><h2>全书十章</h2><a href="#appendix">附录　公式与文献 ↗</a></div>
+<nav id="book-map" aria-label="分章阅读"></nav></div>
 <div id="mission" role="region" aria-label="SPHEREx 实际任务剖析"></div>
 <div id="studies"><div class="kicker">工程算例　 /　 从测点到模型</div>
+<div class="bc-index"><h3>二级再点火的 42 秒　从发动机到望远镜</h3>
+<p>沿着一股推力，追踪泵的轴功、燃气的焓降、壳体受压和支架变形。改一次流量，五处图解一起重算。</p>
+<div class="buttons"><a href="#feed">泵与管路</a><a href="#enthalpy">焓降与推力</a><a href="#shell">筒段屈曲</a><a href="#fem">支架有限元</a><a href="#ringdown">关机振动</a></div></div>
 <div class="study-directory">
 <a href="#strain"><b>01</b><strong>四片应变片能还原哪些载荷？</strong><span>轴力与弯矩反算 · 识别零点漂移</span></a>
 <a href="#expansion"><b>02</b><strong>同一喷管截面为何有两个马赫数？</strong><span>壅塞与等熵流 · 检查压力推力</span></a>
@@ -69,24 +75,29 @@
 <a href="#fatigue"><b>05</b><strong>飞一次，结构经历几次循环？</strong><span>应力寿命曲线 · 比较载荷谱与损伤</span></a>
 <a href="#spectrum"><b>06</b><strong>复算猎鹰手册中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
 <a href="#thermal"><b>07</b><strong>表面冷却后，内层还在升温吗？</strong><span>从星舰热防护看瞬态导热 · 峰值滞后</span></a>
-<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>17 条常用关系式 · 返回对应推导</span></a>
+<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>22 条常用关系式 · 返回对应推导</span></a>
 </div></div>
-<div class="desk-links" aria-label="专题索引"><b>工程专题</b><a href="#flex">耦合振动</a><a href="#energy">发动机能量流</a><a href="#s2">质量敏感度</a><a href="#elements">轨道根数</a><a href="#feedback">闭环响应</a><a href="#ss">星舰剖面</a></div>
-<section class="chapter" id="structure" data-short="结构" data-title="结构与载荷"><div class="chapter-head"><b>01　结构与载荷</b><h2>从载荷路径到柔性振动</h2><p>同一根筒段，在发射台上受支承，起飞后传递推力，回收时又承受局部接触力。受力图给出载荷路径，振型决定哪些位置最容易放大运动。</p></div>
+<section class="chapter" id="architecture" data-short="构型" data-title="总体构型与分级" data-guide="三维剖面、地面级与一二级接口"><div class="chapter-head"><b>01　总体构型与分级</b><h2>从发射台到载荷适配器</h2><p>先看整箭如何组装，再沿接口逐级拆开。地面设备负责加注、供电与支承，分级后，两个飞行器各自需要哪些独立能力？</p></div>
 <div class="topic" id="gallery"></div>
-<div class="topic" id="systems"><h3 class="topic-title">从地面到上面级</h3><div id="structure2"></div></div>
-<div class="topic" id="design"><h3 class="topic-title">架构与结构设计</h3><div id="designLab"></div></div>
-<div class="topic" id="flex"><h3 class="topic-title">箭体弯曲与液体晃动</h3><div id="mechbook"></div></div>
+<div class="topic" id="systems"><h3 class="topic-title">地面级、一级与二级</h3><div id="structure2"></div></div>
 </section>
-<section class="chapter" id="propulsion" data-short="动力" data-title="推进系统"><div class="chapter-head"><b>02　推进系统</b><h2>推力、循环与能量转换</h2><p>推力来自排气动量与出口压力。沿推进剂流路反向追踪，还要回答泵所需的功率从哪里来，以及涡轮排气最终去了哪里。</p></div>
+<section class="chapter" id="propulsion" data-short="发动机" data-title="发动机原理与循环" data-guide="推力方程、五种循环与发动机图鉴"><div class="chapter-head"><b>02　发动机原理与循环</b><h2>从喷流动量到整机循环</h2><p>推力怎样产生？顺着燃料、氧化剂和涡轮排气的去向，辨认不同循环，再对照梅林、猛禽和其他发动机的工况与用途。</p></div>
 <div class="topic" id="s1"><h3 class="topic-title">推力方程与圆轨道速度</h3><div class="pair">
 <article><h3>真空中，火箭在推什么？</h3><p>坐在带轮滑板上向后抛出一只球，人就会向前滑。火箭不断向后排出高速气体，把推进剂的动量变化转成推力。它自己带着燃料和氧化剂，离开大气仍能工作。</p><div class="eq">F = ṁ vₑ + (pₑ − pₐ) Aₑ</div><p>第一项是每秒排出的质量乘以相对喷速。第二项来自喷口出口与环境的压差，乘以出口面积。竖直起飞时，推力还得超过整箭重量。</p></article>
 <article><h3>为什么飞着飞着就转弯了？</h3><p>把球水平抛得更快，落点会更远。若地球表面弯下去的速度恰好赶上球的下落，球便会一直绕着地球自由落体。火箭先穿过稠密大气，再逐步积累水平速度。</p><div class="eq">v = √(μ / r) ≈ 7.67 km/s</div><p>以高度 400 千米的圆轨道为例，地心距离 r 约 6,771 千米，地球引力参数 μ 约 398,600 km³/s²。令引力加速度 μ/r² 等于向心加速度 v²/r，就得到上式。</p></article></div></div>
 <div class="topic" id="power"><h3 class="topic-title">发动机分类与循环</h3><div id="engine2"></div></div>
-<div class="topic" id="energy"><h3 class="topic-title">推进系统能量与功率</h3><div id="propbook"></div></div>
 <div class="topic" id="atlas"><h3 class="topic-title">主流发动机图鉴</h3><div id="catalog2"></div></div>
 </section>
-<section class="chapter" id="trajectory" data-short="飞行" data-title="飞行力学"><div class="chapter-head"><b>03　飞行力学</b><h2>从变质量运动到空间轨道</h2><p>动力段用质量比估算速度增量，关机滑行段用力与能量描述轨迹。到达轨道后，还要用角动量确定轨道面的朝向。</p></div>
+<section class="chapter" id="thermofluids" data-short="热力与流动" data-title="热力学与流体力学" data-guide="泵与管路、壅塞、焓降与推力"><div class="chapter-head"><b>03　热力学与流体力学</b><h2>沿着推进剂，算清压力与能量</h2><p>从涡轮交给泵的轴功出发，核对管路所需的压升。进入喷管后，再从质量守恒和焓降计算喷流速度，把结果交给推力架。</p></div>
+<div class="topic" id="energy"><h3 class="topic-title">推进系统能量与功率</h3><div id="propbook"></div></div>
+</section>
+<section class="chapter" id="structure" data-short="结构" data-title="载荷、强度与稳定性" data-guide="应变反算、薄壳屈曲与有限元"><div class="chapter-head"><b>04　载荷、强度与稳定性</b><h2>沿推力架向上，哪一段更吃力？</h2><p>先在箭体上截取自由体，再用应变片反推截面内力。圆筒会不会先起皱，支架会缩短多少，需要分别检查稳定性与刚度。</p></div>
+<div class="topic" id="design"><h3 class="topic-title">载荷路径与结构设计</h3><div id="designLab"></div></div>
+</section>
+<section class="chapter" id="vibration" data-short="振动" data-title="结构动力学与振动" data-guide="耦合模态、关机响应与随机振动"><div class="chapter-head"><b>05　结构动力学与振动</b><h2>从箭体晃动到仪器响应</h2><p>同一个支架，关机时会自由振荡，在持续激励下还会放大某些频率。用振型、衰减曲线和接口振动谱分别描述这三件事。</p></div>
+<div class="topic" id="flex"><h3 class="topic-title">箭体弯曲与液体晃动</h3><div id="mechbook"></div></div>
+</section>
+<section class="chapter" id="trajectory" data-short="弹道" data-title="分级与上升弹道" data-guide="变质量积分、分段比冲与弹道"><div class="chapter-head"><b>06　分级与上升弹道</b><h2>从推进剂预算到关机状态</h2><p>给一级留出返航燃料，向上飞时能获得的速度增量就会改变。沿着质量随时间的变化，比较动力段和关机后的滑行段。</p></div>
 <div class="topic" id="s2"><h3 class="topic-title">分级与回收预算</h3>
 <p>一级分离前，二级、载荷和回收预留的推进剂都参与加速。分离后，一级干重和剩余推进剂一起脱离。这使同样一吨质量在不同阶段有不同的代价。</p>
 <article class="pair"><div><h3>算例　回收预留对上升段的影响</h3>
@@ -95,10 +106,12 @@
 </div><div><div class="eq">Δv = Iₛₚ g₀ ln(m₀ / m₁)</div><p>一级上升段　<strong id="dv"></strong></p><div class="bar"><div id="fill"></div></div><p id="loss"></p></div></article>
 <details><summary>代入数字，看懂火箭方程</summary><p id="calc"></p><p>比冲乘标准重力加速度就是有效排气速度。忽略重力和阻力，把每个瞬间的微小速度变化 −vₑ dm/m 累加，就得到对数项。这里固定起飞质量和载荷，计算结果无法直接换算成少送多少吨卫星。</p></details></div>
 <div class="topic" id="ballistics"><h3 class="topic-title">弹道方程与滑行</h3><div id="coast"></div></div>
+</section>
+<section class="chapter" id="orbital" data-short="轨道" data-title="轨道力学与变轨" data-guide="变轨、开普勒方程与空间轨道根数"><div class="chapter-head"><b>07　轨道力学与变轨</b><h2>从关机状态推到下一次过境</h2><p>已知某一刻的位置与速度，怎样确定轨道形状、卫星在轨道上的位置和轨道面的朝向？把解析关系与数值迭代放在一起核对。</p></div>
 <div class="topic" id="orbits"><h3 class="topic-title">轨道方程与变轨</h3><div id="orbit2"></div></div>
 <div class="topic" id="elements"><h3 class="topic-title">空间轨道与轨道根数</h3><div id="orbitbook"></div></div>
 </section>
-<section class="chapter" id="recovery" data-short="回收" data-title="回收与复用"><div class="chapter-head"><b>04　回收与复用</b><h2>从姿态响应到着陆载荷</h2><p>返程依次涉及气动控制、发动机减速和接触承载。理想制动距离给出几何条件，闭环响应还会受到惯量、阻尼与延迟的约束。</p></div>
+<section class="chapter" id="recovery" data-short="返回" data-title="返回控制与着陆" data-guide="姿态、闭环响应与垂直制动"><div class="chapter-head"><b>08　返回控制与着陆</b><h2>在剩余高度内把速度降下来</h2><p>分级带走了机械约束，一级还保留着惯性速度。先分析姿态如何响应力矩，再看延迟、推力和剩余高度怎样影响着陆。</p></div>
 <div class="topic" id="s3"><h3 class="topic-title">返回与姿态控制</h3><div class="trio">
 <article><h3>① 分离后往哪飞？</h3><p>一级仍有向前的速度。沿航向布置回收船，可以让一级继续向前飞一段。若要回到发射场附近，就得先消掉这部分水平速度，再向回加速。</p></article>
 <article><h3>② 高空如何转身？</h3><p>用扳手拧螺母时，力臂越长越省力。姿控喷口也利用这个原理。推力的作用线偏离质心，就产生力矩。绕主轴近似有 α = M / I，惯量越大，同样力矩带来的角加速度越小。</p></article>
@@ -106,13 +119,15 @@
 <details><summary>进阶　制导、导航和控制分别做什么？</summary><p>以落船为例，导航估计箭体相对甲板的位置、速度和姿态。制导根据偏差和可用推力更新期望轨迹。控制器再用发动机摆角等手段跟踪指令。传感器和执行机构都有延迟，修正过猛可能让箭体来回摆动。</p></details></div>
 <div class="topic" id="feedback"><h3 class="topic-title">闭环控制与动态响应</h3><div id="controlbook"></div></div>
 <div class="topic" id="s4"><h3 class="topic-title">垂直制动与着陆窗口</h3><div id="landing"></div></div>
-<div class="topic" id="s6"><h3 class="topic-title">从回收到复飞</h3>
+</section>
+<section class="chapter" id="reuse" data-short="复用" data-title="热防护与复飞评估" data-guide="瞬态导热、疲劳损伤与复飞成本"><div class="chapter-head"><b>09　热防护与复飞评估</b><h2>发动机熄火后，哪些载荷还在继续？</h2><p>外表面冷却时，结构内部可能仍在升温。把温度、应力循环与检修记录放在一起，再讨论回收一次能给下一次任务留下什么。</p></div>
+<div class="topic" id="s6"><h3 class="topic-title">回收检查与单次成本</h3>
 <div class="pair"><article><h3>检查一枚回来的一级</h3><p>从落地视频里能看到姿态，却看不到发动机经历了几次热循环、焊缝有没有裂纹。工程师还要回看温度、压力和振动记录，检查结构和发动机，再判断哪些部件可以继续用。</p><p>读任务公告时，找出助推器编号，再在下一次任务中找同一个编号。这样才能把两次发射连成一条复飞记录。</p></article>
 <article><h3>算例　复飞次数与单次成本</h3><p>用相对成本做一笔简账。一次性一级造价为 100，可复用一级造价为 150，每次回收和整修花 25。</p><label>总飞行次数 <b id="count"></b><input id="uses" type="range" min="1" max="20" value="5"></label><div class="eq" id="cost"></div><small>假设每次都回收，忽略运力差异、损失和固定费用。这些数字只用于演算。</small></article></div></div>
 </section>
-<section class="chapter" id="vehicles" data-short="型号" data-title="型号与演化"><div class="chapter-head"><b>05　型号与演化</b><h2>不同回收架构的工程取舍</h2><p>支腿把冲击传给尾段，塔臂把力传给上部捕获点。对照猎鹰 9 号与星舰的结构变更，区分型号设计目标、单次任务结果和同一硬件复飞记录。</p></div>
-<div class="topic" id="f9"><h3 class="topic-title">猎鹰 9 号演化</h3><div id="falcon2"></div></div>
-<div class="topic" id="ss"><h3 class="topic-title">星舰与超重型</h3><div id="ship2"></div></div>
+<section class="chapter" id="vehicles" data-short="型号" data-title="火箭型号与技术演化" data-guide="猎鹰 9 号、星舰与中美型号对照"><div class="chapter-head"><b>10　火箭型号与技术演化</b><h2>不同回收架构的工程取舍</h2><p>支腿把冲击传给尾段，塔臂把力传给上部捕获点。对照猎鹰 9 号与星舰的结构变更，区分型号设计目标、单次任务结果和同一硬件复飞记录。</p></div>
+<div class="topic" id="f9"><h3 class="topic-title">猎鹰 9 号演化</h3><div id="falcon2"></div><p class="see-also"><a href="#spectrum">用猎鹰用户手册复算载荷接口振动谱 →</a></p></div>
+<div class="topic" id="ss"><h3 class="topic-title">星舰与超重型</h3><div id="ship2"></div><p class="see-also"><a href="#thermal">沿星舰防热层看温度峰值如何滞后 →</a></p></div>
 <div class="topic" id="s5"><h3 class="topic-title">五种火箭对照</h3><p>选一个型号，沿着受力路径看它怎样停下来。每张卡片选取有公开记录的任务，区分设计目标、回收和复飞。</p><div class="buttons" id="models"></div><div id="case"></div></div>
 </section>
 <section class="chapter" id="appendix" data-short="" data-title="附录"><div class="chapter-head"><b>附录</b><h2>公式、文献与工程判据</h2><p>按符号和物理量定位推导。论文结果应连同工况引用，专利公开的结构还需要实物或飞行记录佐证。</p></div>
@@ -139,15 +154,21 @@
 <script src="assets/js/propulsion/propbook.js?v=hb01"></script>
 <script src="assets/js/trajectory/orbitbook.js?v=hb01"></script>
 <script src="assets/js/recovery/controlbook.js?v=hb01"></script>
-<script src="assets/js/core/handbook.js?v=studies01"></script>
+<script src="assets/js/core/handbook.js?v=ab01"></script>
 <script src="assets/js/core/studies.js?v=studies01"></script>
 <script src="assets/js/structure/strain.js?v=studies01"></script>
-<script src="assets/js/propulsion/expansion.js?v=studies01"></script>
 <script src="assets/js/trajectory/weighted.js?v=studies01"></script>
 <script src="assets/js/trajectory/kepler.js?v=studies01"></script>
+<script src="assets/js/mission/burn.js?v=ab01"></script>
+<script src="assets/js/mission/spherex.js?v=ab01"></script>
+<script src="assets/js/propulsion/feed.js?v=ab01"></script>
+<script src="assets/js/propulsion/expansion.js?v=studies01"></script>
+<script src="assets/js/propulsion/enthalpy.js?v=ab01"></script>
+<script src="assets/js/structure/shell.js?v=ab01"></script>
+<script src="assets/js/structure/fem.js?v=ab01"></script>
+<script src="assets/js/structure/ringdown.js?v=ab01"></script>
+<script src="assets/js/vehicles/spectrum.js?v=ten01"></script>
+<script src="assets/js/vehicles/thermal.js?v=ten01"></script>
 <script src="assets/js/recovery/fatigue.js?v=studies01"></script>
-<script src="assets/js/vehicles/spectrum.js?v=studies01"></script>
-<script src="assets/js/vehicles/thermal.js?v=studies01"></script>
-<script src="assets/js/mission/spherex.js?v=sp01"></script>
-<script src="assets/js/core/app.js?v=sp01"></script>
+<script src="assets/js/core/app.js?v=ten01"></script>
 </body></html>

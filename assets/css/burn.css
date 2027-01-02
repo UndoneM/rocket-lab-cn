@@ -1,0 +1,40 @@
+.bc-study{border-color:#176677}
+.bc-study a{font-weight:600}
+.bc-study .bc-strip{margin:12px 0 23px;background:#f1f6f7;border-radius:12px}
+.bc-strip nav{display:flex;gap:2px;flex-wrap:wrap;padding:6px 9px}
+.bc-strip nav a{padding:6px 9px;color:#315968;font-size:14px}
+.bc-strip nav a[aria-current]{background:#15596a;color:#fff;border-radius:6px}
+.bc-banner{background:#0c3046;color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:12px 25px;padding:14px 19px;align-items:center}
+.bc-banner b{color:#8bdfd4;font-size:14px}
+.bc-banner label,.bc-banner output{color:white}
+.bc-banner .bc-live{line-height:1.5;font-weight:bold;font-size:clamp(16px,2cqw,20px)}
+.bc-study .bc-banner input{margin:10px 0 3px;accent-color:#ffcc72}
+.bc-strip .bc-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:6px 27px}
+.bc-study .bc-strip details{margin:0;padding:9px 16px;border:0;font-size:14px}
+.bc-study .bc-strip summary{font-size:14px;color:#165568}
+.bc-study .bc-forward{float:right}
+.bc-study .study-next{display:flow-root}
+.bc-study .bc-dark{background:#0b293e;border-color:#0b293e}
+.bc-study .study-grid{align-items:start}
+.bc-study .eq{overflow-wrap:anywhere;font-weight:500}
+.bc-study h5{color:#15596a}
+.bc-study p,.bc-study label,.bc-strip{overflow-wrap:anywhere}
+.bc-study .bc-small{font-size:14px;color:#466071}
+.bc-study .bc-facts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:8px 0}
+.bc-study .bc-calc{font-variant-numeric:tabular-nums}
+.bc-study .bc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+.bc-study .bc-matrix td,.bc-study .bc-matrix th{padding:5px 4px}
+.bc-study .bc-stress{color:#9f410d;font-weight:600}
+.bc-study .bc-step{border-left:2px solid #1b7774;padding-left:14px}
+@container(max-width:760px){
+ .bc-banner,.bc-study .bc-grid{grid-template-columns:1fr}
+ .bc-study .bc-forward{float:none;display:block;margin-bottom:7px}
+ .bc-strip nav a{padding:4px 6px;font-size:13px}
+ .bc-study .bc-matrix td,.bc-study .bc-matrix th{font-size:12px}
+}
+#studies .bc-index{padding:0 0 15px;margin-bottom:18px;border-bottom:1px solid #bdd5d6}
+#studies .bc-index h3{margin:9px 0 5px}
+.bc-index p{margin:5px 0;color:#446071}
+.bc-index .buttons{margin:10px 0 0}
+.bc-index .buttons a:first-child{background:#14596a;color:white}
+@media print{.bc-strip nav,.bc-strip details,.bc-forward{display:none}}

@@ -2,19 +2,24 @@
 
 [在线阅读](https://undonem.github.io/rocket-lab-cn/)　·　[公式速查](https://undonem.github.io/rocket-lab-cn/#reference)
 
-面向具备机械、动力学或控制基础的读者。全书以可回收火箭为主线，按五个工程领域组织。每个专题将参数、图形和数学推导放在一起，配有模型假设和适用范围。
+面向具备机械、动力学或控制基础的读者。全书以可回收运载器为主线，分成[十章与附录](https://undonem.github.io/rocket-lab-cn/#chapters)。首页、目录、章内导航与正文共用相同的节号。原有专题和算例可继续用原书签直达。
 
-| 领域 | 可操作的图解 |
+| 章 | 主要内容 |
 | --- | --- |
-| 结构与载荷 | [三维图册](https://undonem.github.io/rocket-lab-cn/#gallery)、[分级剖面](https://undonem.github.io/rocket-lab-cn/#systems)、[弯曲与晃动耦合](https://undonem.github.io/rocket-lab-cn/#flex) |
-| 推进系统 | [五种循环](https://undonem.github.io/rocket-lab-cn/#power)、[泵与涡轮功率](https://undonem.github.io/rocket-lab-cn/#energy)、[18 款发动机对比](https://undonem.github.io/rocket-lab-cn/#atlas) |
-| 飞行力学 | [质量敏感度](https://undonem.github.io/rocket-lab-cn/#s2)、[霍曼转移](https://undonem.github.io/rocket-lab-cn/#orbits)、[空间轨道根数](https://undonem.github.io/rocket-lab-cn/#elements) |
-| 回收与复用 | [单轴闭环响应](https://undonem.github.io/rocket-lab-cn/#feedback)、[垂直制动](https://undonem.github.io/rocket-lab-cn/#s4)、[复飞成本](https://undonem.github.io/rocket-lab-cn/#s6) |
-| 型号与演化 | [猎鹰 9 号](https://undonem.github.io/rocket-lab-cn/#f9)、[星舰](https://undonem.github.io/rocket-lab-cn/#ss)、[五组型号对照](https://undonem.github.io/rocket-lab-cn/#s5) |
+| [01 总体构型与分级](https://undonem.github.io/rocket-lab-cn/#architecture) | SpaceX 三维图册与剖切、地面级、一级与二级接口 |
+| [02 发动机原理与循环](https://undonem.github.io/rocket-lab-cn/#propulsion) | 推力方程、五种流路与 18 款发动机 |
+| [03 热力学与流体力学](https://undonem.github.io/rocket-lab-cn/#thermofluids) | 轴功、泵与管路、壅塞、喷管焓降 |
+| [04 载荷、强度与稳定性](https://undonem.github.io/rocket-lab-cn/#structure) | 载荷路径、应变反算、薄壳屈曲与支架有限元 |
+| [05 结构动力学与振动](https://undonem.github.io/rocket-lab-cn/#vibration) | 弯曲与晃动耦合、关机卸载与随机振动 |
+| [06 分级与上升弹道](https://undonem.github.io/rocket-lab-cn/#trajectory) | 推进剂预留、分段比冲与滑行 |
+| [07 轨道力学与变轨](https://undonem.github.io/rocket-lab-cn/#orbital) | 霍曼转移、开普勒方程与空间轨道根数 |
+| [08 返回控制与着陆](https://undonem.github.io/rocket-lab-cn/#recovery) | 姿态、闭环响应与垂直制动 |
+| [09 热防护与复飞评估](https://undonem.github.io/rocket-lab-cn/#reuse) | 热浸、疲劳、复飞检查与成本 |
+| [10 火箭型号与技术演化](https://undonem.github.io/rocket-lab-cn/#vehicles) | 猎鹰 9 号、星舰与五种型号对照 |
 
 ## 任务剖析
 
-[跟着 SPHEREx 从发射读到成图](https://undonem.github.io/rocket-lab-cn/#mission-flight)。五个分段共用一组可修改的工况，在「跨页对照」可以记住当前值、查看 12 项差值或恢复参数。记录保存在当前页面内存中。发射计划、任务论文中的参数和独立的简化算例分别标明。
+[跟着 SPHEREx 从发射读到成图](https://undonem.github.io/rocket-lab-cn/#mission-flight)。五个分段共用一组可修改的工况，在「跨页对照」可以记住当前值、查看 14 项差值或恢复参数。记录保存在当前页面内存中。发射计划、任务论文中的参数和独立的简化算例分别标明。
 
 - [发射与分级](https://undonem.github.io/rocket-lab-cn/#mission-flight)对照两级的任务时钟，估算假设工况下的载荷接口力。
 - [巡天轨道](https://undonem.github.io/rocket-lab-cn/#mission-orbit)从半长轴求周期，再按一阶 J₂ 模型求节点漂移，保留与太阳同步目标的数值差异。
@@ -26,7 +31,13 @@
 
 ## 工程算例
 
-[七组算例](https://undonem.github.io/rocket-lab-cn/#studies)嵌入原有五个领域，支持独立书签和离线复算。公式速查可直达对应的模型、单位和适用条件。
+[工程算例索引](https://undonem.github.io/rocket-lab-cn/#studies)汇总五组相连的再点火计算和七组专项算例，支持独立书签和离线复算。
+
+从[泵与管路](https://undonem.github.io/rocket-lab-cn/#feed)到[喷管焓降](https://undonem.github.io/rocket-lab-cn/#enthalpy)，再到[筒段屈曲](https://undonem.github.io/rocket-lab-cn/#shell)、[支架有限元](https://undonem.github.io/rocket-lab-cn/#fem)和[关机振动](https://undonem.github.io/rocket-lab-cn/#ringdown)，共用六个工况参数。支杆面积比还会改变关机振动的固有频率。有限元网格只影响数值近似，振动计算采用解析刚度。
+
+[NASA 发射计划](https://science.nasa.gov/blogs/spherex/2025/03/11/key-milestones-for-tonights-launch-2/)给出二级再次点火至关机的 42 秒时间窗，望远镜发射质量 499.9 kg 取自任务论文表 1。供给、热力学、结构与卸载参数均为演算假设。另用 [NASA CTA8.3 独立压弯试验](https://ntrs.nasa.gov/api/citations/20210024768/downloads/NASA-TM-20210024768.pdf#page=60)比较试前和试后模型。
+
+公式速查可直达对应的模型、单位和适用条件。
 
 | 入口 | 可以直接核对的结果 |
 | --- | --- |
@@ -59,22 +70,26 @@
 | [assets/js/vehicles/](assets/js/vehicles/) | 猎鹰 9 号 `falcon2.js`、星舰与超重型 `ship2.js` |
 | [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和测验 |
 | 工程算例 | `assets/css/studies.css` 与 `assets/js/core/studies.js` 提供共用排版、图轴、输入与输出。各领域分别维护 `strain.js`、`expansion.js`、`weighted.js`、`kepler.js`、`fatigue.js`、`spectrum.js`、`thermal.js`。 |
+| 联动算例 | `assets/js/mission/burn.js` 与 `assets/css/burn.css` 维护共用工况与样式。推进章的 `feed.js`、`enthalpy.js` 和结构章的 `shell.js`、`fem.js`、`ringdown.js` 负责各自的数值模型与图形。 |
 | [models/](models/) | `lib.js`、10 组同名的模型脚本和 WebP 预览图、[作者署名](models/CREDITS.md)与软件许可 |
 
 ### 修改后如何检查
 
 1. **新增专题**时，在对应章节加入带唯一 `id` 的 `.topic` 和 `.topic-title`，在入口登记脚本。保留现有章节与专题的 `id`，以免读者的书签失效。专题内嵌的局部样式随对应脚本维护。
-2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js`、各算例脚本和任务剖析脚本，最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
+2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js`、普通算例、`mission/burn.js`、`mission/spherex.js` 和使用共用工况的算例（`fem.js` 先于 `ringdown.js`），最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
 3. **更新模型**时，在 `gallery.js` 核对模型键、展品信息和跳转链接。`models/` 中的脚本和预览图应与模型键同名，署名及许可需同步更新。通过 [猎鹰一级直达链接](https://undonem.github.io/rocket-lab-cn/?model=falcon9-stage1#gallery) 可检查 `?model=…#gallery` 选中状态。
 4. **回归检查**时，断网打开完整目录中的 `index.html`，检查目录检索、公式跳转、展品切换、剖切与算例联动。再从静态站点的项目子目录检查深链接和 `models/` 请求。
 
 ### 单文件版（可选）
 
-阅读和部署本站无需构建。维护工作区另有 `tools/`，与 `rocket-lab-cn/` 并列，未包含在本仓库中。准备单文件版时，在该工作区运行以下命令。验证需要 Python 的 Playwright 包和 Microsoft Edge。
+阅读和部署本站无需构建。维护工作区另有 `tools/`，与 `rocket-lab-cn/` 并列，未包含在本仓库中。准备单文件版时，在该工作区运行以下命令。验证需要 Python 的 Playwright、SciPy 和 Microsoft Edge。
 
 ```sh
 python tools/build.py
 python tools/verify.py "output/现代航天工程手册.html"
+python tools/test-studies.py "output/现代航天工程手册.html"
+python tools/test-mission.py "output/现代航天工程手册.html"
+python tools/test-chapters.py "output/现代航天工程手册.html"
 ```
 
 打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。任务案例也会内嵌 `assets/media/` 的三张图像。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。
