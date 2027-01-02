@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="assets/css/gallery.css?v=cut01">
 <link rel="stylesheet" href="assets/css/handbook.css?v=cut01">
 <link rel="stylesheet" href="assets/css/gallery-controls.css?v=cut01">
+<link rel="stylesheet" href="assets/css/studies.css?v=studies01">
 <body>
 <aside id="drawer">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -20,7 +21,7 @@
 <div class="kicker">现代航天工程手册　 /　 运载器篇</div>
 <h1>可复用运载器<br><em>系统与力学</em></h1>
 <p>同一枚一级，上升时由尾部推力架承载，返回时靠支腿或塔臂支承。沿着这条变化的载荷路径，可以把结构、推进、轨道与控制放进同一个工程问题里。</p>
-<div class="buttons"><a class="primary" href="#gallery">三维图册　↓</a><a href="#reference">公式与符号</a></div>
+<div class="buttons"><a class="primary" href="#gallery">三维图册　↓</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
 <div class="flight">
 <svg viewBox="0 0 520 312" role="img" aria-label="两级火箭分离与一级海上回收示意">
@@ -56,6 +57,17 @@
 <div class="panel"><header><b id="phase"></b><small>过程示意 · 非遥测</small></header>
 <input aria-label="拖动查看飞行过程" id="time" type="range" min="0" max="100" value="74">
 <div id="caption"></div></div>
+</div></div>
+<div id="studies"><div class="kicker">工程算例　 /　 从测点到模型</div>
+<div class="study-directory">
+<a href="#strain"><b>01</b><strong>四片应变片能还原哪些载荷？</strong><span>轴力与弯矩反算 · 识别零点漂移</span></a>
+<a href="#expansion"><b>02</b><strong>同一喷管截面为何有两个马赫数？</strong><span>壅塞与等熵流 · 检查压力推力</span></a>
+<a href="#weighted"><b>03</b><strong>两段比冲能直接取平均吗？</strong><span>压强与推力 · 验算一级速度增量</span></a>
+<a href="#kepler"><b>04</b><strong>滑行时间过半，卫星到了哪里？</strong><span>开普勒方程 · 逐步核对位置偏差</span></a>
+<a href="#fatigue"><b>05</b><strong>飞一次，结构经历几次循环？</strong><span>应力寿命曲线 · 比较载荷谱与损伤</span></a>
+<a href="#spectrum"><b>06</b><strong>复算猎鹰手册中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
+<a href="#thermal"><b>07</b><strong>表面冷却后，内层还在升温吗？</strong><span>从星舰热防护看瞬态导热 · 峰值滞后</span></a>
+<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>17 条常用关系式 · 返回对应推导</span></a>
 </div></div>
 <div class="desk-links" aria-label="专题索引"><b>工程专题</b><a href="#flex">耦合振动</a><a href="#energy">发动机能量流</a><a href="#s2">质量敏感度</a><a href="#elements">轨道根数</a><a href="#feedback">闭环响应</a><a href="#ss">星舰剖面</a></div>
 <section class="chapter" id="structure" data-short="结构" data-title="结构与载荷"><div class="chapter-head"><b>01　结构与载荷</b><h2>从载荷路径到柔性振动</h2><p>同一根筒段，在发射台上受支承，起飞后传递推力，回收时又承受局部接触力。受力图给出载荷路径，振型决定哪些位置最容易放大运动。</p></div>
@@ -114,10 +126,10 @@
 <script src="assets/js/recovery/landing.js?v=hb01"></script>
 <script src="assets/js/structure/structure2.js?v=hb01"></script>
 <script src="assets/js/structure/design.js?v=hb01"></script>
-<script src="assets/js/propulsion/engine2.js?v=hb01"></script>
+<script src="assets/js/propulsion/engine2.js?v=studies01"></script>
 <script src="assets/js/propulsion/catalog2.js?v=hb01"></script>
 <script src="assets/js/trajectory/flight.js?v=hb01"></script>
-<script src="assets/js/trajectory/orbit2.js?v=hb01"></script>
+<script src="assets/js/trajectory/orbit2.js?v=studies01"></script>
 <script src="assets/js/vehicles/falcon2.js?v=hb01"></script>
 <script src="assets/js/vehicles/ship2.js?v=hb01"></script>
 <script src="assets/js/structure/gallery.js?v=cut01"></script>
@@ -125,6 +137,14 @@
 <script src="assets/js/propulsion/propbook.js?v=hb01"></script>
 <script src="assets/js/trajectory/orbitbook.js?v=hb01"></script>
 <script src="assets/js/recovery/controlbook.js?v=hb01"></script>
-<script src="assets/js/core/handbook.js?v=hb01"></script>
-<script src="assets/js/core/app.js?v=hb01"></script>
+<script src="assets/js/core/handbook.js?v=studies01"></script>
+<script src="assets/js/core/studies.js?v=studies01"></script>
+<script src="assets/js/structure/strain.js?v=studies01"></script>
+<script src="assets/js/propulsion/expansion.js?v=studies01"></script>
+<script src="assets/js/trajectory/weighted.js?v=studies01"></script>
+<script src="assets/js/trajectory/kepler.js?v=studies01"></script>
+<script src="assets/js/recovery/fatigue.js?v=studies01"></script>
+<script src="assets/js/vehicles/spectrum.js?v=studies01"></script>
+<script src="assets/js/vehicles/thermal.js?v=studies01"></script>
+<script src="assets/js/core/app.js?v=studies01"></script>
 </body></html>

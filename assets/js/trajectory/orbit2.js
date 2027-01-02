@@ -29,7 +29,7 @@
  <p>假设上面级已把卫星送入低圆轨道。想去更高的圆轨道，为什么两次都要沿飞行方向加速，最后的环绕速度反而更低？先拖动时间，再沿着下方的推导找答案。</p>
  <p class="orb-note">接着看 SPHEREx 任务。<a href="https://science.nasa.gov/blogs/spherex/2025/03/11/first-stage-sticks-the-landing-second-stage-engine-cuts-off-3/" target="_blank" rel="noopener">NASA 在宣布猎鹰 9 号一级落地时 ↗</a>，同时报告了二级发动机关机，预计约半小时后才释放望远镜。这段时间里，两者仍携手绕地球飞行。下面换一组示例轨道，把一次自由滑行拆开观察。</p>
  <article>
- <h3>霍曼转移实验　·　从一个圆到另一个圆</h3>
+ <h3>霍曼转移　·　从一个圆到另一个圆</h3>
  <div class="orb-layout">
  <div>
  <div class="orb-chart">
@@ -183,6 +183,7 @@
    $('alt').textContent=Math.round(r-R)
    $('speed').textContent=fmt(Math.hypot(vx,vy))
    $('percent').value=(100*f).toFixed(1)+'%'
+   root.dispatchEvent(new Event('orbitread'))
  }
  function stop(){
    cancelAnimationFrame(frame)

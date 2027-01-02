@@ -207,7 +207,7 @@
     q('.e2result').innerHTML='<b>比冲 '+(f*10/9.80665).toFixed(1)+' s　·　'+(pa>60?'过膨胀':pa<60?'欠膨胀':'压力匹配')+'</b>　'+(pa>60?'出口压强低于环境，压力项为负。':pa<60?'燃气离开出口时仍能继续膨胀，压力项为正。':'压力项为零，燃气携带的动量仍产生推力。')
   }
   range.oninput=update
-  root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{range.value=b.dataset.p;update()})
+  root.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{range.value=b.dataset.p;range.dispatchEvent(new Event('input'))})
   update()
 })()
 

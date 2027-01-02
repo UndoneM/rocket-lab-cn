@@ -12,6 +12,20 @@
 | 回收与复用 | [单轴闭环响应](https://undonem.github.io/rocket-lab-cn/#feedback)、[垂直制动](https://undonem.github.io/rocket-lab-cn/#s4)、[复飞成本](https://undonem.github.io/rocket-lab-cn/#s6) |
 | 型号与演化 | [猎鹰 9 号](https://undonem.github.io/rocket-lab-cn/#f9)、[星舰](https://undonem.github.io/rocket-lab-cn/#ss)、[五组型号对照](https://undonem.github.io/rocket-lab-cn/#s5) |
 
+## 工程算例
+
+[七组算例](https://undonem.github.io/rocket-lab-cn/#studies)嵌入原有五个领域，支持独立书签和离线复算。公式速查可直达对应的模型、单位和适用条件。
+
+| 入口 | 可以直接核对的结果 |
+| --- | --- |
+| [薄壁圆筒应变反算](https://undonem.github.io/rocket-lab-cn/#strain) | 共同零漂会让反算轴力偏移，而四片拟合残差仍可为零。 |
+| [喷管流动双解](https://undonem.github.io/rocket-lab-cn/#expansion) | 面积比为 2、比热比为 1.4 时，两支马赫数分别约为 0.306 和 2.197。 |
+| [分段比冲](https://undonem.github.io/rocket-lab-cn/#weighted) | 推进章前段环境压强和质量预算中的预留量联动。交换等耗量的两段，比较总冲量和速度增量。 |
+| [开普勒方程](https://undonem.github.io/rocket-lab-cn/#kepler) | 沿用霍曼转移的高度和时刻。改变牛顿迭代次数，用二分法复核位置偏差。 |
+| [疲劳损伤](https://undonem.github.io/rocket-lab-cn/#fatigue) | 从假设试件数据得到双对数斜率，对比次数和损伤各自占比。 |
+| [猎鹰接口振动谱](https://undonem.github.io/rocket-lab-cn/#spectrum) | 由 SpaceX 用户手册表 5-10 复算 5.13 g。另用假设的仪器支架讨论共振。 |
+| [瞬态导热](https://undonem.github.io/rocket-lab-cn/#thermal) | 用相反的两个温度阶跃解释测点峰值滞后。材料参数为算例假设。 |
+
 三维展厅的 10 个模型支持纵剖、横剖和侧剖。拖动剖切位置可同步查看三维切口和二维交线。选择「正对截面」后，镜头会随剖切面移动。「外观」恢复完整模型。截线只反映公开模型中已有的几何，无法推断未建模的内部结构。
 
 完整解压仓库后打开 index.html 即可离线阅读。三维旋转需要 WebGL 2，不支持时显示静态图。原始报告和论文需要联网。请保留[模型作者与许可说明](models/CREDITS.md)。
@@ -32,12 +46,13 @@
 | [assets/js/recovery/](assets/js/recovery/) | 闭环响应 `controlbook.js`、垂直制动 `landing.js` |
 | [assets/js/vehicles/](assets/js/vehicles/) | 猎鹰 9 号 `falcon2.js`、星舰与超重型 `ship2.js` |
 | [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和测验 |
+| 工程算例 | `assets/css/studies.css` 与 `assets/js/core/studies.js` 提供共用排版、图轴、输入与输出。各领域分别维护 `strain.js`、`expansion.js`、`weighted.js`、`kepler.js`、`fatigue.js`、`spectrum.js`、`thermal.js`。 |
 | [models/](models/) | `lib.js`、10 组同名的模型脚本和 WebP 预览图、[作者署名](models/CREDITS.md)与软件许可 |
 
 ### 修改后如何检查
 
 1. **新增专题**时，在对应章节加入带唯一 `id` 的 `.topic` 和 `.topic-title`，在入口登记脚本。保留现有章节与专题的 `id`，以免读者的书签失效。专题内嵌的局部样式随对应脚本维护。
-2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，最后依次执行 `handbook.js` 和 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
+2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js` 和各算例脚本，最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
 3. **更新模型**时，在 `gallery.js` 核对模型键、展品信息和跳转链接。`models/` 中的脚本和预览图应与模型键同名，署名及许可需同步更新。通过 [猎鹰一级直达链接](https://undonem.github.io/rocket-lab-cn/?model=falcon9-stage1#gallery) 可检查 `?model=…#gallery` 选中状态。
 4. **回归检查**时，断网打开完整目录中的 `index.html`，检查目录检索、公式跳转、展品切换、剖切与算例联动。再从静态站点的项目子目录检查深链接和 `models/` 请求。
 

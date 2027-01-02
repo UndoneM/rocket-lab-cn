@@ -100,6 +100,7 @@ function addNav(el,id,title,keywords='',sub=false,model){
  $(el).append(a)
 }
 addNav('toc','home','概览与专题索引')
+addNav('toc','studies','工程算例索引')
 const chapters=[...document.querySelectorAll('main > .chapter')]
 const keywords={
  gallery:'3D spacex Raptor Starship Falcon Dragon 猛禽 三维 火箭模型',
@@ -107,6 +108,7 @@ const keywords={
  ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',
  design:'薄壁圆筒 屈曲 应力 模态'
 }
+const studyNames={weighted:'分段比冲与质量加权',strain:'应变与载荷反算',expansion:'喷管流动双解',kepler:'开普勒方程求解',fatigue:'载荷谱与疲劳',spectrum:'猎鹰振动谱复算',thermal:'星舰与热浸'}
 const groups=chapters.map((chapter,i)=>{
  const num=String(i+1).padStart(2,'0')
  const {title,short}=chapter.dataset
@@ -126,13 +128,19 @@ const groups=chapters.map((chapter,i)=>{
  links.className='chapter-links'
  for(const topic of topics){
   const name=topic.querySelector('.topic-title').textContent
-  const key=topic.id==='s5'?'':topic.innerText+' '+[...topic.querySelectorAll('details')].map(d=>d.textContent).join(' ')+' '+(keywords[topic.id]||'')+' '+[...topic.querySelectorAll('summary,button,option')].map(x=>x.textContent).join(' ')
+  const key=topic.id==='s5'?'':[...topic.children].filter(node=>!node.classList.contains('study')&&node.tagName!=='STYLE').map(node=>[node.innerText,...[...node.querySelectorAll('details,option')].map(x=>x.textContent)].join(' ')).join(' ')+' '+(keywords[topic.id]||'')
   addNav('toc',topic.id,name,key,true)
   group.append($('toc').lastChild)
   const link=document.createElement('a')
   link.href='#'+topic.id
   link.textContent=name
   links.append(link)
+  for(const study of topic.querySelectorAll(':scope > .study')){
+   addNav('toc',study.id,studyNames[study.id],[...study.children].filter(n=>!n.classList.contains('study-next')).map(n=>n.textContent).join(' ')+' '+({spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导'}[study.id]||''),true)
+   const entry=$('toc').lastChild
+   entry.classList.add('study-nav')
+   group.append(entry)
+  }
   if(topic.id==='s5')models.forEach((m,j)=>{
    addNav('toc',topic.id,m.name,JSON.stringify(m),true,j)
    const a=$('toc').lastChild
@@ -143,7 +151,7 @@ const groups=chapters.map((chapter,i)=>{
  chapter.firstElementChild.append(links)
  return group
 })
-const clean=s=>s.toLowerCase().replace(/\s/g,'')
+const clean=s=>s.toLowerCase().replace(/[–‑−]/g,'-').replace(/\s/g,'')
 let current,previousGroup
 const empty=document.createElement('p')
 empty.textContent='没有找到相关内容，试试“发动机”或“轨道”。'
@@ -161,7 +169,7 @@ function search(){
  empty.hidden=groups.some(group=>!group.hidden)
 }
 $('search').oninput=search
-const markers=[...document.querySelectorAll('main > .chapter,.chapter > .topic')]
+const markers=[...document.querySelectorAll('#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
  const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
  const id=active?.id||'home'
