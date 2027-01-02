@@ -30,34 +30,6 @@ function update(){
 }
 $('fuel').oninput=$('uses').oninput=update
 update()
-for(let i=0;i<100;i++){
- $('stars').innerHTML+='<circle cx="'+(i*157%520)+'" cy="'+(i*i*31%193)+'" r="'+(.4+i%5*.18)+'" fill="white" opacity=".55"/>'
- $('ripples').innerHTML+='<path d="M'+(i*157%520)+' '+(270+i*i%43)+'h'+(4+i%16)+'" stroke="#9ee9ee" opacity=".3"/>'
-}
-const route=$('route'),len=route.getTotalLength()
-$('trail').setAttribute('d',route.getAttribute('d'))
-let split=0
-while(split<len && route.getPointAtLength(split).x<179)split++
-function fly(){
- const t=+$('time').value, d=t<40?t*split/40:split+(t-40)*(len-split)/60, p=route.getPointAtLength(d)
- const stage=t<40?0:t<54?1:t<73?2:t<91?3:4
- const [title,info]=[
- ['上升','一级推动整箭爬升并逐渐转弯。图中放大显示一级，省略上面级外形。'],
- ['分级','二级沿橙色路线继续加速。一级脱离后改变姿态，让发动机朝向来流。'],
- ['滑行','一级沿航向飞向海上回收区。高空空气稀薄，姿控喷口可以帮助转向。'],
- ['再入','一级下降到更稠密的大气中。发动机短时反推减速，栅格舵修正姿态。'],
- ['着陆','一级再次点火，展开支腿。接触甲板时，还要控制相对速度和倾角。']
- ][stage]
- const angle=t<40?t*1.55:t<54?62-(t-40)*10:t<90?-78+(t-54)*2.1:0
- $('booster').setAttribute('transform','translate('+p.x+' '+(p.y-32*Math.pow(t/100,8)-32*Math.pow(1-t/100,8))+') rotate('+angle+') scale(.64)')
- $('trail').setAttribute('stroke-dasharray',d+' '+(len+1))
- $('legs').style.display=t>=94?'':'none'
- $('plume').style.display=t<40||t>=73&&t<82||t>=91&&t<100?'':'none'
- $('phase').textContent='0'+(stage+1)+'　'+title
- $('caption').textContent=info
-}
-$('time').oninput=fly
-fly()
 const questions=[
  ['地面脐带断开后，箭上设备仍需工作，哪项测试最能暴露接口问题？',['检查整流罩外形','模拟地面供电转箭上供电'],1,'切换瞬间的电压和通信连续性需要联合验证。'],
  ['闭式膨胀循环中，涡轮工质主要从哪里吸热？',['推力室冷却通道','外界空气'],0,'燃料带走壁面热量，随后膨胀做功。'],
@@ -83,12 +55,23 @@ questions.forEach(([q,choices,right,why],i)=>{
  $('quiz').append(a)
 })
 const mobile=matchMedia('(max-width:1000px)')
-function fold(v){document.body.classList.toggle('fold',v);$('menu').setAttribute('aria-expanded',!v)}
-fold(mobile.matches)
-mobile.onchange=()=>fold(mobile.matches)
-$('close').onclick=()=>fold(true)
+// Keep the visible passage anchored when the available text width changes.
+function fold(v,keep=true){
+ const pin=keep&&!mobile.matches&&scrollY>0
+  ?document.elementFromPoint(innerWidth*.6,document.querySelector('.top').offsetHeight+45)?.closest('p,h2,h3,h4,h5,li,figure,label,summary,article,.study,.topic,.chapter')
+  :null
+ const y=pin?.getBoundingClientRect().top
+ document.body.classList.toggle('fold',v)
+ $('menu').setAttribute('aria-expanded',String(!v))
+ $('menu').textContent=v?'☰　目录':'☰　收起'
+ if(pin)window.scrollBy({top:pin.getBoundingClientRect().top-y,behavior:'instant'})
+ if(!v&&keep)revealCurrent()
+}
+fold(mobile.matches,false)
+mobile.onchange=()=>fold(mobile.matches,false)
+$('close').onclick=()=>{fold(true);$('menu').focus({preventScroll:true})}
 $('menu').onclick=()=>fold(!document.body.classList.contains('fold'))
-document.addEventListener('keydown',e=>{if(e.key==='Escape')fold(true)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))fold(true)})
 document.querySelector('main').addEventListener('click',e=>{if(mobile.matches&&!e.target.closest('#menu'))fold(true)})
 function addNav(el,id,title,keywords='',sub=false,model){
  const a=document.createElement('a')
@@ -134,7 +117,13 @@ const groups=chapters.map((chapter,i)=>{
  }
  const group=document.createElement('details')
  const label=document.createElement('summary')
- label.textContent=short?num+'　'+title:title
+ const dest=document.createElement('a')
+ dest.href='#'+chapter.id
+ dest.textContent=short?num+'　'+title:title
+ dest.onclick=()=>{if(mobile.matches)fold(true)}
+ label.append(dest)
+ label.setAttribute('aria-label','展开或收起'+title)
+ label.title='点击章名跳转，点击箭头展开或收起'
  group.append(label)
  $('toc').append(group)
  const topics=[...chapter.querySelectorAll(':scope > .topic')]
@@ -150,9 +139,12 @@ const groups=chapters.map((chapter,i)=>{
   badge.className='section-code'
   badge.textContent=code
   heading.prepend(badge)
-  const title=code+'　'+name
+  const title=code+' '+name
   addNav('toc',node.id,title,key,true)
   const entry=$('toc').lastChild
+  const number=document.createElement('span')
+  number.textContent=code
+  entry.replaceChildren(number,document.createTextNode(name))
   if(study)entry.classList.add('study-nav')
   group.append(entry)
   const link=document.createElement('a')
@@ -186,24 +178,48 @@ const groups=chapters.map((chapter,i)=>{
  return group
 })
 const clean=s=>s.toLowerCase().replace(/[–‑−]/g,'-').replace(/\s/g,'')
-let current,previousGroup
+let current,previousGroup,manual=false,priorSearch=null
 const empty=document.createElement('p')
 empty.textContent='没有找到相关内容，试试“发动机”或“轨道”。'
 $('toc').append(empty)
 function search(){
  const query=clean($('search').value)
+ if(query&&!priorSearch)priorSearch={open:groups.map(g=>g.open),y:$('toc').scrollTop}
  groups.forEach((group,i)=>{
   const match=clean(group.firstChild.textContent).includes(query)||clean(chapters[i].querySelector('h2').textContent).includes(query)
-  for(const a of group.querySelectorAll('a')){
+  for(const a of group.querySelectorAll('a.sub')){
    a.hidden=a.classList.contains('model-hit')?(!query||!clean(a.dataset.key).includes(query)):(!match&&!clean(a.dataset.key).includes(query))
   }
-  group.hidden=!group.querySelector('a:not([hidden])')
-  group.open=query?!group.hidden:i===previousGroup
+  group.hidden=!group.querySelector('a.sub:not([hidden])')
+  if(query)group.open=!group.hidden
+  else if(priorSearch)group.open=priorSearch.open[i]
+  else if(!manual)group.open=i===previousGroup
  })
  missionLinks.forEach(a=>a.hidden=!query||!clean(a.dataset.key).includes(query))
  empty.hidden=groups.some(group=>!group.hidden)||missionLinks.some(a=>!a.hidden)
+ if(query)$('toc').scrollTop=0
+ else if(priorSearch){$('toc').scrollTop=priorSearch.y;priorSearch=null}
 }
 $('search').oninput=search
+function revealCurrent(force=false){
+ if(document.body.classList.contains('fold')||clean($('search').value))return
+ const group=groups[previousGroup],list=$('toc')
+ const link=group?(group.open&&group.querySelector('.sub.on')||group.firstChild):list.querySelector('.on')
+ if(!link)return
+ const {bottom,top}=link.getBoundingClientRect(),frame=list.getBoundingClientRect()
+ if(force||bottom>frame.bottom-8||top<frame.top+8)list.scrollTop+=top-frame.top-frame.height*.4
+}
+function setExpansion(mode){
+ $('search').value=''
+ search()
+ manual=mode!=='here'
+ groups.forEach((g,i)=>g.open=mode==='all'||(mode==='here'&&i===previousGroup))
+ if(mode==='here')revealCurrent(true)
+ else $('toc').scrollTop=0
+}
+$('toc-here').onclick=()=>setExpansion('here')
+$('toc-all').onclick=()=>setExpansion('all')
+$('toc-none').onclick=()=>setExpansion('none')
 const markers=[...document.querySelectorAll('#chapters,#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
  const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
@@ -230,12 +246,13 @@ function highlight(){
   if(on)a.setAttribute('aria-current','location')
   else a.removeAttribute('aria-current')
  }
- for(const a of $('toc').querySelectorAll('a:not(.model-hit)'))a.classList.toggle('on',a.hash==='#'+id)
- if(chapter&&!mobile.matches&&!clean($('search').value)){
-  const menu=$('drawer'),link=groups[idx].querySelector('.on')||groups[idx].firstChild
-  const {bottom,top}=link.getBoundingClientRect()
-  if(bottom>menu.clientHeight||top<0)menu.scrollTop+=top-menu.clientHeight/2
+ for(const a of $('toc').querySelectorAll('a:not(.model-hit)')){
+  const on=a.hash==='#'+id
+  a.classList.toggle('on',on)
+  if(on)a.setAttribute('aria-current','location')
+  else a.removeAttribute('aria-current')
  }
+ if(!mobile.matches&&!$('toc').matches(':hover'))revealCurrent()
 }
 window.addEventListener('scroll',highlight,{passive:true})
 window.addEventListener('resize',highlight)

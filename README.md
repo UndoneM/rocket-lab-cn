@@ -17,6 +17,12 @@
 | [09 热防护与复飞评估](https://undonem.github.io/rocket-lab-cn/#reuse) | 热浸、疲劳、复飞检查与成本 |
 | [10 火箭型号与技术演化](https://undonem.github.io/rocket-lab-cn/#vehicles) | 猎鹰 9 号、星舰与五种型号对照 |
 
+## 首页与目录
+
+点击目录中的章名可跳至章首，右侧箭头控制展开。使用「当前位置」可回到自动跟随。宽屏时目录与正文共同居中，窄屏时目录覆盖在正文上方。
+
+首页的海上回收示意可拖动、播放或按 20 个节点前后切换。一级和二级的动力段分别用青色和橙色标出。两级分离后，下方同步显示二级近景。轨迹、时长和动作顺序按一种需要二级再次点火的任务简化，时间轴经过非等比例压缩。下文 SPHEREx 案例是陆地回收，另有独立的任务时钟。
+
 ## 任务剖析
 
 [跟着 SPHEREx 从发射读到成图](https://undonem.github.io/rocket-lab-cn/#mission-flight)。五个分段共用一组可修改的工况，在「跨页对照」可以记住当前值、查看 14 项差值或恢复参数。记录保存在当前页面内存中。发射计划、任务论文中的参数和独立的简化算例分别标明。
@@ -68,7 +74,7 @@
 | [assets/js/trajectory/](assets/js/trajectory/) | 弹道 `flight.js`、变轨 `orbit2.js`、空间轨道根数 `orbitbook.js` |
 | [assets/js/recovery/](assets/js/recovery/) | 闭环响应 `controlbook.js`、垂直制动 `landing.js` |
 | [assets/js/vehicles/](assets/js/vehicles/) | 猎鹰 9 号 `falcon2.js`、星舰与超重型 `ship2.js` |
-| [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和测验 |
+| [assets/js/core/](assets/js/core/) | `handbook.js` 生成公式索引、质量与成本图，`app.js` 初始化目录、检索、算例和测验，`launch.js` 控制首页的两级飞行示意，`assets/css/reading.css` 管理目录与首页布局 |
 | 工程算例 | `assets/css/studies.css` 与 `assets/js/core/studies.js` 提供共用排版、图轴、输入与输出。各领域分别维护 `strain.js`、`expansion.js`、`weighted.js`、`kepler.js`、`fatigue.js`、`spectrum.js`、`thermal.js`。 |
 | 联动算例 | `assets/js/mission/burn.js` 与 `assets/css/burn.css` 维护共用工况与样式。推进章的 `feed.js`、`enthalpy.js` 和结构章的 `shell.js`、`fem.js`、`ringdown.js` 负责各自的数值模型与图形。 |
 | [models/](models/) | `lib.js`、10 组同名的模型脚本和 WebP 预览图、[作者署名](models/CREDITS.md)与软件许可 |
@@ -90,6 +96,7 @@ python tools/verify.py "output/现代航天工程手册.html"
 python tools/test-studies.py "output/现代航天工程手册.html"
 python tools/test-mission.py "output/现代航天工程手册.html"
 python tools/test-chapters.py "output/现代航天工程手册.html"
+python tools/test-launch.py "output/现代航天工程手册.html"
 ```
 
 打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。任务案例也会内嵌 `assets/media/` 的三张图像。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。

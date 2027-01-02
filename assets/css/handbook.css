@@ -7,15 +7,6 @@
 .chapter-links a::after{content:' ↓'}
 .topic{margin-bottom:48px}
 .topic-title{font-size:22px;border-left:5px solid var(--teal);padding-left:12px;line-height:1.5;margin:18px 0}
-#toc details{padding:0;border:0;border-bottom:1px solid #e5edeb;border-radius:0;margin:0}
-#toc details[open]{padding-bottom:9px}
-#toc summary{font-size:15px;color:var(--ink);padding:12px 6px;list-style:none}
-#toc summary::-webkit-details-marker{display:none}
-#toc summary:after{content:'＋';float:right}
-#toc details[open] summary:after{content:'−'}
-#toc .current summary{color:var(--teal)}
-#toc .sub{padding:6px 8px 6px 30px}
-#toc .model-hit{padding-left:48px;color:var(--teal)}
 #short{gap:8px}
 #short a{padding:5px 13px}
 @media(max-width:760px){.chapter-head{padding:16px}.topic-title{font-size:19px}#short a{padding:5px 8px}}
@@ -62,10 +53,6 @@
 #book-map a:hover strong{color:var(--teal)}
 .section-code{color:#006862;font:600 .9em Cambria,serif;letter-spacing:.02em;margin-right:12px;font-variant-numeric:tabular-nums}
 .study-kicker .section-code{font-size:16px}
-#toc .sub{padding:6px 4px 6px 14px}
-#toc details .sub.on{font-weight:600}
-#toc summary{line-height:1.6;padding-block:9px}
-#toc .current summary{font-weight:750}
 #short a{flex:none;font-size:14px;padding:5px 9px}
 #short{gap:5px}
 .book-turn{border-top:1px solid #c5dbdc;padding-top:15px;margin-top:-20px}

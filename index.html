@@ -3,18 +3,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>现代航天工程手册 · 可复用运载器</title>
-<link rel="stylesheet" href="assets/css/base.css?v=cut01">
+<link rel="stylesheet" href="assets/css/base.css?v=flight02">
 <link rel="stylesheet" href="assets/css/gallery.css?v=cut01">
-<link rel="stylesheet" href="assets/css/handbook.css?v=ten01">
+<link rel="stylesheet" href="assets/css/handbook.css?v=flight02">
 <link rel="stylesheet" href="assets/css/gallery-controls.css?v=cut01">
 <link rel="stylesheet" href="assets/css/studies.css?v=ten01">
 <link rel="stylesheet" href="assets/css/mission.css?v=sp01">
 <link rel="stylesheet" href="assets/css/burn.css?v=ab01">
+<link rel="stylesheet" href="assets/css/reading.css?v=flight02">
 <body>
-<aside id="drawer">
+<aside id="drawer" aria-label="手册目录">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
 <input id="search" type="search" placeholder="检索概念、型号、公式" aria-label="检索手册">
-<nav id="toc"></nav>
+<div class="toc-tools">
+<button id="toc-here" type="button">当前位置</button><button id="toc-all" type="button">全部展开</button><button id="toc-none" type="button">全部收起</button>
+</div>
+<nav id="toc" aria-label="章节与小节"></nav>
 </aside>
 <main>
 <header class="top"><button id="menu" aria-controls="drawer">☰　目录</button><nav id="short" aria-label="十章速览"></nav><a class="repo" href="https://github.com/UndoneM/rocket-lab-cn">源码 ↗</a></header>
@@ -25,40 +29,103 @@
 <p>同一枚一级，上升时由尾部推力架承载，返回时靠支腿或塔臂支承。沿着这条变化的载荷路径，可以把结构、推进、轨道与控制放进同一个工程问题里。</p>
 <div class="buttons"><a class="primary" href="#chapters">分章阅读　↓</a><a href="#gallery">三维图册</a><a href="#mission">跟读真实任务</a><a href="#studies">工程算例</a><a href="#reference">公式与符号</a></div>
 </div>
-<div class="flight">
-<svg viewBox="0 0 520 312" role="img" aria-label="两级火箭分离与一级海上回收示意">
+<div class="flight" id="launch">
+<svg viewBox="0 0 620 344" role="img" aria-labelledby="scene-title scene-description">
+<title id="scene-title">两级运载器的发射、海上回收与载荷入轨</title><desc id="scene-description"></desc>
 <defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061932"/><stop offset=".68" stop-color="#125477"/><stop offset="1" stop-color="#e2b590"/></linearGradient>
-<linearGradient id="steel"><stop stop-color="#91b6ca"/><stop offset=".29" stop-color="white"/><stop offset=".65" stop-color="#e8eee9"/><stop offset="1" stop-color="#658399"/></linearGradient>
-<linearGradient id="fire" x2="0" y2="1"><stop stop-color="white"/><stop offset=".4" stop-color="#ffce79"/><stop offset="1" stop-color="#f77b37" stop-opacity="0"/></linearGradient>
-<radialGradient id="sea" cx=".6" cy="0" r="1"><stop stop-color="#459bad"/><stop offset="1" stop-color="#0a253f"/></radialGradient>
+ <clipPath id="upper-window"><rect x="132" y="174" width="243" height="111" rx="10"/></clipPath>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#06142d"/><stop offset=".55" stop-color="#0c4567"/><stop offset=".85" stop-color="#347d91"/><stop offset="1" stop-color="#ecae73"/></linearGradient>
+ <linearGradient id="steel"><stop stop-color="#709ab2"/><stop offset=".27" stop-color="#e0f3ff"/><stop offset=".48" stop-color="white"/><stop offset="1" stop-color="#7496a5"/></linearGradient>
+ <linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fffde7"/><stop offset=".3" stop-color="#ffdb83"/><stop offset=".78" stop-color="#ff8130" stop-opacity=".9"/><stop offset="1" stop-color="#ff6432" stop-opacity="0"/></linearGradient>
+ <linearGradient id="vacuum" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".34" stop-color="#ffe39f"/><stop offset="1" stop-color="#55b8ff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#1a687c"/><stop offset="1" stop-color="#062639"/></linearGradient>
+ <radialGradient id="exhaust"><stop stop-color="#ffcf73" stop-opacity=".85"/><stop offset="1" stop-color="#ff9e20" stop-opacity="0"/></radialGradient>
+ <pattern id="panel-grid" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#215598" stroke="#accfee" stroke-width=".7"/></pattern>
 </defs>
-<path fill="url(#sky)" d="M0 0H520V312H0z"/>
+<rect width="620" height="344" fill="url(#sky)"/>
 <g id="stars"></g>
-<path d="M0 277Q255 233 520 265" stroke="#c0eef5" stroke-opacity=".28" stroke-width="13" fill="none"/>
-<path d="M0 277Q255 233 520 265V312H0" fill="url(#sea)" stroke="#e1fcff" stroke-width="2"/>
+<path d="M0 294Q275 262 620 282" stroke="#dbf8fe" stroke-opacity=".25" stroke-width="10" fill="none"/>
+<path d="M0 296Q275 264 620 284V344H0Z" fill="url(#sea)" stroke="#b8f0ff" stroke-width="1.8"/>
 <g id="ripples"></g>
-<path id="route" d="M55 270 Q65 123 179 84 C293 43 423 94 431 264" stroke="#aedfdc" stroke-dasharray="4 5" stroke-width="2" fill="none"/>
-<path d="M179 84 Q323 27 490 31" stroke="#ffc260" fill="none" stroke-dasharray="5 4"/>
-<g fill="white" font-size="14"><text x="24" y="299">发射场</text><text x="117" y="65">分级</text><text x="387" y="21" fill="#ffd48d">二级入轨 →</text><text x="404" y="299">回收船</text></g>
-<path d="M395 267h72l-9 9h-55zM35 270h40v7H35z" fill="#081e32"/><path d="M394 265h74" stroke="#ffbd5b" stroke-width="3"/>
-<circle cx="179" cy="84" r="4" fill="#ffc461"/>
-<path id="trail" fill="none" stroke="#79ffee" stroke-width="3"/>
+<path d="M0 284L22 280L38 288L70 292L115 303L150 307L140 314H0Z" fill="#244044"/>
+<path d="M31 302V205M40 301V218H29M33 230H52M33 261H52M32 247L40 233L32 223M32 273L40 261L32 251M32 299L40 286L32 277" stroke="#99bac8" stroke-width="2" fill="none"/>
+<circle cx="31" cy="205" r="2.5" fill="#ff8969"/>
+<path d="M42 304H91L84 312H38ZM397 304h90l-10 10h-70Z" fill="#071e30"/>
+<path d="M49 304H81M397 304h90" stroke="#fed080" stroke-width="2"/>
+<path d="M402 304v-12h11v12m55 0v-10h10v10" fill="#cbdae1"/>
+<g fill="none" stroke-width="1.8" stroke-dasharray="4 6">
+ <path id="ascent-route" stroke="#b5e7ec" d="M65 277 C65 195 121 144 194 113"/>
+ <path id="return-route" stroke="#78ded1" d="M194 113 C299 69 442 133 442 277"/>
+ <path id="orbit-route" stroke="#fac16b" d="M219 99 C315 46 469 43 559 46"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="3">
+ <path id="trail" stroke="#d1f1ff"/><path id="return-trail" stroke="#61e6cf"/><path id="orbit-trail" stroke="#ffce77"/>
+</g>
+<g class="flight-labels" fill="#dfedf4" font-size="17" font-weight="600">
+ <text x="65" y="335" text-anchor="middle">发射台</text><text x="442" y="335" text-anchor="middle">回收船</text>
+ <text x="129" y="88">两级分离</text>
+ <text x="290" y="156" fill="#99f6df" text-anchor="middle">一级回收</text>
+ <text x="409" y="23" fill="#ffda93" text-anchor="middle">二级入轨</text>
+</g>
+<circle cx="194" cy="113" r="4.2" fill="#feedbe"/>
+<g id="launch-haze" style="display:none"><ellipse cx="65" cy="303" rx="56" ry="17" fill="url(#exhaust)"/></g>
+<g id="upper-stage"><g id="upper-body">
+ <g id="upper-plume" style="display:none">
+  <path d="M-8 14Q-19 48 0 82Q19 48 8 14Z" fill="url(#vacuum)"/>
+  <path d="M-5 14L0 55L5 14" fill="url(#fire)"/>
+ </g>
+ <path d="M-3-2H3L8 15H-8Z" fill="#405371" stroke="#a0c6d1" stroke-width="1.5"/>
+ <rect x="-10" y="-36" width="20" height="36" rx="1" fill="url(#steel)" stroke="#b2d1da"/>
+ <path d="M-10-32H10M-10-6H10" stroke="#284156" stroke-width="4"/>
+ <path d="M-10-23H10" stroke="#f4a83f" stroke-width="4"/>
+ <path d="M-9-36H9L6-42H-6Z" fill="#879eaf"/>
+ <g id="orbit-payload">
+  <g id="wings" fill="url(#panel-grid)" stroke="#cde9fa" stroke-width="1.2"><path d="M-8-7h-31V7h31ZM8-7h31V7H8Z"/></g>
+  <rect x="-8" y="-11" width="16" height="22" rx="3" fill="#f7bc59" stroke="#fff3a7"/>
+  <path d="M-8-5H8M-8 4H8" stroke="#8b6433" stroke-width="2"/>
+  <circle cx="0" cy="-10" r="5" fill="#244473" stroke="#d7f0fb" stroke-width="1.5"/>
+ </g>
+ <g id="fairing">
+  <path id="fair-left" d="M0-80Q-14-70-14-57V-42L-10-35H0Z" fill="#d7eaf2" stroke="#a1bdcb" stroke-width=".7"/>
+  <path id="fair-right" d="M0-80Q14-70 14-57V-42L10-35H0Z" fill="url(#steel)" stroke="#a1bdcb" stroke-width=".7"/>
+ </g>
+</g></g>
+<g id="upper-detail" style="display:none">
+ <rect x="131" y="173" width="245" height="113" rx="11" fill="#09283f" stroke="#8ab4bd" stroke-opacity=".7"/>
+ <text x="144" y="196" font-size="17" font-weight="600" fill="#ffdb9a">二级近景</text>
+ <path d="M230 190h132" stroke="#4d798b" stroke-dasharray="4 5"/>
+ <g clip-path="url(#upper-window)"><use href="#upper-body" transform="translate(240 237) rotate(90) scale(1.18)"/></g>
+</g>
 <g id="booster">
-<g id="plume" fill="url(#fire)"><path d="M-10 45L0 104 10 45Z"/><path d="M-6 45L0 83 6 45Z"/></g>
-<path d="M-9 33h18l3 13h-24z" fill="#132337" stroke="#afbbbe"/>
-<rect x="-10" y="-54" width="20" height="92" rx="2" fill="url(#steel)"/>
-<path d="M-10-53H10V-40H-10ZM-10 31H10V37H-10Z" fill="#152739"/>
-<path d="M-10-36l-12 4v5l12-2M10-36l12 4v5l-12-2" fill="#243a45" stroke="#b5d7de"/>
-<path d="M-10-23H10" stroke="#f49832" stroke-width="4"/>
-<path d="M-7-16V27" stroke="#829bad" stroke-width="1.5"/>
-<text transform="rotate(90)" x="-13" y="2" font-size="6" fill="#14364b" letter-spacing="1">R • 01</text>
-<path id="legs" d="M-9 11L-24 50H-30M-9 36L-24 50M9 11L24 50H30M9 36L24 50" stroke="#14263b" stroke-width="3" fill="none"/>
+ <g id="plume" style="display:none">
+  <path d="M-10 45Q-16 75 0 105Q16 75 10 45Z" fill="url(#fire)"/><path d="M-6 45L0 83 6 45Z" fill="white"/>
+ </g>
+ <path d="M-9 33h18l3 13h-24z" fill="#132337" stroke="#afbbbe"/>
+ <rect x="-10" y="-54" width="20" height="92" rx="2" fill="url(#steel)"/>
+ <path d="M-10-54H10V-38H-10ZM-10 31H10V37H-10Z" fill="#152739" stroke="#b6cfda"/>
+ <g id="fins"><path d="M-10-36l-12 4v5l12-2M10-36l12 4v5l-12-2" fill="#243a45" stroke="#b5d7de"/></g>
+ <path d="M-10-23H10" stroke="#26a792" stroke-width="5"/>
+ <path d="M-7-16V27" stroke="#829bad" stroke-width="1.5"/>
+ <path id="legs" d="M-9 11L-24 50H-30M-9 36L-24 50M9 11L24 50H30M9 36L24 50" stroke="#12263b" stroke-width="3.5" fill="none"/>
 </g>
 </svg>
-<div class="panel"><header><b id="phase"></b><small>过程示意 · 非遥测</small></header>
-<input aria-label="拖动查看飞行过程" id="time" type="range" min="0" max="100" value="74">
-<div id="caption"></div></div>
+<div class="panel">
+<header><b id="phase"></b><small>海上回收示意 · 非等时</small></header>
+<div class="burn-rows">
+ <div><span>一级</span><strong id="first-state"></strong></div>
+ <div><span>二级</span><strong id="second-state"></strong></div>
+</div>
+<div class="flight-control">
+ <button id="play-flight" type="button">播放</button>
+ <div class="flight-scrub">
+  <input aria-label="拖动查看飞行过程" id="time" type="range" min="0" max="100" value="0" step="0.1">
+  <div class="burn-bars" aria-hidden="true"><i></i><i></i><b></b></div>
+ </div>
+ <button id="flight-prev" type="button" aria-label="上一个飞行节点" title="上一节点">‹</button><button id="flight-next" type="button" aria-label="下一个飞行节点" title="下一节点">›</button>
+</div>
+<div id="caption"></div>
+<small class="flight-key">色带仅标点火段，上排为一级，下排为二级。轨迹和时间均为示意。</small>
+</div>
 </div></div>
 <div id="chapters"><div class="book-heading"><h2>全书十章</h2><a href="#appendix">附录　公式与文献 ↗</a></div>
 <nav id="book-map" aria-label="分章阅读"></nav></div>
@@ -170,5 +237,6 @@
 <script src="assets/js/vehicles/spectrum.js?v=ten01"></script>
 <script src="assets/js/vehicles/thermal.js?v=ten01"></script>
 <script src="assets/js/recovery/fatigue.js?v=studies01"></script>
-<script src="assets/js/core/app.js?v=ten01"></script>
+<script src="assets/js/core/launch.js?v=flight02"></script>
+<script src="assets/js/core/app.js?v=flight02"></script>
 </body></html>

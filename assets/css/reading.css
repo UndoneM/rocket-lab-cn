@@ -1,0 +1,90 @@
+/* Keep the sidebar and the page on one centered reading surface. */
+:root{--drawer-width:clamp(286px,19vw,314px);--text-width:1480px;--reading-gap:clamp(16px,1.6vw,32px);--outer:clamp(15px,2.1vw,40px)}
+main{min-width:0;margin-inline:auto;width:min(calc(100% - 2 * var(--outer)),var(--text-width))}
+#drawer{position:fixed;z-index:5;inset-block:0;left:0;display:flex;flex-direction:column;width:min(var(--drawer-width),92vw);background:#fbfdfc;border-inline:1px solid #cedfdb;color:#173e47;line-height:1.5}
+@media(min-width:1001px){
+ body:not(.fold){--spread:min(calc(100% - 2 * var(--outer)),calc(var(--text-width) + var(--drawer-width) + var(--reading-gap)));--edge:calc((100% - var(--spread))/2)}
+ body:not(.fold) main{width:calc(var(--spread) - var(--drawer-width) - var(--reading-gap));margin-left:auto;margin-right:var(--edge)}
+ body:not(.fold) #drawer{left:var(--edge)}
+}
+@media(max-width:1000px){#drawer{box-shadow:0 0 0 100vw #081a3055}}
+body.fold #drawer{display:none}
+body{overflow-anchor:none}
+#drawer header{padding:14px 13px 10px 17px}
+#drawer strong{font-size:20px;font-weight:750}
+#drawer button{border:0;color:#225653;background:transparent;line-height:1.5}
+#drawer #close{font-size:24px;padding:0 9px}
+#search{color:#134649;background:white;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;width:calc(100% - 26px);margin:0 13px;padding:8px 11px;border:1px solid #b6d5d1;border-radius:8px}
+.toc-tools{display:flex;justify-content:space-between;border-bottom:1px solid #d6e7e3;padding:6px 9px}
+.toc-tools button{padding:5px 6px;font:600 14px "Segoe UI","Microsoft YaHei",sans-serif}
+#toc{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 9px 32px;scrollbar-width:thin;scrollbar-color:#a7c8bf transparent}
+#toc details{margin:3px 0;background:none;border:0;border-radius:0;padding:0}
+#toc summary{display:flex;align-items:center;list-style:none;border-radius:7px;padding-right:2px;gap:3px}
+#toc summary::-webkit-details-marker{display:none}
+#toc summary:after{content:"";width:7px;height:7px;flex:none;border:solid #317774;border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 12px 0 8px}
+#toc [open]>summary:after{transform:rotate(135deg)}
+#toc a{display:block;overflow-wrap:anywhere;border-radius:7px;font-size:16px;line-height:1.52;padding:8px 10px;color:#1a4951;font-weight:700;text-decoration:none}
+#toc summary a{color:#123c44;font-size:17px;padding:9px 5px 9px 10px;flex:1;min-width:0}
+#toc .current summary,#toc summary a.on{background:#d9eeea}
+#toc .sub{margin:3px 0 3px 11px;padding:8px 7px 8px 10px;display:flex;align-items:baseline;gap:8px;font-size:16px;font-weight:700;color:#23505a;border-left:2px solid #c5dfda;border-radius:0 7px 7px 0}
+#toc .sub span{font:700 16px/1.5 Cambria,Georgia,serif;color:#146963;min-width:34px}
+#toc .model-hit{font-size:15px;padding-left:26px}
+#toc a:hover,#drawer button:hover,#toc summary:hover{background:#e1f1ec;color:#075853}
+#toc a.on:not(summary a){background:#086962;color:white;border-color:#086962}
+#toc a.on span{color:#ffde98}
+#drawer :focus-visible,.flight :focus-visible{outline:3px solid #e8a539;outline-offset:1px}
+#menu[aria-expanded=false]{background:#d9eeea;color:#135954;border-color:#b3d4d0}
+.chapter .chapter-links a{font-size:clamp(16px,1.2vw,18px);font-weight:700;line-height:1.6}
+.chapter .topic-title{font-size:clamp(20px,1.65vw,25px);font-weight:700;color:#123f49}
+main .study-kicker,main .study-kicker .section-code{font-weight:700;font-size:16px}
+main .study h4{font-size:clamp(20px,1.65vw,25px);font-weight:700}
+#book-map strong{font-size:clamp(16px,1.15vw,18px);font-weight:700}
+#book-map small{font-size:15px}
+@container(max-width:700px){#book-map strong{font-size:15px}}
+@media(max-width:540px){.chapter .chapter-links a{font-size:16px}.chapter .section-code{margin-right:8px}}
+@media print{body #drawer{display:none}body:not(.fold) main{margin-inline:auto;width:100%}}
+
+/* Launch sketch. All changes follow a single seekable timeline. */
+#launch{container-type:inline-size;background:#0b2c41}
+#launch svg{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+#launch .panel{padding:13px 20px 17px}
+#launch header{align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#launch #phase{font-size:clamp(17px,3.1cqw,20px);color:#ffd585}
+#launch small{font-size:13px;color:#bfd6e2}
+.burn-rows{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:9px 0 12px}
+.burn-rows div{display:flex;align-items:center;gap:9px;padding:7px 11px;border-radius:6px;background:#183f55}
+.burn-rows span{font-weight:700;color:#86eddd}
+.burn-rows div+div span{color:#ffcf7b}
+.burn-rows strong{font-size:14px;font-weight:600}
+.burn-rows strong:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#87a6ba;margin-right:7px;vertical-align:2px}
+.burn-rows .burning:before{background:#ffb955;box-shadow:0 0 7px #ffbd5d}
+.flight-control{display:flex;align-items:center;gap:8px}
+.flight-control button{height:36px;padding:0;width:34px;color:#e3f5fa;background:#22485d;border:1px solid #416377;font-size:24px;line-height:1}
+.flight-control button:disabled{opacity:.45;cursor:default}
+.flight-control button:not(:disabled):hover{border-color:#ffe0a0}
+.flight-control #play-flight{width:59px;font-size:15px;background:#ffcf7c;color:#153348}
+.flight-scrub{flex:1;min-width:0}
+#launch #time{margin:0;height:24px;display:block}
+.burn-bars{height:12px;position:relative;margin:0 8px 2px;display:grid;gap:4px}
+.burn-bars i{background:#34566b;position:relative;border-radius:3px}
+.burn-bars span{height:100%;position:absolute;top:0;background:#74e4cf;border-radius:2px}
+.burn-bars i+i span{background:#ffca71}
+.burn-bars b{position:absolute;top:-2px;height:16px;width:2px;background:white;left:var(--flight-pos)}
+#launch #caption{margin-top:10px;line-height:1.6;min-height:3.2em;font-size:15px;color:#f3fafc}
+#launch .flight-key{display:block;margin-top:6px;line-height:1.5}
+@container(max-width:470px){
+ #launch .flight-labels,#launch #upper-detail text{font-size:20px}
+ #launch .panel{padding:11px 12px 14px}
+ .burn-rows,.flight-control{gap:5px}
+ .burn-rows div{padding:6px;gap:4px;font-size:13px;justify-content:center}
+ .burn-rows strong{font-size:13px}
+ .burn-rows strong:before{width:6px;height:6px;margin-right:4px}
+ #launch #caption{font-size:14px;min-height:4.8em}
+ #launch header small,#launch .flight-key{font-size:12px}
+ .flight-control #play-flight{width:48px;font-size:14px}
+}
+@container(max-width:330px){
+ #launch header small{font-size:11px}
+ .burn-rows strong,.burn-rows span{font-size:12px}
+ #launch #caption{min-height:4.8em}
+}
