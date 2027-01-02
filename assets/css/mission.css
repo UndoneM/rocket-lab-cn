@@ -1,0 +1,100 @@
+#mission{--m-sea:#065f60;--m-gold:#ffcf7e;margin:0 0 30px;container-type:inline-size;font-variant-numeric:tabular-nums;scroll-margin-top:4px}
+#mission .ms-cover{background:#0b263b;color:white;border-radius:16px;display:grid;grid-template-columns:1fr 43%;align-items:center;overflow:hidden}
+.ms-intro{padding:clamp(17px,3cqw,36px) 0 clamp(17px,3cqw,36px) clamp(17px,3cqw,36px);z-index:1}
+#mission .ms-intro h2{font-size:clamp(23px,3.3cqw,39px);color:white;margin:11px 0 8px;padding:0;border:0;background:none;line-height:1.32}
+#mission .ms-intro p{color:#cfdee7;margin:8px 0 14px;max-width:38em;font-size:15px}
+#mission .ms-prefix{font:600 13px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--m-gold);letter-spacing:1.15px}
+.ms-photo{align-self:stretch;position:relative;min-height:220px}
+.ms-photo img{height:100%;width:100%;position:absolute;object-fit:cover;object-position:55% 45%}
+.ms-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b263b,transparent 39%),linear-gradient(0deg,#081b2b85,transparent 35%);pointer-events:none}
+.ms-photo small{position:absolute;z-index:1;bottom:9px;right:16px;color:white;font-size:12px}
+#mission .ms-begin{display:inline-block;color:var(--ink);font-weight:700;background:var(--m-gold);padding:7px 16px;border-radius:7px;font-size:15px}
+#mission .ms-hide{color:#e2f3fc;background:none;border:0}
+#mission .ms-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:#c6dcdf;border:1px solid #c6dcdf;border-radius:10px;overflow:hidden;margin:12px 0}
+#mission .ms-tabs a{background:white;color:var(--ink);font-weight:600;text-align:center;font-size:15px;padding:10px 3px;text-decoration:none}
+#mission .ms-tabs a:hover{background:#e2f2f0}
+#mission .ms-tabs a[aria-current=step]{background:var(--m-sea);color:white}
+.ms-tabs i{font:600 15px Cambria,serif;margin-right:8px}
+#mission .ms-page{padding:clamp(14px,2.45cqw,30px);border:1px solid #c8dddd;border-radius:14px;background:#fff;overflow-wrap:anywhere}
+#mission .ms-page h3{font-size:clamp(21px,2.55cqw,30px);line-height:1.45;margin:0 0 12px}
+#mission .ms-page h4{font-size:18px;line-height:1.55;margin:14px 0 6px}
+#mission .ms-page p{max-width:64em;text-wrap:pretty}
+.ms-evidence{font-size:13px;letter-spacing:.6px;color:#007169;font-weight:bold;margin-bottom:6px}
+#mission figure{margin:0;min-width:0}
+#mission .ms-page img{width:100%;display:block;border-radius:10px}
+#mission figcaption,#mission .ms-page small{display:block;font-size:14px;color:#415f70;line-height:1.65;margin:8px 0}
+.ms-duo{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,1fr);gap:clamp(15px,2.2cqw,26px);align-items:center;margin:18px 0}
+.ms-duo>*{min-width:0}
+#mission .ms-plot{width:100%;max-height:450px;display:block;border:1px solid #d6e5e8;border-radius:10px;background:#f5fafb}
+#mission .ms-dark{background:#0b273d;border-color:#0b273d}
+#mission .ms-panel{border-left:3px solid #08736f;padding:12px 16px;background:#eff7f6;margin:12px 0}
+#mission .ms-panel p,#mission .ms-caution p{margin:4px 0}
+#mission .ms-caution{border-left:3px solid #db8c35;background:#fff6e6;padding:13px 16px;margin:14px 0}
+#mission .ms-caution b{color:#8a4406}
+#mission .ms-eq{font:normal 18px/1.75 Cambria,'Microsoft YaHei',serif;color:#113f4c;margin:7px 0;padding:7px 0;overflow-wrap:anywhere}
+#mission .ms-eq sub,#mission .ms-eq sup{line-height:0}
+#mission label{display:block;font-weight:600;font-size:15px}
+#mission output{float:right;font-weight:700;color:var(--teal)}
+#mission input{margin:8px 0 15px}
+#mission button{white-space:normal;font-size:14px;padding:5px 10px}
+#mission .ms-choices{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#mission button[aria-pressed=true]{background:var(--teal);color:white}
+#mission .ms-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f0f6f7;border-block:1px solid #d3e3e7;margin:16px 0}
+#mission .ms-results div{padding:11px 12px;min-width:0}
+#mission .ms-results small{margin:0 0 3px;font-size:13px}
+#mission .ms-results strong{font:700 clamp(17px,2.25cqw,24px)/1.45 'Segoe UI','Microsoft YaHei',sans-serif;color:#0a5759}
+#mission details{padding:10px 0;border:0;border-top:1px solid #d8e6e8;border-radius:0;margin:10px 0}
+#mission .ms-cites{display:flex;flex-wrap:wrap;gap:6px 17px;margin:16px 0 4px;font-size:14px}
+.ms-cites a[href^=http]:after{content:' ↗'}
+.ms-turn{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#mission .ms-turn a:last-child{color:white;background:var(--m-sea);padding:7px 13px;border-radius:7px;font-weight:600}
+#mission .ms-turn a{font-size:15px}
+.ms-speed{padding:9px 0;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;font-size:14px;color:#52697a}
+#mission .ms-speed button{margin-left:auto}
+#mission .ms-log{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 20px;max-height:290px;overflow:auto;padding:8px 2px}
+#mission .ms-log button{border:0;border-radius:5px;text-align:left;font-weight:500;padding:4px 7px}
+.ms-log span{display:inline-block;width:6.4em;font-weight:600;font-family:Consolas,monospace}
+.ms-tail{font-size:14px;margin-top:12px}
+#mission .ms-inline{font-size:14px;padding:0;border:0;background:none;color:#006e68}
+#mission .ms-inline:hover{text-decoration:underline}
+#mission :focus-visible{outline:3px solid #de932d;outline-offset:2px}
+#mission-read{scroll-margin-top:4px}
+@container(max-width:780px){
+ #mission .ms-duo{grid-template-columns:1fr;gap:10px}
+ #mission .ms-results{grid-template-columns:1fr 1fr}
+ #mission .ms-tabs a{font-size:14px}
+ #mission .ms-tabs i{display:block;margin:0 0 2px}
+ #mission .ms-plot{max-height:395px}
+ #mission .ms-speed button{margin-left:0}
+}
+@container(max-width:580px){
+ #mission .ms-cover{display:flex;flex-direction:column-reverse;align-items:stretch}
+ #mission .ms-photo{min-height:154px}
+ .ms-photo:after{background:linear-gradient(0deg,#0b263b,transparent 42%)}
+ #mission .ms-intro{padding:4px 17px 20px}
+ #mission .ms-log{grid-template-columns:1fr}
+ #mission .ms-tabs a{font-size:13px;padding:8px 1px}
+ #mission .ms-eq{font-size:16px}
+ #mission .ms-results div{padding:8px}
+ #mission .ms-panel,#mission .ms-caution{padding:10px}
+ #mission .ms-turn a{font-size:14px}
+ #mission .ms-choices button{padding:4px 7px;font-size:13px}
+ #mission figcaption,#mission .ms-page small{font-size:13px}
+}
+@media print{#mission-read,#mission .ms-page{display:block!important}#mission .ms-tabs,.ms-turn,.ms-speed,.ms-hide,.ms-begin{display:none!important}#mission .ms-page{margin:10px 0}#mission .ms-duo{break-inside:avoid}}
+
+#mission #ms-comparison{padding:8px 14px;border:1px solid #c5dedb;background:#eff7f5;font-size:14px;border-radius:9px;margin:0 0 12px}
+#mission #ms-comparison summary span{color:#466875;margin-left:12px;font-weight:400}
+#ms-comparison table{border-collapse:collapse;text-align:right;width:100%;max-width:720px;background:white}
+#ms-comparison th,#ms-comparison td{border-bottom:1px solid #d3e2de;padding:3px 9px}
+#ms-comparison th:first-child,#ms-comparison td:first-child{text-align:left}
+#ms-comparison td:last-child{color:#9c410c}
+#ms-comparison small{display:block;color:#3a5562;margin:10px 0}
+#mission .ms-tabs i{font-style:normal}
+@container(max-width:520px){
+ #mission #ms-comparison{padding:6px 9px;font-size:13px}
+ #ms-comparison th,#ms-comparison td{padding:5px 2px;font-size:12px}
+ #ms-comparison td:not(:first-child){white-space:nowrap}
+ #mission .ms-speed{gap:6px;font-size:12px}
+ #mission .ms-speed button{font-size:12px;margin-left:auto}
+}

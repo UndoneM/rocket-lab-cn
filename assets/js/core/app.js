@@ -100,6 +100,14 @@ function addNav(el,id,title,keywords='',sub=false,model){
  $(el).append(a)
 }
 addNav('toc','home','概览与专题索引')
+addNav('toc','mission','SPHEREx 任务剖析')
+const missionLinks=[...document.querySelectorAll('.ms-tabs a')].map(tab=>{
+ const content=$(tab.hash.slice(1))
+ addNav('toc',content.id,tab.textContent.slice(2),content.textContent+' PUNCH SPHEREx 红外望远镜',true)
+ const entry=$('toc').lastChild
+ entry.classList.add('mission-hit')
+ return entry
+})
 addNav('toc','studies','工程算例索引')
 const chapters=[...document.querySelectorAll('main > .chapter')]
 const keywords={
@@ -166,10 +174,11 @@ function search(){
   group.hidden=!group.querySelector('a:not([hidden])')
   group.open=query?!group.hidden:i===previousGroup
  })
- empty.hidden=groups.some(group=>!group.hidden)
+ missionLinks.forEach(a=>a.hidden=!query||!clean(a.dataset.key).includes(query))
+ empty.hidden=groups.some(group=>!group.hidden)||missionLinks.some(a=>!a.hidden)
 }
 $('search').oninput=search
-const markers=[...document.querySelectorAll('#studies,main > .chapter,.chapter > .topic,.topic > .study')]
+const markers=[...document.querySelectorAll('#mission,#studies,main > .chapter,.chapter > .topic,.topic > .study')]
 function highlight(){
  const active=markers.filter(el=>el.getBoundingClientRect().top<=105).pop()
  const id=active?.id||'home'

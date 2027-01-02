@@ -12,6 +12,18 @@
 | 回收与复用 | [单轴闭环响应](https://undonem.github.io/rocket-lab-cn/#feedback)、[垂直制动](https://undonem.github.io/rocket-lab-cn/#s4)、[复飞成本](https://undonem.github.io/rocket-lab-cn/#s6) |
 | 型号与演化 | [猎鹰 9 号](https://undonem.github.io/rocket-lab-cn/#f9)、[星舰](https://undonem.github.io/rocket-lab-cn/#ss)、[五组型号对照](https://undonem.github.io/rocket-lab-cn/#s5) |
 
+## 任务剖析
+
+[跟着 SPHEREx 从发射读到成图](https://undonem.github.io/rocket-lab-cn/#mission-flight)。五个分段共用一组可修改的工况，在「跨页对照」可以记住当前值、查看 12 项差值或恢复参数。记录保存在当前页面内存中。发射计划、任务论文中的参数和独立的简化算例分别标明。
+
+- [发射与分级](https://undonem.github.io/rocket-lab-cn/#mission-flight)对照两级的任务时钟，估算假设工况下的载荷接口力。
+- [巡天轨道](https://undonem.github.io/rocket-lab-cn/#mission-orbit)从半长轴求周期，再按一阶 J₂ 模型求节点漂移，保留与太阳同步目标的数值差异。
+- [供电与热控](https://undonem.github.io/rocket-lab-cn/#mission-power)接收轨道参数，从地影弧长算一圈的能量收支。
+- [姿态与成像](https://undonem.github.io/rocket-lab-cn/#mission-point)复算排程，比较固定偏差与抖动造成的像元读数变化。
+- [光谱成图与数传](https://undonem.github.io/rocket-lab-cn/#mission-map)对照光谱覆盖、单日数据量与地面站的下传容量。
+
+任务代码在 [spherex.js](assets/js/mission/spherex.js) 和 [mission.css](assets/css/mission.css)。图像已等比缩小并转为 WebP。[发射实况](https://science.nasa.gov/blogs/spherex/2025/03/11/liftoff-of-spherex-punch-missions-2/)来自 NASA+，[构型图](https://science.nasa.gov/blogs/spherex/2025/03/11/nasas-spherex-by-the-numbers/)及[首幅全天图](https://www.jpl.nasa.gov/images/pia26600-spherexs-first-all-sky-map/)来自 NASA/JPL-Caltech。请保留署名及[图像使用说明](https://www.jpl.nasa.gov/jpl-image-use-policy/)。载荷与在轨数据可核对[任务论文](https://arxiv.org/abs/2511.02985)。
+
 ## 工程算例
 
 [七组算例](https://undonem.github.io/rocket-lab-cn/#studies)嵌入原有五个领域，支持独立书签和离线复算。公式速查可直达对应的模型、单位和适用条件。
@@ -52,7 +64,7 @@
 ### 修改后如何检查
 
 1. **新增专题**时，在对应章节加入带唯一 `id` 的 `.topic` 和 `.topic-title`，在入口登记脚本。保留现有章节与专题的 `id`，以免读者的书签失效。专题内嵌的局部样式随对应脚本维护。
-2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js` 和各算例脚本，最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
+2. **调整资源**时，使用相对 `index.html` 的路径并核对大小写。按入口顺序加载普通脚本，先放数据，再初始化专题，再加载 `handbook.js`、`core/studies.js`、各算例脚本和任务剖析脚本，最后执行 `app.js`。改动已发布资源后更新对应的 `?v=` 缓存标记。
 3. **更新模型**时，在 `gallery.js` 核对模型键、展品信息和跳转链接。`models/` 中的脚本和预览图应与模型键同名，署名及许可需同步更新。通过 [猎鹰一级直达链接](https://undonem.github.io/rocket-lab-cn/?model=falcon9-stage1#gallery) 可检查 `?model=…#gallery` 选中状态。
 4. **回归检查**时，断网打开完整目录中的 `index.html`，检查目录检索、公式跳转、展品切换、剖切与算例联动。再从静态站点的项目子目录检查深链接和 `models/` 请求。
 
@@ -65,4 +77,4 @@ python tools/build.py
 python tools/verify.py "output/现代航天工程手册.html"
 ```
 
-打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。
+打包工具按入口顺序内嵌样式和脚本，并将展厅的模型、预览图和许可写入同一个 HTML 文件。任务案例也会内嵌 `assets/media/` 的三张图像。改动展厅加载逻辑时，请同步检查打包工具中的离线替换规则。通过断网验证后再分发成品。
