@@ -1,0 +1,42 @@
+.op-case{border-top-color:#205674}
+.op-case .study-grid{align-items:start}
+.op-case a{font-weight:600}
+.op-case .op-links{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:#eaf2f4;border-radius:10px;line-height:1.6;margin:14px 0 20px}
+.op-links a{color:#21546b;padding:6px 12px;border-radius:6px;font-size:15px}
+.op-links [aria-current]{color:white;background:#175670}
+.op-case .op-muted{font-size:14px;color:#426073}
+.op-source{background:#eff6f6;border-radius:9px;padding:15px 18px}
+.op-source p{margin:2px 0 10px}
+.op-case .op-source p:last-child{margin:2px 0 0}
+.op-case .op-night svg{background:#0a2b40;border-color:#0a2b40}
+.op-case .op-table{overflow-x:auto;margin:12px 0 20px}
+.op-case td,.op-case th{white-space:nowrap;padding:7px 9px}
+.op-case .op-verdict td{white-space:normal}
+.op-case .op-next{float:right;color:#175670}
+.op-case .study-next{display:flow-root}
+.op-case .eq,.op-case p,.op-case label,.op-case strong{overflow-wrap:anywhere}
+.op-case .op-headline,.op-case .op-context{border-left:3px solid #307d86;background:#eaf4f6;padding:12px 16px}
+.op-case .op-windows button{min-width:44px}
+.op-case .op-table tr:has([aria-pressed=true]){background:#e6f5f0}
+.op-case .op-links a:hover{text-decoration:underline}
+.op-case label{display:flow-root}
+.op-case input{clear:both}
+@container(max-width:760px){
+ .op-case .op-links a{font-size:14px;padding:5px 8px}
+ .op-case .op-next{float:none;display:block;margin-bottom:6px}
+ .op-case td,.op-case th{font-size:13px;padding:7px 5px}
+ .op-case .op-table{scrollbar-width:thin}
+ .op-case .op-table table{font-variant-numeric:tabular-nums}
+}
+@container(max-width:380px){
+ .op-case .op-links{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+ .op-case .op-links a{padding:6px 2px}
+ .op-case .op-source{padding:12px}
+ .op-case .op-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 12px;border-bottom:1px solid #c8dadc;padding:9px 4px}
+ .op-case .op-table tr>td{display:flex;flex-direction:column;white-space:normal;padding:3px 0;border:0;text-align:left;overflow-wrap:anywhere}
+ .op-case .op-table tr>td:before{content:attr(data-caption);font-size:12px;color:#4e6e7b}
+ .op-case .op-table td[colspan]{grid-column:1/-1}
+ .op-case .op-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .op-case .op-table button{align-self:start}
+}
+@media print{.op-case .op-links{display:none}.op-case .op-table{overflow:visible}}

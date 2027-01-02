@@ -100,7 +100,7 @@ const keywords={
  ballistics:'抛物线 速度 重力',orbits:'角动量 圆锥曲线 霍曼转移 活力公式',
  design:'薄壁圆筒 屈曲 应力 模态'
 }
-const studyNames={feed:'泵、管路与喷注压降',enthalpy:'喷管焓降与推力',shell:'筒段轴压与屈曲',fem:'支架有限元与收敛',ringdown:'关机振动与疲劳',weighted:'分段比冲与质量加权',strain:'应变与载荷反算',expansion:'喷管流动双解',kepler:'开普勒方程求解',fatigue:'载荷谱与疲劳',spectrum:'猎鹰振动谱复算',thermal:'星舰与热浸'}
+const studyNames={propagate:'轨道积分与收敛阶',visibility:'地面站过境与仰角',ranging:'测距反算与可辨识性',recorder:'下传排程与存储验证',feed:'泵、管路与喷注压降',enthalpy:'喷管焓降与推力',shell:'筒段轴压与屈曲',fem:'支架有限元与收敛',ringdown:'关机振动与疲劳',weighted:'分段比冲与质量加权',strain:'应变与载荷反算',expansion:'喷管流动双解',kepler:'开普勒方程求解',fatigue:'载荷谱与疲劳',spectrum:'猎鹰振动谱复算',thermal:'星舰与热浸'}
 const groups=chapters.map((chapter,i)=>{
  const num=String(i+1).padStart(2,'0')
  const {title,short}=chapter.dataset
@@ -157,7 +157,7 @@ const groups=chapters.map((chapter,i)=>{
   const key=topic.id==='s5'?'':[...topic.children].filter(node=>!node.classList.contains('study')&&node.tagName!=='STYLE').map(node=>[node.innerText,...[...node.querySelectorAll('details,option')].map(x=>x.textContent)].join(' ')).join(' ')+' '+(keywords[topic.id]||'')
   addSection(topic,name,key)
   for(const study of topic.querySelectorAll(':scope > .study')){
-   const terms={spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导',shell:'屈曲 buckling NASA SP-8007',fem:'有限元 FEM FEA',ringdown:'自由衰减 阻尼 振动',enthalpy:'熵增 焓熵 喷管效率',feed:'涡轮泵 pressure drop'}
+   const terms={propagate:'RK4 Runge Kutta 轨道传播 积分误差',visibility:'地面站 卫星过境 斜距 可见性',ranging:'最小二乘 定轨 误差传播 协方差 雅可比 Gauss Newton',recorder:'系统工程 需求验证 缓存 记录器 漏传 覆盖率',spectrum:'PSD 频谱 RMS 随机振动',fatigue:'S-N Miner 疲劳',expansion:'Mach 壅塞',kepler:'Kepler 开普勒',thermal:'TPS 热传导',shell:'屈曲 buckling NASA SP-8007',fem:'有限元 FEM FEA',ringdown:'自由衰减 阻尼 振动',enthalpy:'熵增 焓熵 喷管效率',feed:'涡轮泵 pressure drop'}
    const text=[...study.children].filter(n=>!n.matches('.study-next,.bc-strip')).map(n=>n.textContent).join(' ')
    addSection(study,studyNames[study.id],text+' '+(terms[study.id]||''),true)
   }

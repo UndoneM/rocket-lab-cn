@@ -17,7 +17,7 @@
   ['map','光谱成图','六片探测器，怎样凑出 102 个颜色？']
  ]
  const names=pages.map(p=>'mission-'+p[0])
- const defaults={event:13,load:2,...BurnCase.defaults,warm:90,passes:2,eff:70,a:7037.4,i:97.951,days:180,decl:0,power:400,margin:10,angle:35,exposure:116.9,jitter:.15,bias:0,band:1,step:8,spacing:11.8}
+ const defaults={...GroundBook.defaults,event:13,load:2,...BurnCase.defaults,warm:90,passes:2,eff:70,a:7037.4,i:97.951,days:180,decl:0,power:400,margin:10,angle:35,exposure:116.9,jitter:.15,bias:0,band:1,step:8,spacing:11.8}
  let state={...defaults}
  const plot=(id,alt,h=290,dark=false)=>`<svg id="ms-${id}" class="ms-plot ${dark?'ms-dark':''}" viewBox="0 0 440 ${h}" role="img" aria-label="${alt}"></svg>`
  const figure=(id,alt,note,h,dark)=>`<figure>${plot(id,alt,h,dark)}<figcaption>${note}</figcaption></figure>`
@@ -154,7 +154,7 @@
  <div class="ms-eq">h sin i · Ω̇ = −3μJ₂R² sin i cos i / (2a³)<br>μ = n²a³，h = na²</div>
  <p>在非赤道轨道约去 sin i，便得到上式。倾角恰好 90° 时两侧引力矩的长期作用抵消。倾角超过 90° 后 cos i 为负，节点才向东进动。固定倾角时 Ω̇ 与 a 的 −7/2 次方成正比，升高后进动会变慢。</p></details>
  <div class="ms-caution"><b>为什么按论文参数算出来没有恰好同步？</b><p>把表中数字原样代入圆轨道一阶公式，得到约 0.97684°/天，与目标的 0.98565°/天相差约 0.00881°/天。按此差值外推半年约差 6.34 分钟。这里保留差异。表中参数的历元、平均与瞬时根数的口径以及高阶摄动，都需要用同一套定轨数据检查。这次外推不足以断言卫星实际漂移了多少。</p></div>
- ${cites(paper('表 1 与巡天设计','#S4'),link('MIT · 地球扁率与轨道摄动','https://ocw.mit.edu/courses/12-215-modern-navigation-fall-2006/37fb8d2b71b47907e81a54c35d39017b_12_215_lec21.pdf#page=15'),reach('elements','查看空间根数'),reach('kepler','对照椭圆轨道时间'))}`
+ ${cites(paper('表 1 与巡天设计','#S4'),link('MIT · 地球扁率与轨道摄动','https://ocw.mit.edu/courses/12-215-modern-navigation-fall-2006/37fb8d2b71b47907e81a54c35d39017b_12_215_lec21.pdf#page=15'),reach('propagate','比较两种轨道积分'),reach('visibility','求地面站过境'),reach('ranging','用测距反算'),reach('elements','查看空间根数'),reach('kepler','对照椭圆轨道时间'))}`
  function drawOrbit(O){
   const {T,K,n,speed,rate,delta}=O,{i,days,a}=state
   const target=sun*days-90,white='#e8f5fa',gold='#ffca6b',aqua='#64e7d6'
@@ -325,6 +325,8 @@
  </div></div>
  ${work('radioCalc','手算二　同样是 600，兆比特和兆字节差八倍','日容量 = 600 Mbit/s × 300 s × 次数 × 效率 / 8,000<br>无下传的名义缓存时间 = 128 GB / (20 GB/天) = 6.4 天')}
  <p>论文记录了 Ka 波段 600 Mbit/s、每天约 20 GB 的科学数据量和 128 GB 记录器。按十进制单位计算，两副天线经开关择一发射，不能直接把速率乘二。数传期间停止成像。这里采用论文日数据量做独立容量核对，不能用上页的假设曝光次数替代真实的压缩数据量。</p>
+ <div class="ms-panel"><b>把平均容量换成逐场排程</b><p id="ms-operations"></p>
+ <div class="ms-cites">${reach('visibility','核算窗口')+reach('ranging','反算七次测距')+reach('recorder','比较早传与晚传')}</div></div>
  <div class="ms-panel"><b>把这次任务从头验算一遍</b><p id="ms-summary"></p></div>
  <figure><img src="assets/media/spherex-sky.webp" width="1600" height="900" style="height:auto" alt="SPHEREx 首幅全天图，明亮的银河平面横贯中央，周围可见尘埃和恒星分布"><figcaption>SPHEREx 首幅全天图，PIA26600 · NASA/JPL-Caltech。数据来自 2025 年 5 月至 12 月。中间亮带是银河，蓝色突出热氢气体，红色突出尘埃，选出的红外波段经可见色映射显示。它由多次观测拼接而成，保留原图比例。上面的滑块只改变算例，不会改动观测图。</figcaption></figure>
  <p>回看发射当晚，一级落地只证明回收环节完成。到这一幅图，中间还隔着二级再点火、星箭分离、仪器降温、飞轮稳定、分波段取样、数据回传和地面处理。每一个环节都有自己的测量量和独立的验收证据。</p>
@@ -355,7 +357,9 @@
   const cap=22.5*eff/100*passes,gap=20-cap,scale=344/Math.max(20,cap)
   out('radio',L(44,30,'每日产生 20 GB','start')+line(44,56,44+20*scale,56,blue,22)+L(44,109,'可下传 '+f(cap)+' GB','start')+line(44,138,44+cap*scale,138,teal,22)+line(44+20*scale,39,44+20*scale,164,rust,1.8,'5 4')+L(44,190,'0','start')+L(388,190,f(Math.max(20,cap),1)+' GB','end'))
   out('radioCalc',`一次理想过境最多发送 22.5 GB。当前每天 ${passes} 次，传输比例 ${eff}%，共 ${f(cap)} GB。${gap>1e-8?'每天积压 '+f(gap)+' GB，从空记录器算起，按平均净增量约 '+f(128/gap,1)+' 天占满。':'名义容量覆盖日数据量，余量 '+f(-gap)+' GB/天。仍需检查最长的无通信间隔。'}`)
-  out('summary',`当前轨道一圈 ${f(O.T/60,2)} 分钟，地影占 ${f(100*E.dark/O.T,1)}%。按假设负载，电量${E.gen>=E.need?'结余':'缺口'} ${f(abs(E.gen-E.need),1)} Wh。按上一页节拍能排 ${C.count} 次完整曝光，固定偏差为 ${f(bias/6.2,2)} 格，抖动为 ${f(jitter,2)}″。当前单波段覆盖 ${seen.size}/17 格，每天数传${gap>0?'有积压':'容量够用'}。这些结果分别检查时间、能量、位置、采样与容量，不能互相替代。`)
+  const {O:arc,rec}=GroundBook.results(state)
+  out('operations',`假设单站在一天内有 ${arc.passes.length} 次几何可见机会。以 ${passes} 次为排程上限，扣除准备和取消的场次，容量为 ${f(rec.total,2)} GB。若期初占用 ${state.initial} GB，则一天内实际送达 ${f(rec.sent,2)} GB，溢出 ${f(rec.over,3)} GB。数据由“下传与存储”同步计算，单站时刻和期初占用均为假设。`)
+  out('summary',`当前轨道一圈 ${f(O.T/60,2)} 分钟，地影占 ${f(100*E.dark/O.T,1)}%。按假设负载，电量${E.gen>=E.need?'结余':'缺口'} ${f(abs(E.gen-E.need),1)} Wh。按上一页节拍能排 ${C.count} 次完整曝光，固定偏差为 ${f(bias/6.2,2)} 格，抖动为 ${f(jitter,2)}″。当前单波段覆盖 ${seen.size}/17 格，名义日容量${gap>0?'不足':'覆盖新增量'}，逐场排程${rec.over>0?'出现溢出':'未溢出'}。这些结果分别检查时间、能量、位置、采样与容量，不能互相替代。`)
  }
  let saved
  const comparison=`<details id="ms-comparison"><summary>跨页对照　<span id="ms-compareLabel">按基准比较</span></summary>
@@ -366,6 +370,7 @@
  <small>例如在“巡天轨道”选正极轨，再看“供电热控”。节点相对太阳的漂移会影响地影，单独改倾角不会改变二体周期。对照行可直接跳到原图。</small>
  </details>`
  function snapshot(O,E,C){
+  const {O:arc,rec}=GroundBook.results(state)
   return {settings:{...state},rows:[
    [0,'理想 Δv / (m/s)',BurnCase.model(state).dv,2],
    [0,'取样推力 / kN',BurnCase.model(state).force/1000,2],
@@ -380,21 +385,28 @@
    [3,'质心 / 像元',state.bias/6.2,3],
    [3,'星像宽度 / ″',2*sqrt(2*log(2))*Math.hypot(1.8,state.jitter),2],
    [4,'访问通道数',new Set(seq(state.step+1,j=>floor(j*state.spacing/11.8+.500000001))).size,0],
-   [4,'下传容量 / GB',22.5*state.eff/100*state.passes,2]
+   [4,'名义容量 / GB',22.5*state.eff/100*state.passes,2],
+   ['visibility','几何窗口 / 次',arc.passes.length,0],
+   ['recorder','已排容量 / GB',rec.total,2],
+   ['recorder','送达 / GB',rec.sent,2],
+   ['recorder','溢出 / GB',rec.over,3],
+   ['recorder','期末占用 / GB',rec.q,3],
+   ['recorder','期初上限 / GB',rec.allow,3]
   ]}
  }
  function compare(O,E,C){
   const current=snapshot(O,E,C)
   if(!saved)saved=current
-  const changes=fields.filter(item=>item.dataset.ms!=='event'&&saved.settings[item.dataset.ms]!==state[item.dataset.ms])
+  const changes=Object.keys(state).filter(k=>k!=='event'&&saved.settings[k]!==state[k])
   out('compareLabel',changes.length?'已调整 '+changes.length+' 项':'参数一致')
-  out('changes',changes.length?changes.map(item=>{
-   const k=item.dataset.ms
+  out('changes',changes.length?changes.map(k=>{
+   const item=fields.find(field=>field.dataset.ms===k)
+   if(!item)return GroundBook.title(k)+'　'+GroundBook.formatted(k,saved.settings[k])+' → '+GroundBook.formatted(k,state[k])
    return item.getAttribute('aria-label')+'　'+saved.settings[k]+' → '+state[k]+item.dataset.unit
   }).join('，'):'当前模型参数和对照相同。发射节点只用于阅读时间表。')
   out('rows',current.rows.map(([page,title,val,n],i)=>{
    const v=saved.rows[i][2],diff=+f(val-v,n)
-   return `<tr><td><a href="#${names[page]}">${title}</a></td><td>${f(v,n)}</td><td>${f(val,n)}</td><td>${diff===0?'—':(diff>0?'+':'')+f(diff,n)}</td></tr>`
+   return `<tr><td><a href="#${names[page]||page}">${title}</a></td><td>${f(v,n)}</td><td>${f(val,n)}</td><td>${diff===0?'—':(diff>0?'+':'')+f(diff,n)}</td></tr>`
   }).join(''))
   q('#ms-save').onclick=()=>{saved=current;compare(O,E,C)}
  }
@@ -421,6 +433,10 @@
  <div class="ms-tail">资料与图像　${link('Bock 等 · The SPHEREx Satellite Mission',article)}　${link('NASA · 卫星构型图',base+'nasas-spherex-by-the-numbers/')}　${link('JPL · 图像使用说明','https://www.jpl.nasa.gov/jpl-image-use-policy/')}</div></div></div>`
  const fields=all('[data-ms]'),links=all('.ms-tabs a')
  function update(key){
+  if(!key||GroundBook.geo.includes(key)){
+   const count=GroundBook.results(state).O.passes.length
+   state.arc=Math.min(state.arc,Math.max(1,count))
+  }
   for(const field of fields){
    const k=field.dataset.ms
    field.value=state[k]
@@ -436,6 +452,7 @@
   const inputChanged=(...keys)=>!key||keys.includes(key)
   if(inputChanged('event','load',...Object.keys(BurnCase.defaults)))drawFlight()
   BurnCase.sync(state)
+  GroundBook.sync(state)
   if(inputChanged('i','a','days'))drawOrbit(O)
   if(inputChanged('i','a','days','warm','power','decl'))drawPower(O,E)
   if(inputChanged('a','angle','exposure','margin','jitter','bias'))drawPoint(O,C)
@@ -490,6 +507,7 @@
  q('.ms-hide').onclick=()=>close('mission')
  all('.ms-close').forEach(b=>b.onclick=()=>close('studies'))
  window.addEventListener('hashchange',navigate)
+ GroundBook.connect(patch=>{Object.assign(state,patch);update(Object.keys(patch).length===1?Object.keys(patch)[0]:undefined)})
  BurnCase.connect(patch=>{Object.assign(state,patch);update()})
  update()
  view(names.indexOf(location.hash.slice(1)))

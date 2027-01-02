@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/css/mission.css?v=sp01">
 <link rel="stylesheet" href="assets/css/burn.css?v=ab01">
 <link rel="stylesheet" href="assets/css/reading.css?v=flight02">
+<link rel="stylesheet" href="assets/css/ground.css?v=ops01">
 <body>
 <aside id="drawer" aria-label="手册目录">
 <header><strong>手册目录</strong><button id="close" aria-label="关闭目录">×</button></header>
@@ -134,6 +135,9 @@
 <div class="bc-index"><h3>二级再点火的 42 秒　从发动机到望远镜</h3>
 <p>沿着一股推力，追踪泵的轴功、燃气的焓降、壳体受压和支架变形。改一次流量，五处图解一起重算。</p>
 <div class="buttons"><a href="#feed">泵与管路</a><a href="#enthalpy">焓降与推力</a><a href="#shell">筒段屈曲</a><a href="#fem">支架有限元</a><a href="#ringdown">关机振动</a></div></div>
+<div class="bc-index"><h3>从卫星过境到数据落地　一次下传能送回多少观测？</h3>
+<p>先看轨道积分误差，再找一天里的通信窗口。用同一次过境反算测距偏差，最后比较早传、晚传和错过一场下传的后果。</p>
+<div class="buttons"><a href="#propagate">轨道积分</a><a href="#visibility">地面站过境</a><a href="#ranging">测距反算</a><a href="#recorder">下传与存储</a></div></div>
 <div class="study-directory">
 <a href="#strain"><b>01</b><strong>四片应变片能还原哪些载荷？</strong><span>轴力与弯矩反算 · 识别零点漂移</span></a>
 <a href="#expansion"><b>02</b><strong>同一喷管截面为何有两个马赫数？</strong><span>壅塞与等熵流 · 检查压力推力</span></a>
@@ -142,9 +146,9 @@
 <a href="#fatigue"><b>05</b><strong>飞一次，结构经历几次循环？</strong><span>应力寿命曲线 · 比较载荷谱与损伤</span></a>
 <a href="#spectrum"><b>06</b><strong>复算猎鹰手册中的 5.13 g</strong><span>接口随机振动 · 仪器支架响应</span></a>
 <a href="#thermal"><b>07</b><strong>表面冷却后，内层还在升温吗？</strong><span>从星舰热防护看瞬态导热 · 峰值滞后</span></a>
-<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>22 条常用关系式 · 返回对应推导</span></a>
+<a href="#reference"><b>∑</b><strong>公式、符号与假设</strong><span>26 条常用关系式 · 返回对应推导</span></a>
 </div></div>
-<section class="chapter" id="architecture" data-short="构型" data-title="总体构型与分级" data-guide="三维剖面、地面级与一二级接口"><div class="chapter-head"><b>01　总体构型与分级</b><h2>从发射台到载荷适配器</h2><p>先看整箭如何组装，再沿接口逐级拆开。地面设备负责加注、供电与支承，分级后，两个飞行器各自需要哪些独立能力？</p></div>
+<section class="chapter" id="architecture" data-short="构型" data-title="总体构型与分级" data-guide="三维剖面、分级接口与星地数据系统"><div class="chapter-head"><b>01　总体构型与分级</b><h2>从发射台到载荷适配器</h2><p>先看整箭如何组装，再沿接口逐级拆开。地面设备负责加注、供电与支承，分级后，两个飞行器各自需要哪些独立能力？</p></div>
 <div class="topic" id="gallery"></div>
 <div class="topic" id="systems"><h3 class="topic-title">地面级、一级与二级</h3><div id="structure2"></div></div>
 </section>
@@ -174,7 +178,7 @@
 <details><summary>代入数字，看懂火箭方程</summary><p id="calc"></p><p>比冲乘标准重力加速度就是有效排气速度。忽略重力和阻力，把每个瞬间的微小速度变化 −vₑ dm/m 累加，就得到对数项。这里固定起飞质量和载荷，计算结果无法直接换算成少送多少吨卫星。</p></details></div>
 <div class="topic" id="ballistics"><h3 class="topic-title">弹道方程与滑行</h3><div id="coast"></div></div>
 </section>
-<section class="chapter" id="orbital" data-short="轨道" data-title="轨道力学与变轨" data-guide="变轨、开普勒方程与空间轨道根数"><div class="chapter-head"><b>07　轨道力学与变轨</b><h2>从关机状态推到下一次过境</h2><p>已知某一刻的位置与速度，怎样确定轨道形状、卫星在轨道上的位置和轨道面的朝向？把解析关系与数值迭代放在一起核对。</p></div>
+<section class="chapter" id="orbital" data-short="轨道" data-title="轨道力学与变轨" data-guide="变轨、数值积分、地面站过境与测距反算"><div class="chapter-head"><b>07　轨道力学与变轨</b><h2>从关机状态推到下一次过境</h2><p>已知某一刻的位置与速度，怎样确定轨道形状、卫星在轨道上的位置和轨道面的朝向？把解析关系与数值积分放在一起核对，再用地面站的测距读数反推误差。</p></div>
 <div class="topic" id="orbits"><h3 class="topic-title">轨道方程与变轨</h3><div id="orbit2"></div></div>
 <div class="topic" id="elements"><h3 class="topic-title">空间轨道与轨道根数</h3><div id="orbitbook"></div></div>
 </section>
@@ -221,13 +225,19 @@
 <script src="assets/js/propulsion/propbook.js?v=hb01"></script>
 <script src="assets/js/trajectory/orbitbook.js?v=hb01"></script>
 <script src="assets/js/recovery/controlbook.js?v=hb01"></script>
-<script src="assets/js/core/handbook.js?v=ab01"></script>
+<script src="assets/js/core/handbook.js?v=ops01"></script>
 <script src="assets/js/core/studies.js?v=studies01"></script>
 <script src="assets/js/structure/strain.js?v=studies01"></script>
 <script src="assets/js/trajectory/weighted.js?v=studies01"></script>
 <script src="assets/js/trajectory/kepler.js?v=studies01"></script>
 <script src="assets/js/mission/burn.js?v=ab01"></script>
-<script src="assets/js/mission/spherex.js?v=ab01"></script>
+<script src="assets/js/trajectory/pass-model.js?v=ops01"></script>
+<script src="assets/js/mission/ground.js?v=ops01"></script>
+<script src="assets/js/trajectory/propagate.js?v=ops01"></script>
+<script src="assets/js/trajectory/visibility.js?v=ops01"></script>
+<script src="assets/js/trajectory/ranging.js?v=ops01"></script>
+<script src="assets/js/mission/recorder.js?v=ops01"></script>
+<script src="assets/js/mission/spherex.js?v=ops01"></script>
 <script src="assets/js/propulsion/feed.js?v=ab01"></script>
 <script src="assets/js/propulsion/expansion.js?v=studies01"></script>
 <script src="assets/js/propulsion/enthalpy.js?v=ab01"></script>
@@ -238,5 +248,5 @@
 <script src="assets/js/vehicles/thermal.js?v=ten01"></script>
 <script src="assets/js/recovery/fatigue.js?v=studies01"></script>
 <script src="assets/js/core/launch.js?v=flight02"></script>
-<script src="assets/js/core/app.js?v=flight02"></script>
+<script src="assets/js/core/app.js?v=ops01"></script>
 </body></html>
